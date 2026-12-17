@@ -10,7 +10,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | --- | --- | --- |
 | M1 | Project foundation and CI | Implemented |
 | M2 | Typed API client and mock mode | Implemented |
-| M3 | Design system components | Proposed |
+| M3 | Design system components | Implemented |
 | M4 | Home | Proposed |
 | M5 | Place details | Proposed |
 | M6 | Search | Proposed |

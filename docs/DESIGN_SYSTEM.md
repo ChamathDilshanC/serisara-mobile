@@ -33,7 +33,8 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 | `line` | `#D2D2D2` | Borders, dividers | Decorative |
 | `surface` | `#FFFFFF` | Background | |
 | `surface-soft` | `#F6F6F6` | Inactive chips, stat icons | `muted` on it: 4.9 |
-| `accent` | `#E5383B` | Active tab dot, saved heart, errors | 4.2 on white, for icons and large text |
+| `surface-strong` | `#E6E6E6` | Loading shapes | Decorative |
+| `accent` | `#E5383B` | Active tab dot, saved heart on white, errors | 4.2 on white, for icons and large text |
 | `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
 | `traffic-normal`, `traffic-slow`, `traffic-jam` | `#1E8E5A`, `#B86E00`, `#C62828` | Route line | Always paired with text |
@@ -44,7 +45,7 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 
 | Scale | Values |
 | --- | --- |
-| Radius | `panel` 16, `chip` 20, `card` 28, `pill` 999 |
+| Radius | `tile` 8, `panel` 16, `chip` 20, `card` 28, `pill` 999 |
 | Spacing | 4, 8, 12, 16, 24, 32, 48. Screen margin 24 |
 | Elevation | One soft shadow for cards and the active chip |
 | Blur | Intensity 30 behind glass panels. The `glass` colour alone already gives enough contrast, so blur is decoration |
@@ -63,6 +64,24 @@ Poppins for titles, Inter for everything else, both under the SIL Open Font Lice
 | `text-caption` | 14 / 20 | Inter 500 | Secondary facts |
 
 Text scales with the system setting up to 1.3 without clipping. Larger settings are capped in fixed-height controls only.
+
+## Components
+
+All in `src/components/ui`. They know tokens and props, never data or translations.
+
+| Component | Notes |
+| --- | --- |
+| `PlaceCard` | The heart lies beside the card's button, so that screen readers reach both. On photos a saved heart is filled white, because red on the grey circle is too faint |
+| `GlassPanel`, `Photo` | `Photo` falls back to a neutral gradient without a photo or when loading fails |
+| `IconCircleButton` | `glass` on photos, `plain` on white. With `isOn` it is a switch |
+| `SearchBar` | Button on the home screen, text field on the search screen |
+| `FilterChip` | One of a group, announced as a radio button |
+| `SectionHeader`, `StatChip` | |
+| `PrimaryButton` | Also outlined, as `secondary` |
+| `TabBar` | Labels are read aloud, not shown |
+| `Skeleton`, `EmptyState`, `ErrorState` | See below |
+
+Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 
 ## States
 
