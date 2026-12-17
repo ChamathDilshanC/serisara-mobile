@@ -15,7 +15,7 @@ jest.mock('expo-crypto', () => {
   const { webcrypto } = jest.requireActual<{ webcrypto: Crypto }>('node:crypto');
   return {
     randomUUID: () => `00000000-0000-4000-8000-${next()}`,
-    getRandomValues: (array: Uint8Array) => webcrypto.getRandomValues(array),
+    getRandomValues: (array: Uint8Array<ArrayBuffer>) => webcrypto.getRandomValues(array),
     digest: (algorithm: string, data: BufferSource) => webcrypto.subtle.digest(algorithm, data),
     CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
   };
