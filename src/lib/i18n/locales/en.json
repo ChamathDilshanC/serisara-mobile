@@ -2,7 +2,10 @@
   "common": {
     "retry": "Try again",
     "retryIn": "Try again in {{seconds}} s",
-    "loading": "Loading"
+    "loading": "Loading",
+    "back": "Back",
+    "readMore": "Read more",
+    "readLess": "Read less"
   },
   "tabs": {
     "home": "Home",
@@ -106,5 +109,42 @@
       "title": "Something went wrong",
       "text": "Please try again. If it keeps happening, tell us the number below."
     }
+  },
+  "categories": {
+    "beach": "Beach",
+    "waterfall": "Waterfall",
+    "temple": "Temple",
+    "hike": "Hike",
+    "food": "Food",
+    "viewpoint": "Viewpoint"
+  },
+  "place": {
+    "tabs": {
+      "overview": "Overview",
+      "details": "Details",
+      "tips": "Tips"
+    },
+    "distance": "Distance",
+    "distanceLabel": "{{distance}} from you",
+    "visitTime": "Suggested visit time {{time}}",
+    "category": "Category {{name}}",
+    "noDescription": "There is no description yet.",
+    "photoCredit": "Photo: {{name}}",
+    "details": {
+      "district": "District",
+      "category": "Category",
+      "visitTime": "Suggested visit time",
+      "reviews": "Reviews",
+      "position": "Position",
+      "hiddenGem": "Hidden gem"
+    },
+    "yes": "Yes",
+    "noTips": "No tips yet",
+    "upvotes": "Helpful: {{count}}",
+    "addToTrip": "Add to trip",
+    "openTrip": "Open trip",
+    "tripFull": "The trip has 10 stops, which is the maximum.",
+    "directions": "Directions",
+    "openInGoogleMaps": "Open in Google Maps"
   }
 }

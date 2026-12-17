@@ -1,6 +1,7 @@
 export { Avatar } from './Avatar';
 export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
+export { ExpandableText } from './ExpandableText';
 export { FilterChip } from './FilterChip';
 export { GlassPanel } from './GlassPanel';
 export { IconCircleButton } from './IconCircleButton';
@@ -12,4 +13,5 @@ export { SearchBar } from './SearchBar';
 export { SectionHeader } from './SectionHeader';
 export { Skeleton } from './Skeleton';
 export { StatChip, type StatChipProps } from './StatChip';
+export { TextTabs } from './TextTabs';
 export { TabBar, type TabBarItem } from './TabBar';

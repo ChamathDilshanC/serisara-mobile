@@ -21,6 +21,8 @@ const colors = {
   'glass-button': 'rgba(47, 47, 47, 0.56)',
   'on-dark': '#FFFFFF',
   'on-dark-muted': '#E8E8E8',
+  // One of the three colours Google allows for its credit.
+  google: '#5E5E5E',
   'traffic-normal': '#1E8E5A',
   'traffic-slow': '#B86E00',
   'traffic-jam': '#C62828',
@@ -28,6 +30,9 @@ const colors = {
 
 /** Neutral gradient for places without a photo. */
 const placeholder = /** @type {const} */ (['#93A5AE', '#46545D']);
+
+/** Lets a text fade out on a white background. */
+const fadeToSurface = /** @type {const} */ (['rgba(255, 255, 255, 0)', '#FFFFFF']);
 
 const radii = { tile: 8, panel: 16, chip: 20, card: 28, pill: 999 };
 
@@ -58,6 +63,7 @@ const MAX_FONT_SCALE = 1.3;
 module.exports = {
   colors,
   placeholder,
+  fadeToSurface,
   radii,
   type,
   fonts,

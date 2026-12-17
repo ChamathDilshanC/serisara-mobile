@@ -39,6 +39,7 @@ test.each([
   ['ink on white', rgb(colors.ink), WHITE],
   ['muted on white', rgb(colors.muted), WHITE],
   ['muted on a soft surface', rgb(colors.muted), rgb(colors['surface-soft'])],
+  ['credit of Google on white', rgb(colors.google), WHITE],
   ['white on the main button', WHITE, rgb(colors['ink-strong'])],
   ['white on glass', WHITE, overWhite(colors.glass)],
   ['secondary text on glass', rgb(colors['on-dark-muted']), overWhite(colors.glass)],
