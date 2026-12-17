@@ -17,6 +17,8 @@ interface ConfirmSheetProps {
   /** Names the action, for example "Delete trip". */
   confirmLabel: string;
   cancelLabel: string;
+  /** Shows the button in red. */
+  isDestructive?: boolean;
   onConfirm: () => void;
   onClose: () => void;
 }
@@ -28,6 +30,7 @@ export function ConfirmSheet(props: ConfirmSheetProps) {
       <View className="gap-5 pb-2">
         <Text className="font-body text-body text-muted">{props.text}</Text>
         <PrimaryButton
+          variant={props.isDestructive ? 'danger' : 'primary'}
           label={props.confirmLabel}
           onPress={() => {
             props.onClose();

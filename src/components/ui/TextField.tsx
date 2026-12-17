@@ -45,7 +45,7 @@ export function TextField({ label, hint, error, ...input }: TextFieldProps) {
         className={`h-[56px] rounded-chip border bg-surface px-5 font-body text-body leading-none text-ink outline-none ${border}`}
       />
       {error ? (
-        <Text accessibilityRole="alert" className="font-medium text-caption text-traffic-jam">
+        <Text accessibilityRole="alert" className="font-medium text-caption text-danger">
           {error}
         </Text>
       ) : hint ? (

@@ -120,6 +120,12 @@ export function replaceStops(trip: Trip, inputs: Schemas['TripStopInput'][]): Tr
   return keep(updated);
 }
 
+/** Deletes the trips of the account. New ones still get fresh IDs. */
+export function forgetTrips() {
+  memory = { counter: getMemory().counter, trips: [], createdByKey: {} };
+  storage.removeItem(STORAGE_KEY);
+}
+
 export function deleteTrip(id: string) {
   const state = getMemory();
   state.trips = state.trips.filter((trip) => trip.id !== id);

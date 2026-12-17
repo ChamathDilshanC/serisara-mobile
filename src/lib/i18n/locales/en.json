@@ -117,7 +117,8 @@
     "unsentTitle": "Sign out and lose changes?",
     "unsentText": "Changes that are not uploaded yet: {{changes}}. Connect to the internet first to keep them.",
     "unsentConfirm": "Sign out anyway",
-    "language": "Language"
+    "language": "Language",
+    "settings": "Settings"
   },
   "errors": {
     "request": "Request {{id}}",
@@ -337,6 +338,36 @@
     "guest": {
       "title": "Take guides with you",
       "text": "Sign in to download regions to this device."
+    }
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "hint": "Your account and everything in it",
+    "text": "This deletes your account and everything that belongs to it:",
+    "items": {
+      "account": "Your email address, name and settings",
+      "trips": "Your saved trips and places",
+      "reviews": "Reviews, tips and files you have added",
+      "device": "Everything Serisara has stored on this device, offline guides too"
+    },
+    "final": "It is deleted at once and for good. Nobody can bring it back.",
+    "codeNote": "To be sure that it is you, we send a code to {{email}}.",
+    "guest": "Sign in to delete your account.",
+    "offline": "This needs an internet connection, because the account is deleted on our server.",
+    "demo": "Demo mode: use the code {{code}}.",
+    "confirm": "Delete my account",
+    "askTitle": "Delete your account for good?",
+    "askText": "Your account, trips and saved places will be gone. This cannot be undone.",
+    "doneTitle": "Your account is deleted",
+    "doneText": "Everything stored with it is gone, here and on our server. You can still explore without an account.",
+    "toStart": "To the start screen",
+    "errors": {
+      "wrongCode": "This code is wrong or too old.",
+      "rateLimited": "Too many tries. Please try again in {{minutes}} min.",
+      "network": "No answer. Check your connection and try again.",
+      "signedOut": "Your sign-in has ended. Please sign out and sign in again.",
+      "unavailable": "This does not work right now. Please ask for a new code in a moment.",
+      "unknown": "That did not work. Please ask for a new code."
     }
   }
 }

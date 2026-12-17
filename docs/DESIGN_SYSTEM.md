@@ -34,7 +34,8 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 | `surface` | `#FFFFFF` | Background | |
 | `surface-soft` | `#F6F6F6` | Inactive chips, stat icons | `muted` on it: 4.9 |
 | `surface-strong` | `#E6E6E6` | Loading shapes | Decorative |
-| `accent` | `#E5383B` | Active tab dot, saved heart on white, errors | 4.2 on white, for icons and large text |
+| `accent` | `#E5383B` | Active tab dot, saved heart on white, border of a field with an error | 4.2 on white, for icons and large text |
+| `danger` | `#C62828` | Error texts, button that deletes the account | 5.6 on white, and white on it |
 | `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
 | `google` | `#5E5E5E` | The credit "Google Maps", fixed by Google | 6.5 on white |
@@ -85,9 +86,9 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `SectionHeader`, `StatChip` | |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
-| `ConfirmSheet` | Before something that cannot be undone. The button names the action |
+| `ConfirmSheet` | Before something that cannot be undone. The button names the action. `isDestructive` makes it red |
 | `OfflineFrame` | Dark line above every screen while there is no connection |
-| `PrimaryButton` | Also outlined, as `secondary` |
+| `PrimaryButton` | Also outlined, as `secondary`, and red, as `danger`. Red is kept for deleting the account, so that it stays a warning |
 | `GoogleButton` | In the sign-in feature. Google's rules require its logo in the original colours and no other icon |
 | `TabBar` | Labels are read aloud, not shown |
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
@@ -118,7 +119,7 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 - Errors and a lost connection are read aloud when they appear.
 - States are written as `aria-checked`, `aria-selected`, `aria-busy` and so on. React Native understands them on all platforms, browsers do not understand `accessibilityState`.
 
-**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. **Not run:** TalkBack and VoiceOver.
+**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large, later also on the six views of deleting the account: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. **Not run:** TalkBack and VoiceOver.
 
 ## Screenshots
 
@@ -135,6 +136,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Offline guides, without a connection | [offline-guides.png](design/screenshots/offline-guides.png), [offline.png](design/screenshots/offline.png) |
 | Sign-in | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
 | Profile | [profile.png](design/screenshots/profile.png) |
+| Deleting the account | [delete-account.png](design/screenshots/delete-account.png), [delete-account-confirm.png](design/screenshots/delete-account-confirm.png) |
 | Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
 
 ## Extension points

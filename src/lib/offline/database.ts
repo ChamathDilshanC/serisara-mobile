@@ -11,6 +11,8 @@ import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
 export type Database = SQLiteDatabase;
 
+export const TABLES = ['packs', 'pack_places', 'trips', 'favorites', 'outbox'];
+
 /** One entry per version. Never change an entry that has been released; add a new one. */
 const MIGRATIONS = [
   `

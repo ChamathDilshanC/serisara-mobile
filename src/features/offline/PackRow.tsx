@@ -40,7 +40,7 @@ export function PackRow({ pack }: { pack: PackItem }) {
         <Text className="font-label text-label text-ink">{name}</Text>
         <Text
           className={`font-medium text-caption ${
-            download.hasFailed ? 'text-traffic-jam' : 'text-muted'
+            download.hasFailed ? 'text-danger' : 'text-muted'
           }`}
         >
           {`${t('offline.places', { places: pack.places_count })} · ${status}`}

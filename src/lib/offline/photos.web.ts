@@ -9,4 +9,5 @@
  */
 export const savePhoto = async (_folder: string, _name: string, url: string) => url;
 export const photoUri = (reference: string) => reference;
+export const removeAllPhotos = () => undefined;
 export const removePhotos = (_folder: string, _except?: string) => undefined;

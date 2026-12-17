@@ -1,4 +1,5 @@
-export { getDatabase, transaction, type Database } from './database';
+export { getDatabase, TABLES, transaction, type Database } from './database';
+export { eraseOfflineData } from './device';
 export {
   announceChange,
   clearPersonalData,

@@ -77,7 +77,7 @@ export function EmailStep({ email, onChange, onSent }: EmailStepProps) {
             onPress={() => google.run(async () => void (await auth.signInWithGoogle()))}
           />
           {messageOf(google) ? (
-            <Text accessibilityRole="alert" className="font-medium text-caption text-traffic-jam">
+            <Text accessibilityRole="alert" className="font-medium text-caption text-danger">
               {messageOf(google)}
             </Text>
           ) : null}
