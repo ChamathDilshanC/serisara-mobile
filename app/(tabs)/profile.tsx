@@ -11,6 +11,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ListRow, ProfileIcon, SectionHeader, TrashIcon } from '@/components/ui';
+import { AboutSection } from '@/features/about';
 import { RequireSignIn } from '@/features/auth';
 import { LanguageSection, ProfileCard } from '@/features/profile';
 import { useTranslation } from '@/lib/i18n';
@@ -46,6 +47,9 @@ export default function ProfileScreen() {
             onPress={() => router.push('/delete-account')}
           />
         ) : null}
+      </View>
+      <View className="px-screen pt-10">
+        <AboutSection />
       </View>
     </ScrollView>
   );

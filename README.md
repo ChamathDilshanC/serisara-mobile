@@ -55,6 +55,7 @@ Folders appear with the phase that needs them.
 | [Coding standards](docs/CODING_STANDARDS.md) | Conventions |
 | [Testing strategy](docs/TESTING_STRATEGY.md) | What is tested and how |
 | [Quality gates](docs/QUALITY_GATES.md) | Commands and thresholds |
+| [Store listing](docs/STORE_LISTING.md) | Draft of the texts and the data safety answers |
 
 The API is described in [serisara-backend](https://github.com/ChamathDilshanC/serisara-backend), the product in the [main repository](https://github.com/ChamathDilshanC/serisara).
 

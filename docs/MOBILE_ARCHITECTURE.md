@@ -118,6 +118,10 @@ sequenceDiagram
 
 **Verified** in Chromium against the local Supabase: code by email, wrong code, name change, restart, restart offline with an expired token, sign-out. **Not run:** Google sign-in, which needs an OAuth client, and SecureStore on a device.
 
+## Terms and privacy policy
+
+Both are pages of the API (`/legal/terms`, `/legal/privacy`) and open in a browser inside the app, in the language of the app. A correction therefore reaches everybody without a new version. Mock mode without `EXPO_PUBLIC_API_URL` has no server and says so. The app has no check mark for agreeing: signing in does, and the sentence above the links says this.
+
 ## Deleting the account
 
 ```mermaid
@@ -209,7 +213,7 @@ flowchart LR
 
 **Verified** in Chromium against a local dummy server: both libraries send, and neither the test's position, email address, search text nor trip title was in their data. **Not run:** the real services, and crashes of native code.
 
-**Open Question:** before a key is set, the privacy policy has to name these services, and it must be decided whether users are asked first. For readable error locations, a release build also needs Sentry's Expo plugin and its upload of source maps.
+**Open Question:** the draft of the privacy policy says that both services are switched off. Before a key is set, it must be changed, and it must be decided whether users are asked first. For readable error locations, a release build also needs Sentry's Expo plugin and its upload of source maps.
 
 ## Performance
 

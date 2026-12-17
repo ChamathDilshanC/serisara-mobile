@@ -1,0 +1,37 @@
+/**
+ * @file AboutSection.tsx
+ * @description Terms of use, privacy policy and the version of the app, which a bug report needs.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module features/about/AboutSection
+ */
+import Constants from 'expo-constants';
+import { Text, View } from 'react-native';
+
+import { DocumentIcon, ListRow, PrivacyIcon, SectionHeader } from '@/components/ui';
+import { env } from '@/lib/env';
+import { useTranslation } from '@/lib/i18n';
+
+import { useLegalPage } from './useLegalPage';
+
+export function AboutSection() {
+  const { t } = useTranslation();
+  const { open, isMissing } = useLegalPage();
+  const version = Constants.expoConfig?.version ?? '';
+  return (
+    <View className="gap-3">
+      <SectionHeader title={t('about.title')} />
+      <ListRow icon={DocumentIcon} title={t('about.terms')} onPress={() => open('terms')} />
+      <ListRow icon={PrivacyIcon} title={t('about.privacy')} onPress={() => open('privacy')} />
+      {isMissing ? (
+        <Text accessibilityRole="alert" className="font-medium text-caption text-muted">
+          {t('about.noServer')}
+        </Text>
+      ) : null}
+      <Text className="font-medium text-caption text-muted">
+        {t(env.apiMode === 'mock' ? 'about.demoVersion' : 'about.version', { version })}
+      </Text>
+    </View>
+  );
+}

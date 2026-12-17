@@ -15,7 +15,7 @@ The screenshots in [design/reference](design/reference) are **style references o
 | Filter chips | Active near-black with a soft shadow, inactive very light | Popular, Nearby, Hidden gems, Latest |
 | Place card | Tall photo card, heart in a translucent circle, dark glass panel with name, place and rating | The same. No rating is shown for a place without reviews |
 | Tab bar | Outlined icons; the active one is filled, with a red dot below | Home, Trips, Saved, Profile |
-| Details hero | Large rounded photo, two circle buttons, glass panel with a price | Distance from you instead of a price |
+| Details hero | Large rounded photo, two circle buttons, glass panel with a fact on the right | The fact is the distance from you. Serisara sells nothing, so no screen shows an amount of money |
 | Tabs | Bold active, grey inactive | Overview, Details, Tips |
 | Stat chips | Duration, weather, rating | Visit time, category, rating. Weather is an extension point, see below |
 | Body text | Grey, fading out at the bottom | The same, with "Read more" |
@@ -134,7 +134,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Route, without a map | [route.png](design/screenshots/route.png) |
 | Saved places, trips | [saved.png](design/screenshots/saved.png), [trips.png](design/screenshots/trips.png), [saved-trip.png](design/screenshots/saved-trip.png) |
 | Offline guides, without a connection | [offline-guides.png](design/screenshots/offline-guides.png), [offline.png](design/screenshots/offline.png) |
-| Sign-in | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
+| Sign-in, with the links to the terms and the privacy policy | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
 | Profile | [profile.png](design/screenshots/profile.png) |
 | Deleting the account | [delete-account.png](design/screenshots/delete-account.png), [delete-account-confirm.png](design/screenshots/delete-account-confirm.png) |
 | Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |

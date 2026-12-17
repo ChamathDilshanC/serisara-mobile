@@ -12,6 +12,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BackIcon, IconCircleButton } from '@/components/ui';
+import { LegalNotice } from '@/features/about';
 import { CodeStep, EmailStep } from '@/features/auth';
 import { MOCK_CODE } from '@/lib/auth';
 import { env } from '@/lib/env';
@@ -64,7 +65,10 @@ export default function SignInScreen() {
           {isSent ? (
             <CodeStep email={email.trim()} />
           ) : (
-            <EmailStep email={email} onChange={setEmail} onSent={() => setIsSent(true)} />
+            <>
+              <EmailStep email={email} onChange={setEmail} onSent={() => setIsSent(true)} />
+              <LegalNotice />
+            </>
           )}
         </View>
       </ScrollView>

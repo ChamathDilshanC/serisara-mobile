@@ -7,6 +7,7 @@
 | [Coding standards](CODING_STANDARDS.md) | Conventions for TypeScript, React and styling |
 | [Testing strategy](TESTING_STRATEGY.md) | What is tested and how |
 | [Quality gates](QUALITY_GATES.md) | Commands and thresholds |
+| [Store listing](STORE_LISTING.md) | Draft of the texts and the data safety answers |
 | [Reference screenshots](design/reference) | Style references only, not Serisara assets |
 
 Statements carry the labels of the main repository: **Implemented**, **Verified**, **Proposed**, **Assumption**, **Open Question**.
