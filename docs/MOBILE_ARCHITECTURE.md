@@ -118,7 +118,29 @@ sequenceDiagram
 
 **Verified** in Chromium against the local Supabase: code by email, wrong code, name change, restart, restart offline with an expired token, sign-out. **Not run:** Google sign-in, which needs an OAuth client, and SecureStore on a device.
 
-**Open Question:** both app stores require a way to delete an account inside the app. The API has no endpoint for it yet.
+## Deleting the account
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant A as App
+  participant B as Serisara API
+  U->>A: Profile, Settings, Delete account
+  A->>B: POST /v1/me/deletion-code
+  B-->>U: email with 6 digits
+  U->>A: code, then "Delete my account" twice
+  A->>B: DELETE /v1/me with the code
+  B-->>A: 204, everything on the server is gone
+  A->>A: eraseDevice: session, SQLite, photos, settings, photo cache
+```
+
+- The server goes first. The device is emptied only after its answer, so after a failure the app is as it was.
+- `eraseDevice` reports a step that fails and goes on with the next one, because the account no longer exists by then. Only the choice of language stays, as it belongs to the device.
+- Repeating the request is safe: the API answers 204 again if its first answer got lost.
+- Without a connection the button is disabled and the screen says why. There is no waiting deletion in the outbox.
+- Mock mode plays the whole way with the code 123456. Afterwards the demo account is empty.
+
+**Verified** on 2026-12-17 in Chromium against the local API and Supabase: wrong code, right code, empty browser storage, guest after a restart, no row left in `auth.users`. **Not run:** on a device.
 
 ## Location
 
@@ -154,6 +176,7 @@ flowchart LR
 | Guide pack | Photos first, then one transaction. An older version stays in use until the new one is complete |
 | Places without a connection | Home, search and place details fall back to packs and copies |
 | Signing out | Removes trips, saved places and waiting changes, after a question if something would be lost. Guide packs stay |
+| Deleting the account | Removes everything, guide packs too |
 
 - `fromDraft` and `fromServer` in `features/trips/savedTrips.ts` are the only ways for a stop to reach the device. They drop names and positions from Google, and a test looks for both in the whole database.
 - A saved stop at a Google place needs a connection for its name and for routes. Opening such a trip costs one request for place details per stop.

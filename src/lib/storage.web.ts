@@ -12,4 +12,5 @@ export const storage = {
   getItem: (key: string) => window.localStorage.getItem(key),
   setItem: (key: string, value: string) => window.localStorage.setItem(key, value),
   removeItem: (key: string) => window.localStorage.removeItem(key),
-} satisfies StateStorage;
+  clear: () => window.localStorage.clear(),
+} satisfies StateStorage & { clear: () => void };

@@ -43,6 +43,11 @@ export function startAnalytics() {
   });
 }
 
+/** Forgets the random ID of this installation. The next event gets a new one. */
+export function resetAnalytics() {
+  client?.reset();
+}
+
 export function track<Name extends keyof Events>(name: Name, properties: Events[Name]) {
   client?.capture(name, { ...properties });
 }

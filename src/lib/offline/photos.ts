@@ -25,6 +25,11 @@ export function photoUri(reference: string): string {
   return new File(rootOf(), ...reference.slice(SCHEME.length).split('/')).uri;
 }
 
+export function removeAllPhotos() {
+  const directory = rootOf();
+  if (directory.exists) directory.delete();
+}
+
 /** Deletes a folder, or everything in it apart from one subfolder. */
 export function removePhotos(folder: string, except?: string) {
   const directory = rootOf(folder);

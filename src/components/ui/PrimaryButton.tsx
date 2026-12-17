@@ -16,14 +16,23 @@ interface PrimaryButtonProps {
   label: string;
   onPress: () => void;
   icon?: Icon;
-  /** `secondary` is outlined, for the less important of two actions. */
-  variant?: 'primary' | 'secondary';
+  /**
+   * `secondary` is outlined, for the less important of two actions. `danger` is red, for the step
+   * that deletes something for good.
+   */
+  variant?: keyof typeof LOOKS;
   /** Shows progress and blocks further taps. */
   isBusy?: boolean;
   isDisabled?: boolean;
 }
 
 const ICON_SIZE = 22;
+
+const LOOKS = {
+  primary: { box: 'bg-ink-strong', text: 'text-on-dark', color: colors['on-dark'] },
+  secondary: { box: 'border border-line bg-surface', text: 'text-ink', color: colors.ink },
+  danger: { box: 'bg-danger', text: 'text-on-dark', color: colors['on-dark'] },
+};
 
 export function PrimaryButton({
   label,
@@ -33,8 +42,7 @@ export function PrimaryButton({
   isBusy = false,
   isDisabled = false,
 }: PrimaryButtonProps) {
-  const isPrimary = variant === 'primary';
-  const color = isPrimary ? colors['on-dark'] : colors.ink;
+  const { box, text, color } = LOOKS[variant];
   return (
     <Pressable
       accessibilityRole="button"
@@ -43,13 +51,11 @@ export function PrimaryButton({
       aria-busy={isBusy}
       disabled={isDisabled || isBusy}
       onPress={onPress}
-      className={`min-h-[60px] flex-row items-center justify-center gap-4 rounded-chip px-6 active:opacity-80 ${
-        isPrimary ? 'bg-ink-strong' : 'border border-line bg-surface'
-      } ${isDisabled ? 'opacity-40' : ''}`}
+      className={`min-h-[60px] flex-row items-center justify-center gap-4 rounded-chip px-6 active:opacity-80 ${box} ${isDisabled ? 'opacity-40' : ''}`}
     >
       <Text
         maxFontSizeMultiplier={MAX_FONT_SCALE}
-        className={`shrink font-label text-label ${isPrimary ? 'text-on-dark' : 'text-ink'}`}
+        className={`shrink font-label text-label ${text}`}
       >
         {label}
       </Text>

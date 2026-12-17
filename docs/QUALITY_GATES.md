@@ -11,7 +11,7 @@
 | Tests | `npm test -- --coverage` | All pass, 80% of lines and 70% of branches |
 | Versions | `npx expo install --check` | Every package matches the Expo SDK |
 | Bundle | `npx expo export --platform android --platform ios` | The JavaScript bundles build |
-| Secrets | Gitleaks on the full history | No finding |
+| Secrets | Gitleaks on the full history | No finding. A checked false alarm is listed by its fingerprint and with its reason in `.gitleaksignore` |
 
 A pull request merges only when every job passes on its latest commit.
 

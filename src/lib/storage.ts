@@ -17,4 +17,7 @@ export const storage = {
   removeItem: (key: string) => {
     Storage.removeItemSync(key);
   },
-} satisfies StateStorage;
+  clear: () => {
+    Storage.clearSync();
+  },
+} satisfies StateStorage & { clear: () => void };

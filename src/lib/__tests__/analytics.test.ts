@@ -6,14 +6,16 @@
  * @lastModified 2026-12-17
  * @module lib/__tests__/analytics
  */
-import { startAnalytics, track } from '@/lib/analytics';
+import { resetAnalytics, startAnalytics, track } from '@/lib/analytics';
 import { env } from '@/lib/env';
 
 const mockStart = jest.fn();
 const mockCapture = jest.fn();
+const mockReset = jest.fn();
 jest.mock('posthog-react-native', () => ({
   PostHog: class {
     capture = mockCapture;
+    reset = mockReset;
     constructor(...values: unknown[]) {
       mockStart(...values);
     }
@@ -41,4 +43,6 @@ test('with a key it counts events without knowing people', () => {
     }),
   );
   expect(mockCapture).toHaveBeenCalledWith('guide_downloaded', { places: 3 });
+  resetAnalytics();
+  expect(mockReset).toHaveBeenCalled();
 });

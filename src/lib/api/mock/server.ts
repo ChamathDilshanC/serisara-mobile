@@ -7,12 +7,21 @@
  * @lastModified 2026-12-17
  * @module lib/api/mock/server
  */
+import { MOCK_CODE } from '@/lib/auth/mock';
 import { selectNearby } from '@/lib/places';
 
 import type { Schemas } from '../client';
 import { PLACES, REGIONS, TOWNS } from './places';
 import { computeRoutes } from './routes';
-import { createTrip, deleteTrip, listTrips, readTrip, replaceStops, updateTrip } from './trips';
+import {
+  createTrip,
+  deleteTrip,
+  forgetTrips,
+  listTrips,
+  readTrip,
+  replaceStops,
+  updateTrip,
+} from './trips';
 
 /** Long enough to see loading states. Tests do not wait. */
 const DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 400;
@@ -111,6 +120,15 @@ function tripRoute({ id }: Call): Reply {
   );
 }
 
+/** The name and the saved places lie in the storage of the app, which empties it afterwards. */
+function deleteAccount({ body }: Call): Reply {
+  if ((body as Schemas['DeleteAccount']).code !== MOCK_CODE) {
+    return problem(422, 'invalid_code', 'The code is wrong or has expired.');
+  }
+  forgetTrips();
+  return { status: 204 };
+}
+
 /** Runs a handler for an existing trip, or answers 404. */
 function withTrip(handle: (trip: Schemas['Trip'], call: Call) => Reply): Handler {
   return (call) => {
@@ -164,6 +182,8 @@ const HANDLERS: [string, RegExp, Handler][] = [
     withTrip((trip, { body }) => ok(replaceStops(trip, (body as Schemas['StopsReplace']).stops))),
   ],
   ['POST', /^\/v1\/trips\/([^/]+)\/route$/, tripRoute],
+  ['POST', /^\/v1\/me\/deletion-code$/, () => ({ status: 204 })],
+  ['DELETE', /^\/v1\/me$/, deleteAccount],
   ['GET', /^\/v1\/offline\/regions$/, () => ok<Schemas['OfflineRegions']>({ regions: REGIONS })],
   ['GET', /^\/v1\/offline\/regions\/([^/]+)\/bundle$/, bundle],
 ];

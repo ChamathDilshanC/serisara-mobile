@@ -1,0 +1,54 @@
+/**
+ * @file eraseDevice.ts
+ * @description Removes everything the app keeps on this device after the account is gone.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module features/account/eraseDevice
+ */
+import { Image } from 'expo-image';
+
+import { useRecents } from '@/features/search';
+import { resetAnalytics } from '@/lib/analytics';
+import { auth } from '@/lib/auth';
+import { LANGUAGE_KEY } from '@/lib/i18n';
+import { reportError } from '@/lib/monitoring';
+import { eraseOfflineData } from '@/lib/offline';
+import { storage } from '@/lib/storage';
+import { useTripDraft } from '@/stores/tripDraft';
+
+/** The language belongs to the device and not to the account, so the app stays readable. */
+function eraseSettings() {
+  const language = storage.getItem(LANGUAGE_KEY);
+  storage.clear();
+  if (language) storage.setItem(LANGUAGE_KEY, language);
+}
+
+/** Signing out comes first, so that the sync has stopped before its data goes away. */
+const STEPS: (() => unknown)[] = [
+  () => auth.signOut(),
+  eraseOfflineData,
+  () => useTripDraft.getState().clear(),
+  () => useRecents.getState().clear(),
+  () => resetAnalytics(),
+  // Last, because the steps before may write once more.
+  eraseSettings,
+  () => Image.clearMemoryCache(),
+  () => Image.clearDiskCache(),
+];
+
+/**
+ * Signs out and empties the device.
+ *
+ * The account is already gone when this runs, so a step that fails is reported and must not keep
+ * the others from running.
+ */
+export async function eraseDevice(): Promise<void> {
+  for (const step of STEPS) {
+    try {
+      await step();
+    } catch (error) {
+      reportError(error);
+    }
+  }
+}

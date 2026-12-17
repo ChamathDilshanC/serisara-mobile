@@ -17,6 +17,7 @@ const colors = {
   'surface-soft': '#F6F6F6',
   'surface-strong': '#E6E6E6',
   accent: '#E5383B',
+  danger: '#C62828',
   glass: 'rgba(16, 24, 32, 0.66)',
   'glass-button': 'rgba(47, 47, 47, 0.56)',
   scrim: 'rgba(0, 0, 0, 0.45)',

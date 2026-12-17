@@ -6,9 +6,9 @@
  * @lastModified 2026-12-17
  * @module features/profile/LanguageSection
  */
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { FilterChip, SectionHeader } from '@/components/ui';
+import { FilterChip } from '@/components/ui';
 import { type Language, LANGUAGES, setLanguage, useLanguage, useTranslation } from '@/lib/i18n';
 
 /** Never translated, so that everybody finds their own language. */
@@ -19,7 +19,7 @@ export function LanguageSection() {
   const current = useLanguage();
   return (
     <View className="gap-3">
-      <SectionHeader title={t('profile.language')} />
+      <Text className="font-label text-label text-ink">{t('profile.language')}</Text>
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={t('profile.language')}

@@ -10,10 +10,8 @@ import { act } from '@testing-library/react-native';
 
 import { api, setTokenSource } from '@/lib/api';
 import { auth, MOCK_CODE } from '@/lib/auth';
-import { getDatabase, transaction } from '@/lib/offline';
+import { getDatabase, TABLES, transaction } from '@/lib/offline';
 import { useSession } from '@/stores/session';
-
-const TABLES = ['packs', 'pack_places', 'trips', 'favorites', 'outbox'];
 
 /** The ID of the made-up account of mock mode. */
 export const TEST_USER = '00000000-0000-4000-8000-00000000d3a0';

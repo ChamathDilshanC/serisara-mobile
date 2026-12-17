@@ -33,12 +33,13 @@ function deviceLanguage(): Language {
   return 'en';
 }
 
-const CHOICE_KEY = 'language';
+/** Where the choice is stored. */
+export const LANGUAGE_KEY = 'language';
 
 const i18n = createInstance();
 void i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, si: { translation: si }, ta: { translation: ta } },
-  lng: toLanguage(storage.getItem(CHOICE_KEY)) ?? deviceLanguage(),
+  lng: toLanguage(storage.getItem(LANGUAGE_KEY)) ?? deviceLanguage(),
   fallbackLng: 'en',
   // React Native shows text as it is, so nothing has to be escaped.
   interpolation: { escapeValue: false },
@@ -51,7 +52,7 @@ export function useLanguage(): Language {
 
 /** Changes the language at once and for the next starts. */
 export function setLanguage(language: Language) {
-  storage.setItem(CHOICE_KEY, language);
+  storage.setItem(LANGUAGE_KEY, language);
   void i18n.changeLanguage(language);
 }
 

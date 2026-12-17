@@ -5,7 +5,7 @@ const prettier = require('eslint-config-prettier');
 module.exports = defineConfig([
   expo,
   prettier,
-  { ignores: ['dist/*', 'coverage/*', 'android/*', 'ios/*', 'src/lib/api/schema.d.ts'] },
+  { ignores: ['.expo/*', 'dist/*', 'coverage/*', 'android/*', 'ios/*', 'src/lib/api/schema.d.ts'] },
   {
     files: ['**/*.ts', '**/*.tsx'],
     rules: {
