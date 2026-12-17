@@ -19,6 +19,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
 import { createQueryClient, watchAppFocus } from '@/lib/query';
+import { startSession } from '@/stores/session';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -38,6 +39,12 @@ export default function RootLayout() {
   }, [ready]);
 
   useEffect(watchAppFocus, []);
+
+  // Keys that start with "me" hold data of the signed-in user.
+  useEffect(
+    () => startSession(() => queryClient.removeQueries({ queryKey: ['me'] })),
+    [queryClient],
+  );
 
   if (!ready) return null;
   return (

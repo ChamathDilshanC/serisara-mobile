@@ -85,6 +85,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `SectionHeader`, `StatChip` | |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `PrimaryButton` | Also outlined, as `secondary` |
+| `GoogleButton` | In the sign-in feature. Google's rules require its logo in the original colours and no other icon |
 | `TabBar` | Labels are read aloud, not shown |
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
 
@@ -122,6 +123,8 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
 | Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |
 | Route, without a map | [route.png](design/screenshots/route.png) |
+| Sign-in | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
+| Profile | [profile.png](design/screenshots/profile.png) |
 
 ## Extension points
 

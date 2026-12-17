@@ -15,3 +15,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Place details with facts, tips and distance, a screen for places from Google with the required credit, and the in-memory trip draft.
 - Search in our own places and through Google, with recent searches on the device and filters for category and distance.
 - Trip planner with up to 10 stops sorted by dragging, best order, routes with traffic and arrival times, a Google map in native builds, and links to Google Maps and Waze.
+- Sign-in with a code by email or with Google through Supabase, session in SecureStore that survives a start without a connection, profile with a name, and invitations to sign in on the Trips, Saved and Profile tabs.

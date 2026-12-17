@@ -91,6 +91,35 @@ flowchart LR
 - The map needs a native build with a key for its platform. Without one the Android map would close the app, so the screen then shows the route as text only. Browsers always get the text.
 - Links hand over the stops only, never the route. Waze accepts one destination.
 
+## Sign-in
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant A as App
+  participant S as Supabase Auth
+  participant B as Serisara API
+  U->>A: email address
+  A->>S: send a code
+  S-->>U: email with 6 digits
+  U->>A: code
+  A->>S: verify
+  S-->>A: access token, refresh token, user
+  A->>A: SecureStore
+  A->>B: Bearer token with every request
+```
+
+- Looking around, searching and planning need no account. Saving places and trips does.
+- `src/lib/auth` hides the service behind one interface. Mock mode accepts any address with the code 123456.
+- A session is larger than the 2048 bytes that an entry of SecureStore may safely hold, so it is stored in parts.
+- Supabase reports no session if the access token ran out while there is no connection. The app then shows the user of the stored session, because saved trips must open offline. The token is renewed when the connection is back; only a refusal by the server signs the user out.
+- Google uses the system's browser window and PKCE. The button appears only if the Supabase project has a Google client. React Native has no Web Crypto, so `webCrypto.ts` supplies the secure random numbers and the hash that PKCE needs.
+- The app reads and changes its own row in `profiles` directly under row level security. Query keys of personal data start with `me` and are dropped when another person signs in.
+
+**Verified** in Chromium against the local Supabase: code by email, wrong code, name change, restart, restart offline with an expired token, sign-out. **Not run:** Google sign-in, which needs an OAuth client, and SecureStore on a device.
+
+**Open Question:** both app stores require a way to delete an account inside the app. The API has no endpoint for it yet.
+
 ## Location
 
 - Asked for only after a tap on "Use my location", and only while the app is open.
