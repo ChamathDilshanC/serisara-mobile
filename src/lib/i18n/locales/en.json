@@ -68,7 +68,10 @@
     "empty": {
       "title": "No trips yet",
       "text": "Plan a trip with several stops and see the best route."
-    }
+    },
+    "title": "Trips",
+    "plan": "Plan a trip",
+    "continue": "Continue planning ({{stops}})"
   },
   "profile": {
     "guest": {
@@ -171,5 +174,65 @@
     "upTo": "Up to {{distance}}",
     "reset": "Reset",
     "show": "Show places"
+  },
+  "trip": {
+    "title": "Plan a trip",
+    "empty": "Add at least two stops. The first is the start, the last is the destination.",
+    "start": "Start",
+    "destination": "Destination",
+    "stay": "Stay {{time}}",
+    "noStay": "Short stop",
+    "addStop": "Add a stop",
+    "fromHere": "Start from my location",
+    "myLocation": "My location",
+    "full": "A trip can have 10 stops at most.",
+    "clear": "Clear trip",
+    "bestOrder": "Best order",
+    "bestOrderText": "Sorts the stops in between. Start and destination stay.",
+    "showRoute": "Show route",
+    "travelMode": "Travel by",
+    "modes": {
+      "DRIVE": "Car",
+      "TWO_WHEELER": "Motorbike",
+      "BICYCLE": "Bicycle",
+      "WALK": "Walk"
+    },
+    "edit": "Change {{name}}",
+    "move": "Move {{name}}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove stop",
+    "ownName": "Your own name for this stop",
+    "ownNameHint": "Optional, for example \"Lunch\"",
+    "stayHere": "How long do you stay?"
+  },
+  "route": {
+    "title": "Route",
+    "labels": {
+      "fastest": "Fastest",
+      "shortcut": "Shortcut",
+      "less_traffic": "Less traffic",
+      "alternative": "Alternative"
+    },
+    "delay": "+ {{time}} in traffic",
+    "noDelay": "No delays",
+    "noTraffic": "Without live traffic",
+    "options": "Routes",
+    "stops": "Arrival times",
+    "depart": "Depart {{time}}",
+    "arrive": "Arrive {{time}}",
+    "updated": "As of {{time}}",
+    "refresh": "Refresh",
+    "keepOrder": "Use this order for my trip",
+    "orderKept": "Your trip has this order",
+    "google": "Open in Google Maps",
+    "waze": "Open destination in Waze",
+    "map": "Map of the route",
+    "noMap": "The map is not available here. The route is listed below.",
+    "legend": {
+      "normal": "Flowing",
+      "slow": "Slow",
+      "jam": "Jam"
+    }
   }
 }

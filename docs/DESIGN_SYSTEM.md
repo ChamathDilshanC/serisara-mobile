@@ -81,6 +81,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `ExpandableText` | Fades out until "Read more" |
 | `BottomSheet` | Closes with its button, a tap outside, or the back action |
 | `PlaceRow` | Compact line of a place for lists |
+| `TextField`, `ToggleRow` | Input with label, hint and error; switch whose whole row can be tapped |
 | `SectionHeader`, `StatChip` | |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `PrimaryButton` | Also outlined, as `secondary` |
@@ -119,6 +120,8 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Home | [home.png](design/screenshots/home.png) |
 | Place details | [place-details.png](design/screenshots/place-details.png) |
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
+| Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |
+| Route, without a map | [route.png](design/screenshots/route.png) |
 
 ## Extension points
 

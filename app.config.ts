@@ -10,6 +10,11 @@ import type { ExpoConfig } from 'expo/config';
 
 import en from './src/lib/i18n/locales/en.json';
 
+// Restricted by package name and fingerprint, or bundle identifier. Empty values build an app
+// that shows routes as text only.
+const androidMapsKey = process.env.GOOGLE_MAPS_ANDROID_KEY || undefined;
+const iosMapsKey = process.env.GOOGLE_MAPS_IOS_KEY || undefined;
+
 const config: ExpoConfig = {
   name: 'Serisara',
   slug: 'serisara',
@@ -28,6 +33,10 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-localization',
     [
+      'react-native-maps',
+      { androidGoogleMapsApiKey: androidMapsKey, iosGoogleMapsApiKey: iosMapsKey },
+    ],
+    [
       'expo-location',
       {
         locationWhenInUsePermission: en.location.reason,
@@ -41,6 +50,7 @@ const config: ExpoConfig = {
       { image: './assets/splash-icon.png', imageWidth: 120, backgroundColor: '#FFFFFF' },
     ],
   ],
+  extra: { googleMaps: { android: Boolean(androidMapsKey), ios: Boolean(iosMapsKey) } },
   experiments: { typedRoutes: true },
 };
 
