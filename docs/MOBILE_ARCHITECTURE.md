@@ -66,6 +66,12 @@ Google content is drawn on a Google map or shown with the text "Google Maps" bes
 - `EXPO_PUBLIC_API_MODE=mock` replaces the network with fixtures typed from the same schema, so the app runs without a backend. The fixtures are part of every build, which costs a few kilobytes and keeps one code path.
 - A request is given up after 20 seconds. Queries are repeated up to twice, and only for failures that can pass by themselves. A rate limit is never repeated automatically.
 
+## Search
+
+- Our own places are matched by name among the 50 most popular ones within the chosen distance. The API has no text search for them yet.
+- Suggestions from Google are requested 300 ms after the last letter, from two letters on. All requests of a search and the request for the chosen place share one session token, so Google bills them together.
+- Remembered on the device: our own places that were opened, and the words the user typed. A chosen suggestion is remembered as the typed words, not as Google's text.
+
 ## Location
 
 - Asked for only after a tap on "Use my location", and only while the app is open.

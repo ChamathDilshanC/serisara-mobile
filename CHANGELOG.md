@@ -13,3 +13,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Shared components: search bar, chips, place card, glass panel, buttons, tab bar, loading, empty and error states.
 - Home screen with bottom tabs: places around the user or Kandy, filters, favourites, location permission after a tap, and texts in English, Sinhala and Tamil.
 - Place details with facts, tips and distance, a screen for places from Google with the required credit, and the in-memory trip draft.
+- Search in our own places and through Google, with recent searches on the device and filters for category and distance.

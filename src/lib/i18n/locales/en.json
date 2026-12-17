@@ -5,7 +5,8 @@
     "loading": "Loading",
     "back": "Back",
     "readMore": "Read more",
-    "readLess": "Read less"
+    "readLess": "Read less",
+    "close": "Close"
   },
   "tabs": {
     "home": "Home",
@@ -146,5 +147,29 @@
     "tripFull": "The trip has 10 stops, which is the maximum.",
     "directions": "Directions",
     "openInGoogleMaps": "Open in Google Maps"
+  },
+  "search": {
+    "recent": "Recent searches",
+    "clearRecent": "Clear",
+    "ours": "On Serisara",
+    "more": "More places",
+    "allPlaces": "Places to explore",
+    "nothing": {
+      "title": "Nothing found",
+      "text": "Check the spelling or try a nearby town."
+    },
+    "nothingFiltered": {
+      "text": "Try another category or a larger distance."
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "active": "Filters, in use",
+    "category": "Category",
+    "all": "All",
+    "distance": "Distance",
+    "upTo": "Up to {{distance}}",
+    "reset": "Reset",
+    "show": "Show places"
   }
 }
