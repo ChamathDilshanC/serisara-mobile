@@ -6,7 +6,8 @@
     "back": "Back",
     "readMore": "Read more",
     "readLess": "Read less",
-    "close": "Close"
+    "close": "Close",
+    "save": "Save"
   },
   "tabs": {
     "home": "Home",
@@ -62,6 +63,10 @@
       "title": "Nothing saved yet",
       "text": "Tap the heart on a place to find it here again.",
       "action": "Explore places"
+    },
+    "guest": {
+      "title": "Keep your favourite places",
+      "text": "Sign in to save places and find them on every device."
     }
   },
   "trips": {
@@ -71,13 +76,23 @@
     },
     "title": "Trips",
     "plan": "Plan a trip",
-    "continue": "Continue planning ({{stops}})"
+    "continue": "Continue planning ({{stops}})",
+    "guest": {
+      "title": "Keep your trips",
+      "text": "You can plan without an account. Sign in to save a trip."
+    }
   },
   "profile": {
     "guest": {
       "title": "You are not signed in",
       "text": "You can explore without an account."
-    }
+    },
+    "title": "Profile",
+    "name": "Your name",
+    "nameHint": "Shown on your start screen",
+    "addName": "Add your name",
+    "editName": "Change name",
+    "saveFailed": "The name could not be saved. Please try again."
   },
   "errors": {
     "request": "Request {{id}}",
@@ -233,6 +248,34 @@
       "normal": "Flowing",
       "slow": "Slow",
       "jam": "Jam"
+    }
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "title": "Sign in",
+    "text": "We send a code to your email. No password needed.",
+    "email": "Email address",
+    "emailHint": "New here? The account is created automatically.",
+    "sendCode": "Send code",
+    "or": "or",
+    "google": "Continue with Google",
+    "codeTitle": "Enter the code",
+    "codeText": "Sent to {{email}}",
+    "code": "Code",
+    "codeHint": "6 digits, valid for one hour",
+    "resend": "Send a new code",
+    "resendIn": "New code in {{seconds}} s",
+    "spam": "Nothing there? Look in your spam folder.",
+    "changeEmail": "Change email address",
+    "demo": "Demo mode: use any address and the code {{code}}.",
+    "errors": {
+      "invalidEmail": "Please check the email address.",
+      "wrongCode": "This code is wrong or too old.",
+      "rateLimited": "Too many tries. Please wait a few minutes.",
+      "network": "No connection. Please try again.",
+      "unavailable": "Sign-in is not available right now. Please try again in a moment.",
+      "unknown": "That did not work. Please try again."
     }
   }
 }

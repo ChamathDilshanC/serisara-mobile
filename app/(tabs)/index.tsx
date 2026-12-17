@@ -18,6 +18,7 @@ import {
   LocationNotice,
   PlaceCarousel,
 } from '@/features/discover';
+import { useProfile } from '@/features/profile';
 import { useTranslation } from '@/lib/i18n';
 import { FALLBACK_POSITION, useUserPosition } from '@/lib/location';
 
@@ -26,6 +27,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const { top } = useSafeAreaInsets();
   const [filter, setFilter] = useState<DiscoverFilter>('popular');
+  const profile = useProfile();
   const location = useUserPosition();
   const position = location.position ?? (location.status === 'loading' ? null : FALLBACK_POSITION);
 
@@ -39,13 +41,13 @@ export default function HomeScreen() {
       <View className="flex-row items-center justify-between gap-4 px-screen">
         <View className="flex-1">
           <Text accessibilityRole="header" className="font-title text-title text-ink">
-            {t('home.helloGuest')}
+            {profile?.name ? t('home.hello', { name: profile.name }) : t('home.helloGuest')}
           </Text>
           <Text className="font-body text-body text-muted">{t('home.subline')}</Text>
         </View>
         <Avatar
-          name={null}
-          photoUrl={null}
+          name={profile?.name ?? null}
+          photoUrl={profile?.photoUrl ?? null}
           label={t('home.openProfile')}
           onPress={() => router.navigate('/profile')}
         />

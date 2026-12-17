@@ -12,8 +12,28 @@ process.env.EXPO_PUBLIC_API_MODE = 'mock';
 jest.mock('expo-crypto', () => {
   let count = 0;
   const next = () => String((count += 1)).padStart(12, '0');
-  return { randomUUID: () => `00000000-0000-4000-8000-${next()}` };
+  const { webcrypto } = jest.requireActual<{ webcrypto: Crypto }>('node:crypto');
+  return {
+    randomUUID: () => `00000000-0000-4000-8000-${next()}`,
+    getRandomValues: (array: Uint8Array<ArrayBuffer>) => webcrypto.getRandomValues(array),
+    digest: (algorithm: string, data: BufferSource) => webcrypto.subtle.digest(algorithm, data),
+    CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
+  };
 });
+
+jest.mock('expo-secure-store', () => {
+  const values = new Map<string, string>();
+  return {
+    getItemAsync: jest.fn(async (key: string) => values.get(key) ?? null),
+    setItemAsync: jest.fn(async (key: string, value: string) => void values.set(key, value)),
+    deleteItemAsync: jest.fn(async (key: string) => void values.delete(key)),
+  };
+});
+
+jest.mock('expo-web-browser', () => ({
+  openAuthSessionAsync: jest.fn(),
+  maybeCompleteAuthSession: jest.fn(() => ({ type: 'failed', message: '' })),
+}));
 
 // The real store is a native database.
 jest.mock('@/lib/storage', () => {

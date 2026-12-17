@@ -15,7 +15,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M5 | Place details | Implemented |
 | M6 | Search | Implemented |
 | M7 | Trip planner and routes | Implemented |
-| M8 | Sign-in | Proposed |
+| M8 | Sign-in | Implemented |
 | M9 | Saved places and offline packs | Proposed |
 | M10 | Languages, accessibility, performance | Proposed |
 
@@ -30,6 +30,8 @@ npm ci
 cp .env.example .env
 npm run web        # in the browser
 ```
+
+Mock mode accepts any email address with the code 123456. For the real thing, start the [backend](https://github.com/ChamathDilshanC/serisara-backend) with its local Supabase, set `EXPO_PUBLIC_API_MODE=live` and the Supabase key in `.env`, and read the sign-in emails at <http://127.0.0.1:55324>. In a browser, the API also needs `CORS_ALLOW_ORIGINS=http://localhost:8081`.
 
 `npm run android` builds the native app and needs JDK 17 or 21 and the Android SDK; `npm run ios` needs a Mac with Xcode. The browser is a convenience for development, not a supported platform.
 

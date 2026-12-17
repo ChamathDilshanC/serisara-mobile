@@ -106,8 +106,8 @@ test('the tabs lead to the other screens', async () => {
   await renderRouter('./app');
   expect(await screen.findByRole('tab', { name: 'Home', selected: true })).toBeOnTheScreen();
   for (const [tab, text] of [
-    ['Trips', 'No trips yet'],
-    ['Saved', 'Nothing saved yet'],
+    ['Trips', 'Keep your trips'],
+    ['Saved', 'Keep your favourite places'],
     ['Profile', 'You are not signed in'],
   ] as const) {
     await press('tab', tab);

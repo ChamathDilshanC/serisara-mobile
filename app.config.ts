@@ -32,6 +32,9 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     'expo-localization',
+    'expo-web-browser',
+    // Nothing is locked with the face, so the permission text is left out.
+    ['expo-secure-store', { faceIDPermission: false }],
     [
       'react-native-maps',
       { androidGoogleMapsApiKey: androidMapsKey, iosGoogleMapsApiKey: iosMapsKey },
