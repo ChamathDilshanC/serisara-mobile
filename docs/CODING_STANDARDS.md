@@ -27,7 +27,7 @@
 ## Text
 
 - Every visible text is a key in `src/lib/i18n/locales`. All three languages have the same keys; a test checks it.
-- Sinhala and Tamil texts need a review by a native speaker.
+- Sinhala and Tamil texts need a review by a native speaker. After every change of a text, run `npm run i18n:export`, which updates the [review table](../i18n-review/README.md). A new group of texts is described in `scripts/i18nContext.ts`.
 
 ## Errors and logging
 
