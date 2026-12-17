@@ -10,3 +10,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Governance, architecture, design system, and testing and quality documents.
 - Expo SDK 58 project with strict TypeScript, Expo Router, NativeWind 4, design tokens, fonts, validated configuration, tests and CI.
 - Typed API client with problem-details errors and time limit, TanStack Query settings, and a mock mode that answers from fixtures.
+- Shared components: search bar, chips, place card, glass panel, buttons, tab bar, loading, empty and error states.

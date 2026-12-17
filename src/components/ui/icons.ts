@@ -1,0 +1,29 @@
+/**
+ * @file icons.ts
+ * @description The icons of the app, one import per icon, because importing the whole library
+ *   would add every icon to the bundle.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module components/ui/icons
+ */
+export type { LucideIcon as Icon } from 'lucide-react-native';
+
+export { default as ArrowDownIcon } from 'lucide-react-native/icons/arrow-down';
+export { default as ArrowUpIcon } from 'lucide-react-native/icons/arrow-up';
+export { default as BackIcon } from 'lucide-react-native/icons/chevron-left';
+export { default as BookmarkIcon } from 'lucide-react-native/icons/bookmark';
+export { default as ClockIcon } from 'lucide-react-native/icons/clock';
+export { default as CloseIcon } from 'lucide-react-native/icons/x';
+export { default as DirectionsIcon } from 'lucide-react-native/icons/route';
+export { default as ErrorIcon } from 'lucide-react-native/icons/circle-alert';
+export { default as FilterIcon } from 'lucide-react-native/icons/sliders-horizontal';
+export { default as HeartIcon } from 'lucide-react-native/icons/heart';
+export { default as HomeIcon } from 'lucide-react-native/icons/house';
+export { default as OfflineIcon } from 'lucide-react-native/icons/wifi-off';
+export { default as PhotoIcon } from 'lucide-react-native/icons/mountain';
+export { default as PinIcon } from 'lucide-react-native/icons/map-pin';
+export { default as ProfileIcon } from 'lucide-react-native/icons/user-round';
+export { default as SearchIcon } from 'lucide-react-native/icons/search';
+export { default as SendIcon } from 'lucide-react-native/icons/send';
+export { default as StarIcon } from 'lucide-react-native/icons/star';

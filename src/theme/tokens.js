@@ -15,6 +15,7 @@ const colors = {
   line: '#D2D2D2',
   surface: '#FFFFFF',
   'surface-soft': '#F6F6F6',
+  'surface-strong': '#E6E6E6',
   accent: '#E5383B',
   glass: 'rgba(16, 24, 32, 0.66)',
   'glass-button': 'rgba(47, 47, 47, 0.56)',
@@ -25,7 +26,10 @@ const colors = {
   'traffic-jam': '#C62828',
 };
 
-const radii = { panel: 16, chip: 20, card: 28, pill: 999 };
+/** Neutral gradient for places without a photo. */
+const placeholder = /** @type {const} */ (['#93A5AE', '#46545D']);
+
+const radii = { tile: 8, panel: 16, chip: 20, card: 28, pill: 999 };
 
 /** Size and line height. Line heights leave room for Sinhala and Tamil letters. */
 const type = {
@@ -53,6 +57,7 @@ const MAX_FONT_SCALE = 1.3;
 
 module.exports = {
   colors,
+  placeholder,
   radii,
   type,
   fonts,

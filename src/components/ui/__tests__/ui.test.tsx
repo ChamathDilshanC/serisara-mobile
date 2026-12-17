@@ -1,0 +1,218 @@
+/**
+ * @file ui.test.tsx
+ * @description Behaviour and accessibility of the shared components.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module components/ui/__tests__/ui
+ */
+import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { Text } from 'react-native';
+
+import {
+  EmptyState,
+  ErrorState,
+  FilterChip,
+  GlassPanel,
+  HeartIcon,
+  HomeIcon,
+  IconCircleButton,
+  Photo,
+  PlaceCard,
+  PrimaryButton,
+  SearchBar,
+  SectionHeader,
+  Skeleton,
+  StarIcon,
+  StatChip,
+  TabBar,
+} from '@/components/ui';
+
+const press = (element: Parameters<typeof userEvent.press>[0]) => userEvent.press(element);
+
+describe('PlaceCard', () => {
+  const props = {
+    id: 'p1',
+    name: 'Ella Rock',
+    district: 'Badulla',
+    photoUrl: null,
+    rating: 4.6,
+    ratingLabel: 'Rating 4.6 of 5',
+    width: 270,
+    height: 405,
+    isSaved: false,
+    saveLabel: 'Save Ella Rock',
+    onOpen: jest.fn(),
+    onToggleSaved: jest.fn(),
+  };
+
+  test('opening and saving are two separate buttons', async () => {
+    await render(<PlaceCard {...props} />);
+    await press(screen.getByRole('button', { name: 'Ella Rock, Badulla, Rating 4.6 of 5' }));
+    expect(props.onOpen).toHaveBeenCalledWith('p1');
+    expect(props.onToggleSaved).not.toHaveBeenCalled();
+    await press(screen.getByRole('switch', { name: 'Save Ella Rock', checked: false }));
+    expect(props.onToggleSaved).toHaveBeenCalledWith('p1');
+  });
+
+  test('a place without reviews or district shows neither', async () => {
+    await render(<PlaceCard {...props} rating={null} ratingLabel={undefined} district={null} />);
+    expect(screen.getByRole('button', { name: 'Ella Rock' })).toBeOnTheScreen();
+    expect(screen.queryByText('4.6')).toBeNull();
+    expect(screen.queryByText('Badulla')).toBeNull();
+  });
+});
+
+test('a photo that cannot be loaded is replaced', async () => {
+  await render(<Photo url="https://photos.example.test/a.jpg" label="A waterfall" />);
+  const image = screen.getByLabelText('A waterfall');
+  await fireEvent(image, 'error', { nativeEvent: { error: 'gone' } });
+  expect(screen.queryByLabelText('A waterfall')).toBeNull();
+});
+
+test('GlassPanel shows its content', async () => {
+  await render(
+    <GlassPanel>
+      <Text>On a photo</Text>
+    </GlassPanel>,
+  );
+  expect(screen.getByText('On a photo')).toBeOnTheScreen();
+});
+
+describe('IconCircleButton', () => {
+  test('a plain button has no on or off state', async () => {
+    const onPress = jest.fn();
+    await render(<IconCircleButton icon={HeartIcon} label="Back" onPress={onPress} />);
+    await press(screen.getByRole('button', { name: 'Back' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  test('a disabled button does nothing', async () => {
+    const onPress = jest.fn();
+    await render(
+      <IconCircleButton
+        icon={HeartIcon}
+        label="Save"
+        isOn
+        isDisabled
+        tone="plain"
+        onPress={onPress}
+      />,
+    );
+    await press(screen.getByRole('switch', { name: 'Save', checked: true, disabled: true }));
+    expect(onPress).not.toHaveBeenCalled();
+  });
+});
+
+describe('SearchBar', () => {
+  const common = { placeholder: 'Search places', filterLabel: 'Filters', onFilter: jest.fn() };
+
+  test('as a button it opens the search', async () => {
+    const onOpen = jest.fn();
+    await render(<SearchBar {...common} onOpen={onOpen} />);
+    await press(screen.getByRole('search', { name: 'Search places' }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    await press(screen.getByRole('button', { name: 'Filters' }));
+    expect(common.onFilter).toHaveBeenCalledTimes(1);
+  });
+
+  test('as a field it reports the text', async () => {
+    const onChangeText = jest.fn();
+    await render(<SearchBar {...common} value="" onChangeText={onChangeText} hasActiveFilters />);
+    await fireEvent.changeText(screen.getByLabelText('Search places'), 'Ella');
+    expect(onChangeText).toHaveBeenCalledWith('Ella');
+  });
+});
+
+test('FilterChip announces whether it is selected', async () => {
+  const onPress = jest.fn();
+  await render(
+    <>
+      <FilterChip label="Popular" isSelected onPress={onPress} />
+      <FilterChip label="Nearby" isSelected={false} onPress={onPress} />
+    </>,
+  );
+  expect(screen.getByRole('radio', { name: 'Popular', checked: true })).toBeOnTheScreen();
+  await press(screen.getByRole('radio', { name: 'Nearby', checked: false }));
+  expect(onPress).toHaveBeenCalledTimes(1);
+});
+
+test('SectionHeader has an action only if given', async () => {
+  const onPress = jest.fn();
+  const { rerender } = await render(<SectionHeader title="Popular places" />);
+  expect(screen.getByRole('header', { name: 'Popular places' })).toBeOnTheScreen();
+  expect(screen.queryByRole('button')).toBeNull();
+  await rerender(<SectionHeader title="Popular places" action={{ label: 'View all', onPress }} />);
+  await press(screen.getByRole('button', { name: 'View all' }));
+  expect(onPress).toHaveBeenCalledTimes(1);
+});
+
+test('StatChip reads its label instead of the bare number', async () => {
+  await render(<StatChip icon={StarIcon} text="4.5" label="Rating 4.5 of 5" />);
+  expect(screen.getByLabelText('Rating 4.5 of 5')).toBeOnTheScreen();
+  expect(screen.getByText('4.5')).toBeOnTheScreen();
+});
+
+describe('PrimaryButton', () => {
+  test('works once, and not while busy', async () => {
+    const onPress = jest.fn();
+    const { rerender } = await render(<PrimaryButton label="Add to trip" onPress={onPress} />);
+    await press(screen.getByRole('button', { name: 'Add to trip' }));
+    await rerender(<PrimaryButton label="Add to trip" onPress={onPress} isBusy />);
+    await press(screen.getByRole('button', { name: 'Add to trip', busy: true, disabled: true }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  test('the second form is a button too', async () => {
+    await render(
+      <PrimaryButton
+        label="Directions"
+        variant="secondary"
+        icon={StarIcon}
+        isDisabled
+        onPress={jest.fn()}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Directions', disabled: true })).toBeOnTheScreen();
+  });
+});
+
+test('TabBar marks the active tab', async () => {
+  const onPress = jest.fn();
+  await render(
+    <TabBar
+      bottomInset={0}
+      items={[
+        { key: 'home', label: 'Home', icon: HomeIcon, isActive: true, onPress },
+        { key: 'saved', label: 'Saved', icon: HeartIcon, isActive: false, onPress },
+      ]}
+    />,
+  );
+  expect(screen.getByRole('tab', { name: 'Home', selected: true })).toBeOnTheScreen();
+  await press(screen.getByRole('tab', { name: 'Saved', selected: false }));
+  expect(onPress).toHaveBeenCalledTimes(1);
+});
+
+test('Skeleton is hidden from screen readers', async () => {
+  await render(<Skeleton className="h-4 w-4" />);
+  expect(screen.root).toHaveProp('aria-hidden', true);
+});
+
+describe('messages', () => {
+  test('EmptyState offers its action', async () => {
+    const onPress = jest.fn();
+    await render(
+      <EmptyState icon={HeartIcon} title="Nothing saved" action={{ label: 'Explore', onPress }} />,
+    );
+    await press(screen.getByRole('button', { name: 'Explore' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  test('ErrorState is announced and shows its note', async () => {
+    await render(<ErrorState title="No connection" text="Check it." note="Request req-1" />);
+    expect(screen.getByRole('alert')).toHaveTextContent('No connectionCheck it.');
+    expect(screen.getByText('Request req-1')).toBeOnTheScreen();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});
