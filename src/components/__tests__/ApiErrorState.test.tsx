@@ -20,6 +20,8 @@ test.each([
   [problem('timeout', 0), 'No connection', true],
   [problem('provider_failed', 502), 'Not available right now', true],
   [problem('quota_exhausted', 503), "Today's limit is reached", false],
+  // The daily limit of one user. Nobody wants to count down nine hours.
+  [problem('rate_limited', 429, { retryAfterS: 32_400 }), "Today's limit is reached", false],
   [problem('route_not_found', 404), 'No route found', false],
   [problem('place_not_found', 404), 'Not found', false],
   [problem('unauthorized', 401), 'Please sign in', false],

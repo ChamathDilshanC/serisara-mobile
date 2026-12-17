@@ -21,3 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Review kit for native speakers of Sinhala and Tamil: a table of all texts with screen, context and limits, a guide with pictures, and a strict import.
 - Links to the terms of use and the privacy policy at sign-in and under Profile, About, which also shows the version. Draft of the store listing.
 - Deleting the account under Profile, Settings, with a code by email and a last question. It also empties the device.
+
+### Fixed
+
+- A daily limit is explained instead of counting down thousands of seconds.

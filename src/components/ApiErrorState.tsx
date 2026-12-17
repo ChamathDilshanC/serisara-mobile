@@ -20,13 +20,18 @@ interface ApiErrorStateProps {
   onRetry: () => void;
 }
 
+// The API limits single users per minute and, for billed map services, per day.
+const LONGEST_COUNTDOWN_S = 120;
+
 /** Which text fits. An unknown code gets a general text with the request ID. */
 function kindOf(error: Error) {
   if (!(error instanceof ApiError)) return 'unknown';
   if (error.type === 'network' || error.type === 'timeout') return 'network';
   if (error.type === 'quota_exhausted') return 'quota';
   if (error.type === 'route_not_found') return 'noRoute';
-  if (error.status === 429) return 'rateLimited';
+  if (error.status === 429) {
+    return (error.retryAfterS ?? 0) > LONGEST_COUNTDOWN_S ? 'quota' : 'rateLimited';
+  }
   if (error.status === 401) return 'unauthorized';
   if (error.status === 404) return 'notFound';
   return error.isPassing ? 'unavailable' : 'unknown';
