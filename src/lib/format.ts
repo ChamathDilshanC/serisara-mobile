@@ -17,6 +17,14 @@ export function formatDistance(metres: number, t: TFunction) {
   });
 }
 
+/** Sri Lanka has one time zone and no summer time. */
+const COLOMBO_OFFSET_MS = 5.5 * 3_600_000;
+
+/** Time of day in Sri Lanka, "14:05", also if the device uses another time zone. */
+export function formatTime(iso: string) {
+  return new Date(Date.parse(iso) + COLOMBO_OFFSET_MS).toISOString().slice(11, 16);
+}
+
 /** "35 min", "2 h" or "1 h 20 min". Never less than one minute. */
 export function formatDuration(seconds: number, t: TFunction) {
   const total = Math.max(1, Math.round(seconds / 60));

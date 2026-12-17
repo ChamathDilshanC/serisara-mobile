@@ -65,7 +65,7 @@ export default function HomeScreen() {
         />
       </View>
       <FilterChips value={filter} onChange={setFilter} />
-      <LocationNotice status={location.status} onAsk={location.ask} />
+      <LocationNotice status={location.status} onAsk={() => void location.ask()} />
       <PlaceCarousel position={position} filter={filter} onOpen={openPlace} />
     </ScrollView>
   );

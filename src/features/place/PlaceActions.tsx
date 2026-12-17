@@ -11,12 +11,16 @@ import { Linking, Text, View } from 'react-native';
 
 import { DirectionsIcon, PrimaryButton, SendIcon, TripsIcon } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
-import { googleMapsDirectionsUrl } from '@/lib/navigation';
+import { useUserPosition } from '@/lib/location';
+import { googleMapsUrl } from '@/lib/navigation';
+import { useRouteRequest } from '@/stores/routeRequest';
 import { MAX_STOPS, type NewStop, useTripDraft } from '@/stores/tripDraft';
 
 export function PlaceActions({ stop }: { stop: NewStop }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const { position, ask } = useUserPosition();
+  const setRequest = useRouteRequest((state) => state.setRequest);
   const isFull = useTripDraft(({ stops }) => stops.length >= MAX_STOPS);
   const addStop = useTripDraft((state) => state.addStop);
   const isInTrip = useTripDraft(({ stops }) =>
@@ -24,13 +28,35 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
       (other) => other.placeId === stop.placeId && other.googlePlaceId === stop.googlePlaceId,
     ),
   );
+
+  const showDirections = async () => {
+    const from = position ?? (await ask());
+    if (!from) {
+      // Google Maps finds the start by itself.
+      await Linking.openURL(googleMapsUrl([stop]));
+      return;
+    }
+    const here = { name: t('trip.myLocation'), placeId: null, googlePlaceId: null, position: from };
+    setRequest({
+      stops: [
+        { label: null, dwellMinutes: 0, ...here, key: 'from' },
+        { label: null, ...stop, dwellMinutes: 0, key: 'to' },
+      ],
+      travelMode: 'DRIVE',
+      isBestOrder: false,
+      isDraft: false,
+    });
+    router.push('/route');
+  };
+
   return (
     <View className="gap-3">
       {isInTrip ? (
         <PrimaryButton
           label={t('place.openTrip')}
           icon={TripsIcon}
-          onPress={() => router.navigate('/trips')}
+          // Closes the search on the way if the planner is already open below it.
+          onPress={() => router.dismissTo('/trip')}
         />
       ) : (
         <PrimaryButton
@@ -49,9 +75,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
         label={t('place.directions')}
         icon={DirectionsIcon}
         variant="secondary"
-        onPress={() =>
-          void Linking.openURL(googleMapsDirectionsUrl(stop.position, stop.googlePlaceId))
-        }
+        onPress={() => void showDirections()}
       />
     </View>
   );

@@ -6,7 +6,7 @@
  * @lastModified 2026-12-17
  * @module lib/__tests__/format
  */
-import { formatDistance, formatDuration } from '@/lib/format';
+import { formatDistance, formatDuration, formatTime } from '@/lib/format';
 import { i18n } from '@/lib/i18n';
 
 test.each([
@@ -19,6 +19,10 @@ test.each([
   [94_300, '94 km'],
 ])('%s metres are %s', (metres, text) => {
   expect(formatDistance(metres, i18n.t)).toBe(text);
+});
+
+test('times are those of Sri Lanka', () => {
+  expect(formatTime('2026-12-17T20:15:00Z')).toBe('01:45');
 });
 
 test.each([

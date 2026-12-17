@@ -3,6 +3,7 @@ module.exports = {
   preset: 'jest-expo',
   // The first test of a run compiles React Native, which takes longer than the default 5 s.
   testTimeout: 60_000,
+  clearMocks: true,
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',

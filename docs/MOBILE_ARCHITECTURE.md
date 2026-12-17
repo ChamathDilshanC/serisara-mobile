@@ -72,6 +72,25 @@ Google content is drawn on a Google map or shown with the text "Google Maps" bes
 - Suggestions from Google are requested 300 ms after the last letter, from two letters on. All requests of a search and the request for the chosen place share one session token, so Google bills them together.
 - Remembered on the device: our own places that were opened, and the words the user typed. A chosen suggestion is remembered as the typed words, not as Google's text.
 
+## Trips and routes
+
+```mermaid
+flowchart LR
+  place["Place screens"] -- "Add to trip" --> draft["Trip draft, in memory"]
+  draft --> planner["Planner: order, stays, vehicle"]
+  planner --> request["Route request, in memory"]
+  place -- "Directions" --> request
+  request --> screen["Route screen"]
+  screen -- "POST /v1/routes/compute" --> api["API"]
+  screen -- "stops" --> links["Google Maps, Waze"]
+```
+
+- A trip has at most 10 stops including start and destination. Alternatives exist only for a route without stops in between; that is a rule of Google.
+- A route is requested when its screen opens and when the user taps "Refresh", because every request costs money. Nothing of the answer is stored.
+- The stops reach the route screen through a store, not through route parameters, because parameters end up in links and histories.
+- The map needs a native build with a key for its platform. Without one the Android map would close the app, so the screen then shows the route as text only. Browsers always get the text.
+- Links hand over the stops only, never the route. Waze accepts one destination.
+
 ## Location
 
 - Asked for only after a tap on "Use my location", and only while the app is open.

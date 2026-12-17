@@ -71,7 +71,7 @@ test('can be added to the trip once', async () => {
     { name: 'Diyaluma Falls', placeId: ID, googlePlaceId: null, dwellMinutes: 180 },
   ]);
   await press('button', 'Open trip');
-  expect(screen).toHavePathname('/trips');
+  expect(screen).toHavePathname('/trip');
 });
 
 test('a full trip says so', async () => {

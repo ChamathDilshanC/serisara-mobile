@@ -74,14 +74,16 @@ export function useUserPosition() {
   });
   const status = data?.status ?? 'loading';
 
-  const ask = useCallback(async () => {
+  /** Asks for the permission, or opens the settings. Resolves to the position if it is known then. */
+  const ask = useCallback(async (): Promise<Position | null> => {
     if (status === 'blocked') {
       // Not available in browsers.
       await Linking.openSettings?.();
-      return;
+      return null;
     }
     await Location.requestForegroundPermissionsAsync();
-    await refetch();
+    const answer = await refetch();
+    return answer.data?.position ?? null;
   }, [status, refetch]);
 
   return { status, position: data?.position ?? null, ask };
