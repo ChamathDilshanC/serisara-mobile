@@ -63,7 +63,8 @@ Google content is drawn on a Google map or shown with the text "Google Maps" bes
 
 - Types are generated from the backend's OpenAPI document into `src/lib/api/schema.d.ts`. The main repository's contract workflow fails if they are out of date.
 - Errors are RFC 9457 problem details and become one `ApiError` with type, status, request ID and retry time.
-- `EXPO_PUBLIC_API_MODE=mock` replaces the network with fixtures typed from the same schema, so the app runs without a backend.
+- `EXPO_PUBLIC_API_MODE=mock` replaces the network with fixtures typed from the same schema, so the app runs without a backend. The fixtures are part of every build, which costs a few kilobytes and keeps one code path.
+- A request is given up after 20 seconds. Queries are repeated up to twice, and only for failures that can pass by themselves. A rate limit is never repeated automatically.
 
 ## Offline
 
