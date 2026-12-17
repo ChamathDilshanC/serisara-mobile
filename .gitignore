@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+expo-env.d.ts
+
+# Native projects are generated with "npx expo prebuild"
+/android/
+/ios/
+
+# Secrets and signing
+.env
+.env.*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Tooling output
+*.log
+*.tsbuildinfo
+.metro-health-check*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
