@@ -17,9 +17,9 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M7 | Trip planner and routes | Implemented |
 | M8 | Sign-in | Implemented |
 | M9 | Saved places and offline packs | Implemented |
-| M10 | Languages, accessibility, performance | Proposed |
+| M10 | Languages, accessibility, performance | Implemented |
 
-There is no store build, and the app has never talked to a hosted backend.
+The Sinhala and Tamil texts **need a review by native speakers**. There is no store build, and the app has never talked to a hosted backend.
 
 ## Quick start
 

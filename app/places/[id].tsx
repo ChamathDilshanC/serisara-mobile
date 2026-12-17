@@ -78,7 +78,7 @@ export default function PlaceScreen() {
         <View
           accessible
           accessibilityLabel={t('common.loading')}
-          accessibilityState={{ busy: true }}
+          aria-busy
           className="gap-6 px-screen"
         >
           <Skeleton className="rounded-card" style={{ height: height * HERO_OF_WINDOW }} />

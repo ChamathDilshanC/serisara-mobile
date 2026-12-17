@@ -130,6 +130,7 @@ export function StopList({ stops, onMove, onEdit, onDragging }: StopListProps) {
               <DragHandle
                 label={t('trip.move', { name })}
                 index={index}
+                count={stops.length}
                 onDrag={handleDrag}
                 onDrop={handleDrop}
                 onStep={handleStep}

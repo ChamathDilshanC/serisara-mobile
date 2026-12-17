@@ -76,12 +76,7 @@ export default function GooglePlaceScreen() {
       ) : error ? (
         <ApiErrorState error={error} onRetry={refetch} />
       ) : (
-        <View
-          accessible
-          accessibilityLabel={t('common.loading')}
-          accessibilityState={{ busy: true }}
-          className="gap-4"
-        >
+        <View accessible accessibilityLabel={t('common.loading')} aria-busy className="gap-4">
           <Skeleton className="h-9 w-56 rounded-tile" />
           <Skeleton className="h-6 w-40 rounded-tile" />
         </View>

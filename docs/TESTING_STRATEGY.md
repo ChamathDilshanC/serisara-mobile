@@ -12,5 +12,6 @@
 - SQL runs for real, in the SQLite of Node.js (`__mocks__/expo-sqlite.ts`). Needs Node.js 22.13 or newer.
 - The network is never used. Tests run the real client against mock mode or a stubbed `fetch`.
 - Every API error type the app handles has a test.
+- Screens are checked with axe-core in a browser by hand when components change. It finds missing names and states, not bad wording.
 - A test proves that no Google content reaches storage.
 - Never lower a threshold or weaken an assertion to get a green run.

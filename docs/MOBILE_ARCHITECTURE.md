@@ -162,6 +162,43 @@ flowchart LR
 
 **Verified** in Chromium against the local API and Supabase: guide download, places and trips without a connection, restart without a connection, upload afterwards, a lost answer (two requests, one trip), change and deletion. **Verified** by tests with the SQLite of Node.js: the rules in the table. **Not run:** SQLite and photo files on a device.
 
+## Languages
+
+- English, Sinhala and Tamil. The choice on the Profile tab comes first, then the language of the device, then English. A test keeps keys and placeholders of all three in step.
+- **Open Question:** the Sinhala and Tamil texts were not written by native speakers and **need a native review** before a release.
+- Android and iOS list the languages in their own settings for the app. A choice made inside the app comes before that one.
+- Names, descriptions and tips of our places are shown as the API delivers them, at present in English.
+- The choice stays on the device. `profiles.locale` in the database is not written, because nothing reads it yet.
+
+## Error reports and statistics
+
+| | Sentry | PostHog |
+| --- | --- | --- |
+| Switched on by | `EXPO_PUBLIC_SENTRY_DSN` | `EXPO_PUBLIC_POSTHOG_KEY` |
+| Sends | Crashes, unexpected API errors with their request ID | `app_opened`, `route_computed`, `trip_saved`, `guide_downloaded` with counts and the kind of travel |
+| Never sends | Account, positions, search texts, parameters of addresses, screenshots | Account, names, positions, IDs of places |
+| Code | `src/lib/monitoring.ts` | `src/lib/analytics.ts` |
+
+- Without a key, Metro leaves the library out of the bundle.
+- Breadcrumbs are cut down to kind, time, method, status and path. Lost connections, refused requests and rate limits are not reported.
+- PostHog counts installations by a random ID on the device and creates no profiles. As with any request, the service sees the IP address; its project settings decide whether it is kept.
+- `CrashScreen` replaces the app after an error while drawing and offers another try.
+
+**Verified** in Chromium against a local dummy server: both libraries send, and neither the test's position, email address, search text nor trip title was in their data. **Not run:** the real services, and crashes of native code.
+
+**Open Question:** before a key is set, the privacy policy has to name these services, and it must be decided whether users are asked first. For readable error locations, a release build also needs Sentry's Expo plugin and its upload of source maps.
+
+## Performance
+
+| Measure | Where |
+| --- | --- |
+| Photos are kept in memory and on disk by `expo-image`. They are ours or the user's, never Google's | `Photo` |
+| Lists of places, trips and search results draw visible rows only | `FlatList` |
+| Cards and rows are memoised. Saving a place draws one card again, which a test checks | `PlaceCard`, `PlaceRow` |
+| Libraries without a key are left out | `metro.config.js` |
+
+Measured on 2026-12-17: the Android bundle has 5.6 MB of Hermes bytecode, and 8.5 MB with both keys. Start time, scrolling and memory on a device: **not run**.
+
 ## Configuration
 
 Read once in `app.config.ts` and `src/lib/env.ts`. Every variable is described in `.env.example`. Only publishable values are allowed in the app.
@@ -171,4 +208,5 @@ Read once in `app.config.ts` and `src/lib/env.ts`. Every variable is described i
 | Plan | Here | Why |
 | --- | --- | --- |
 | MMKV for key-value storage, and the query cache persisted in it | `expo-sqlite` key-value store, no persisted query cache | One native dependency less; persisting the cache would store Google content |
+| Error reports in every build | Libraries only in builds with a key | They add half of the bundle's size again |
 | Last route available offline | Routes need a connection | Google's terms |

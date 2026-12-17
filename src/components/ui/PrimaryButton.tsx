@@ -39,7 +39,8 @@ export function PrimaryButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: isDisabled || isBusy, busy: isBusy }}
+      aria-disabled={isDisabled || isBusy}
+      aria-busy={isBusy}
       disabled={isDisabled || isBusy}
       onPress={onPress}
       className={`min-h-[60px] flex-row items-center justify-center gap-4 rounded-chip px-6 active:opacity-80 ${

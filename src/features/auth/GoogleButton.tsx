@@ -44,7 +44,8 @@ export function GoogleButton({ onPress, isBusy }: GoogleButtonProps) {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t('auth.google')}
-      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+      aria-disabled={isBusy}
+      aria-busy={isBusy}
       disabled={isBusy}
       onPress={onPress}
       className="min-h-[60px] flex-row items-center justify-center gap-4 rounded-chip border border-line bg-surface px-6 active:opacity-80"

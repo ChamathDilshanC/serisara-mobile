@@ -15,15 +15,16 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ title, action }: SectionHeaderProps) {
   return (
-    <View className="min-h-touch flex-row items-center justify-between gap-4">
-      <Text accessibilityRole="header" className="flex-1 font-title text-heading text-ink">
+    // The action moves to a line of its own if both do not fit, as with large Tamil texts.
+    <View className="min-h-touch flex-row flex-wrap items-center gap-x-4">
+      <Text accessibilityRole="header" className="shrink grow font-title text-heading text-ink">
         {title}
       </Text>
       {action ? (
         <Pressable
           accessibilityRole="button"
           onPress={action.onPress}
-          className="min-h-touch justify-center active:opacity-70"
+          className="ml-auto min-h-touch justify-center active:opacity-70"
         >
           <Text className="font-label text-label text-muted">{action.label}</Text>
         </Pressable>

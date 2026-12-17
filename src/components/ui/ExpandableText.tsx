@@ -45,7 +45,7 @@ export function ExpandableText({ text, moreLabel, lessLabel }: ExpandableTextPro
       {isLong ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ expanded: isOpen }}
+          aria-expanded={isOpen}
           onPress={() => setIsOpen(!isOpen)}
           className="min-h-touch justify-center self-start active:opacity-70"
         >

@@ -11,10 +11,10 @@ import Storage from 'expo-sqlite/kv-store';
 import type { StateStorage } from 'zustand/middleware';
 
 /** For the persist middleware of Zustand. Browsers use storage.web.ts. */
-export const storage: StateStorage = {
-  getItem: (key) => Storage.getItemSync(key),
-  setItem: (key, value) => Storage.setItemSync(key, value),
-  removeItem: (key) => {
+export const storage = {
+  getItem: (key: string) => Storage.getItemSync(key),
+  setItem: (key: string, value: string) => Storage.setItemSync(key, value),
+  removeItem: (key: string) => {
     Storage.removeItemSync(key);
   },
-};
+} satisfies StateStorage;

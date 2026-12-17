@@ -13,15 +13,18 @@ import { MAX_FONT_SCALE, shadow } from '@/theme/tokens';
 interface FilterChipProps {
   label: string;
   isSelected: boolean;
+  /** Language of the label if it is not the app's, so that VoiceOver picks the right voice. */
+  language?: string;
   onPress: () => void;
 }
 
-export function FilterChip({ label, isSelected, onPress }: FilterChipProps) {
+export function FilterChip({ label, isSelected, language, onPress }: FilterChipProps) {
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityLabel={label}
-      accessibilityState={{ checked: isSelected }}
+      accessibilityLanguage={language}
+      aria-checked={isSelected}
       onPress={onPress}
       style={isSelected ? shadow : undefined}
       className={`h-[54px] items-center justify-center rounded-chip px-6 active:opacity-80 ${

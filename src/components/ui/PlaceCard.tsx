@@ -63,7 +63,7 @@ export const PlaceCard = memo(function PlaceCard({
         <Photo url={photoUrl} />
         <GlassPanel className="m-4">
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             maxFontSizeMultiplier={MAX_FONT_SCALE}
             className="font-label text-label text-on-dark"
           >

@@ -9,6 +9,7 @@
  */
 import { useQuery } from '@tanstack/react-query';
 
+import { track } from '@/lib/analytics';
 import { api, unwrap, type Schemas } from '@/lib/api';
 import type { RouteRequest } from '@/stores/routeRequest';
 import { MIN_STOPS_FOR_ORDER } from '@/stores/tripDraft';
@@ -40,7 +41,13 @@ export function useRoutes(request: RouteRequest | null) {
     queryKey: ['routes', body],
     queryFn: async ({ signal }) => {
       if (!body) throw new Error('A route needs two stops.');
-      return unwrap(api.POST('/v1/routes/compute', { body, signal }));
+      const answer = await unwrap(api.POST('/v1/routes/compute', { body, signal }));
+      track('route_computed', {
+        stops: (body.stops?.length ?? 0) + 2,
+        travel_mode: body.travel_mode,
+        alternatives: answer.routes.length - 1,
+      });
+      return answer;
     },
     enabled: body !== null,
     // Content from Google: not kept after the screen closes, and requested again next time.

@@ -6,6 +6,7 @@
  * @lastModified 2026-12-17
  * @module features/offline/packs
  */
+import { track } from '@/lib/analytics';
 import { api, type Schemas, unwrap } from '@/lib/api';
 import { getDatabase, removePhotos, savePhoto, transaction } from '@/lib/offline';
 
@@ -74,6 +75,7 @@ export async function downloadPack(regionId: string, onProgress: (share: number)
     );
   });
   removePhotos(regionId, version);
+  track('guide_downloaded', { places: places.length });
 }
 
 export async function removePack(regionId: string) {

@@ -39,7 +39,8 @@ export function IconCircleButton({
     <Pressable
       accessibilityRole={isOn === undefined ? 'button' : 'switch'}
       accessibilityLabel={label}
-      accessibilityState={{ disabled: isDisabled, checked: isOn }}
+      aria-disabled={isDisabled}
+      aria-checked={isOn}
       disabled={isDisabled}
       onPress={onPress}
       className={`h-touch w-touch items-center justify-center rounded-pill active:opacity-70 ${

@@ -7,7 +7,6 @@
  * @module app/_layout
  */
 import '../global.css';
-import '@/lib/i18n';
 
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { Poppins_600SemiBold } from '@expo-google-fonts/poppins';
@@ -19,9 +18,15 @@ import { useEffect, useState } from 'react';
 
 import { OfflineFrame } from '@/components/OfflineFrame';
 import { useSync } from '@/features/sync';
+import { startAnalytics, track } from '@/lib/analytics';
+import { i18n } from '@/lib/i18n';
+import { startMonitoring } from '@/lib/monitoring';
 import { createQueryClient, watchAppFocus } from '@/lib/query';
 import { startSession } from '@/stores/session';
 
+export { CrashScreen as ErrorBoundary } from '@/components/CrashScreen';
+
+startMonitoring();
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -40,6 +45,11 @@ export default function RootLayout() {
   }, [ready]);
 
   useEffect(watchAppFocus, []);
+
+  useEffect(() => {
+    startAnalytics();
+    track('app_opened', { language: i18n.language });
+  }, []);
 
   // Keys that start with "me" hold data of the signed-in user.
   useEffect(

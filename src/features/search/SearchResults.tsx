@@ -130,7 +130,7 @@ export function SearchResults({
             <View
               accessible
               accessibilityLabel={t('common.loading')}
-              accessibilityState={{ busy: true }}
+              aria-busy
               className="gap-4 pt-4"
             >
               <Skeleton className="h-16 rounded-panel" />

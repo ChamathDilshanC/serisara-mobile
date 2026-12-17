@@ -42,7 +42,7 @@ export function TabBar({ items, bottomInset }: TabBarProps) {
           key={key}
           accessibilityRole="tab"
           accessibilityLabel={label}
-          accessibilityState={{ selected: isActive }}
+          aria-selected={isActive}
           onPress={onPress}
           className="h-[60px] w-16 items-center justify-center gap-2 active:opacity-70"
         >

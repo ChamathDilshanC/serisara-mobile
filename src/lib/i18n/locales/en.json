@@ -116,7 +116,8 @@
     "saveFailed": "The name could not be saved. Please try again.",
     "unsentTitle": "Sign out and lose changes?",
     "unsentText": "Changes that are not uploaded yet: {{changes}}. Connect to the internet first to keep them.",
-    "unsentConfirm": "Sign out anyway"
+    "unsentConfirm": "Sign out anyway",
+    "language": "Language"
   },
   "errors": {
     "request": "Request {{id}}",
@@ -151,6 +152,10 @@
     "unknown": {
       "title": "Something went wrong",
       "text": "Please try again. If it keeps happening, tell us the number below."
+    },
+    "crash": {
+      "title": "Serisara has a problem",
+      "text": "Please try again. If that does not help, close the app and open it again."
     }
   },
   "categories": {

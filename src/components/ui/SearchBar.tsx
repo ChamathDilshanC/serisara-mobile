@@ -75,7 +75,7 @@ export function SearchBar(props: ButtonProps | FieldProps) {
           autoCorrect={false}
           autoFocus
           // The border shows the focus instead of the square outline of browsers.
-          className="h-full flex-1 pl-8 font-body text-body leading-none text-ink outline-none"
+          className="h-full min-w-0 flex-1 pl-8 font-body text-body leading-none text-ink outline-none"
         />
       )}
       <View className="h-8 w-px bg-line" />
