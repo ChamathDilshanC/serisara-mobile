@@ -1,0 +1,15 @@
+# Testing strategy
+
+| Level | Scope | Tool |
+| --- | --- | --- |
+| Unit | Mapping, formatting, stores, outbox rules, tokens and contrast | Jest |
+| Component | States and interaction of shared components | React Native Testing Library |
+| Screen | Loading, content, empty, error and offline of each screen | The same, in mock mode |
+| Manual | Look, gestures, map, real device features | Emulator or browser, recorded in the pull request |
+| End to end | Main workflows on a device | Maestro, **Proposed** |
+
+- Tests query by role, label and text, as a user would, not by test ID.
+- The network is never used. Tests run the real client against mock mode or a stubbed `fetch`.
+- Every API error type the app handles has a test.
+- A test proves that no Google content reaches storage.
+- Never lower a threshold or weaken an assertion to get a green run.
