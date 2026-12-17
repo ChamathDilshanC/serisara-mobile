@@ -31,6 +31,8 @@ jest.mock('expo-secure-store', () => {
 });
 
 jest.mock('expo-web-browser', () => ({
+  WebBrowserResultType: { CANCEL: 'cancel' },
+  openBrowserAsync: jest.fn(),
   openAuthSessionAsync: jest.fn(),
   maybeCompleteAuthSession: jest.fn(() => ({ type: 'failed', message: '' })),
 }));

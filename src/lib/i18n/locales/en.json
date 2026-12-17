@@ -369,5 +369,14 @@
       "unavailable": "This does not work right now. Please ask for a new code in a moment.",
       "unknown": "That did not work. Please ask for a new code."
     }
+  },
+  "about": {
+    "title": "About",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "agree": "By continuing you agree to the Terms of Use. The Privacy Policy explains what happens with your data.",
+    "version": "Version {{version}}",
+    "demoVersion": "Version {{version}}, demo mode",
+    "noServer": "The demo has no server, so this page cannot be opened here."
   }
 }
