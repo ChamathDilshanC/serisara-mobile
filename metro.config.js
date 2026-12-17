@@ -1,4 +1,8 @@
 const { getDefaultConfig } = require('expo/metro-config');
 const { withNativeWind } = require('nativewind/metro');
 
-module.exports = withNativeWind(getDefaultConfig(__dirname), { input: './global.css' });
+const config = getDefaultConfig(__dirname);
+// The browser version of SQLite.
+config.resolver.assetExts.push('wasm');
+
+module.exports = withNativeWind(config, { input: './global.css' });

@@ -7,7 +7,7 @@
  * @lastModified 2026-12-17
  * @module lib/query
  */
-import { focusManager, QueryClient } from '@tanstack/react-query';
+import { focusManager, onlineManager, QueryClient } from '@tanstack/react-query';
 import { AppState, Platform } from 'react-native';
 
 import { ApiError } from './api';
@@ -19,6 +19,8 @@ const MAX_RETRIES = 2;
  * tells the user how long to wait.
  */
 function shouldRetry(failures: number, error: Error) {
+  // Without a connection a retry only delays the answer.
+  if (!onlineManager.isOnline()) return false;
   return failures < MAX_RETRIES && error instanceof ApiError && error.isPassing;
 }
 
@@ -31,9 +33,10 @@ function retryDelay(attempt: number) {
 export function createQueryClient() {
   return new QueryClient({
     defaultOptions: {
-      queries: { staleTime: 60_000, retry: shouldRetry, retryDelay },
+      // "always": without a connection a query has to run, so that it can use the stored copy.
+      queries: { staleTime: 60_000, retry: shouldRetry, retryDelay, networkMode: 'always' },
       // A write may have worked although the answer got lost, so only the user repeats it.
-      mutations: { retry: false },
+      mutations: { retry: false, networkMode: 'always' },
     },
   });
 }

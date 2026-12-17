@@ -17,6 +17,7 @@ import * as maps from '@/lib/maps';
 import { storage } from '@/lib/storage';
 import { useRouteRequest } from '@/stores/routeRequest';
 import { useTripDraft } from '@/stores/tripDraft';
+import { signInForTest } from '@/testing';
 
 const open = (initialUrl: string) => renderRouter('./app', { initialUrl });
 const press = async (role: string, name: string | RegExp) =>
@@ -72,7 +73,8 @@ function touchAt(y: number, time: number) {
 
 const unlocated = jest.mocked(Location.getForegroundPermissionsAsync).getMockImplementation();
 
-beforeEach(() => {
+beforeEach(async () => {
+  await signInForTest();
   useTripDraft.getState().clear();
   useRouteRequest.setState({ request: null });
   jest.mocked(Location.getForegroundPermissionsAsync).mockImplementation(unlocated);

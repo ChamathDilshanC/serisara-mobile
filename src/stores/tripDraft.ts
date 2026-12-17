@@ -36,7 +36,17 @@ export interface DraftStop {
 export type NewStop = Pick<DraftStop, 'name' | 'position' | 'placeId' | 'googlePlaceId'> &
   Partial<Pick<DraftStop, 'label' | 'dwellMinutes'>>;
 
+interface LoadedTrip {
+  tripId: string;
+  title: string;
+  travelMode: TravelMode;
+  stops: NewStop[];
+}
+
 interface TripDraft {
+  /** The saved trip that is being changed, or null for a new one. */
+  tripId: string | null;
+  title: string;
   stops: DraftStop[];
   travelMode: TravelMode;
   isBestOrder: boolean;
@@ -49,11 +59,23 @@ interface TripDraft {
   setOrder: (keys: string[]) => void;
   setTravelMode: (travelMode: TravelMode) => void;
   setBestOrder: (isBestOrder: boolean) => void;
+  /** Replaces the draft with a saved trip. */
+  load: (trip: LoadedTrip) => void;
+  /** Turns the draft into a new trip, because the saved one is gone. */
+  unlink: () => void;
   clear: () => void;
 }
 
-const EMPTY = { stops: [], travelMode: 'DRIVE', isBestOrder: false } as const;
+const EMPTY = { tripId: null, title: '', travelMode: 'DRIVE', isBestOrder: false } as const;
 let counter = 0;
+
+const toDraftStop = (stop: NewStop): DraftStop => {
+  counter += 1;
+  return { label: null, dwellMinutes: 0, ...stop, key: `stop-${counter}` };
+};
+
+/** Gives saved stops the keys that lists need. */
+export const toDraftStops = (stops: NewStop[]) => stops.map(toDraftStop);
 
 export const useTripDraft = create<TripDraft>()((set) => ({
   ...EMPTY,
@@ -61,8 +83,7 @@ export const useTripDraft = create<TripDraft>()((set) => ({
   addStop: (stop, at = 'end') =>
     set(({ stops }) => {
       if (stops.length >= MAX_STOPS) return {};
-      counter += 1;
-      const added = { label: null, dwellMinutes: 0, ...stop, key: `stop-${counter}` };
+      const added = toDraftStop(stop);
       return { stops: at === 'start' ? [added, ...stops] : [...stops, added] };
     }),
   changeStop: (key, values) =>
@@ -86,6 +107,8 @@ export const useTripDraft = create<TripDraft>()((set) => ({
     }),
   setTravelMode: (travelMode) => set({ travelMode }),
   setBestOrder: (isBestOrder) => set({ isBestOrder }),
+  load: ({ stops, ...trip }) => set({ ...trip, stops: toDraftStops(stops), isBestOrder: false }),
+  unlink: () => set({ tripId: null }),
   clear: () => set({ ...EMPTY, stops: [] }),
 }));
 

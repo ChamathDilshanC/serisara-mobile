@@ -20,8 +20,6 @@ export interface AuthAction {
 export function useAuthAction(): AuthAction {
   const { mutate, reset, isPending, error } = useMutation({
     mutationFn: (action: () => Promise<void>) => action(),
-    // Offline, TanStack Query would wait silently for a connection.
-    networkMode: 'always',
   });
   const problem = error instanceof AuthProblem ? error.kind : error ? 'unknown' : null;
   return { run: (action) => mutate(action), reset, isBusy: isPending, problem };

@@ -100,7 +100,7 @@ export function SearchResults({
     [isUserPosition, openPlace, t],
   );
 
-  const isLoading = places.isPending || (isSearching && suggestions.isPending);
+  const isLoading = places.isPending || (isSearching && suggestions.isLoading);
   const found = isSearching ? (suggestions.data ?? []) : [];
   const isEmpty =
     !isLoading &&
@@ -145,6 +145,7 @@ export function SearchResults({
           {isSearching ? (
             <SuggestionList
               suggestions={found}
+              isForbidden={suggestions.isForbidden}
               error={suggestions.error}
               onRetry={suggestions.refetch}
               onSelect={openSuggestion}

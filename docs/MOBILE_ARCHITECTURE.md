@@ -109,7 +109,7 @@ sequenceDiagram
   A->>B: Bearer token with every request
 ```
 
-- Looking around, searching and planning need no account. Saving places and trips does.
+- Guests can look around, search our own places and plan a trip. Google search, routes, offline guides and saving need an account, because the API refuses guests there. Mock mode refuses them too.
 - `src/lib/auth` hides the service behind one interface. Mock mode accepts any address with the code 123456.
 - A session is larger than the 2048 bytes that an entry of SecureStore may safely hold, so it is stored in parts.
 - Supabase reports no session if the access token ran out while there is no connection. The app then shows the user of the stored session, because saved trips must open offline. The token is renewed when the connection is back; only a refusal by the server signs the user out.
@@ -128,7 +128,39 @@ sequenceDiagram
 
 ## Offline
 
-Offline means our own places, tips and photos, and the stops of saved trips. Changes made offline go to an outbox and are sent in order once a connection is back. A create carries an `Idempotency-Key`, so a retry cannot duplicate a trip.
+Offline means our own places, tips and photos, and the stops of saved trips.
+
+```mermaid
+flowchart LR
+  screens["Screens"] -- "read and write" --> db[("SQLite: packs, trips, favorites")]
+  db -- "every change adds an entry" --> outbox[("outbox")]
+  outbox -- "1. push, in order" --> api["API, Supabase"]
+  api -- "2. pull" --> db
+  api -- "guide pack" --> packs["features/offline"]
+  packs --> db
+  packs --> files["Photo files"]
+```
+
+| Topic | Rule |
+| --- | --- |
+| Saved trips and places | The device is read and written first, so a tap works at once and without a connection |
+| When a sync runs | After sign-in, after a change, when the connection or the app returns, and a minute after a failure |
+| Temporary failure (no connection, 401, 429, 5xx) | The entry stays with its body and key, and everything after it waits |
+| Final refusal (other 4xx) | The entry goes, and the trip is marked "Only on this device" |
+| Create a trip | Sends an `Idempotency-Key`, so a lost answer cannot create it twice |
+| Change elsewhere and here | The change that waits on this device wins. There is no merging |
+| Pull | Trips whose time of change differs are read again. Trips missing on the server are removed |
+| Saved places | Keep a copy of our own place, renewed daily, at most 20 per sync |
+| Guide pack | Photos first, then one transaction. An older version stays in use until the new one is complete |
+| Places without a connection | Home, search and place details fall back to packs and copies |
+| Signing out | Removes trips, saved places and waiting changes, after a question if something would be lost. Guide packs stay |
+
+- `fromDraft` and `fromServer` in `features/trips/savedTrips.ts` are the only ways for a stop to reach the device. They drop names and positions from Google, and a test looks for both in the whole database.
+- A saved stop at a Google place needs a connection for its name and for routes. Opening such a trip costs one request for place details per stop.
+- Photo files lie in the documents folder, because the system may empty the cache folder. iOS therefore includes them in backups (**Open Question**: exclude them with a native module if packs grow).
+- `OfflineFrame` trusts the device's own state of the connection. NetInfo's test request to a Google server is switched off.
+
+**Verified** in Chromium against the local API and Supabase: guide download, places and trips without a connection, restart without a connection, upload afterwards, a lost answer (two requests, one trip), change and deletion. **Verified** by tests with the SQLite of Node.js: the rules in the table. **Not run:** SQLite and photo files on a device.
 
 ## Configuration
 

@@ -8,8 +8,9 @@
  */
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-import { api, unwrap, type Schemas } from '@/lib/api';
+import { api, ApiError, type Schemas, unwrap } from '@/lib/api';
 import type { Position } from '@/lib/geo';
+import { findStoredNearby } from '@/lib/offline';
 
 export type NearbyPlace = Schemas['NearbyPlace'];
 export type DiscoverFilter = 'popular' | 'nearby' | 'gems' | 'latest';
@@ -31,7 +32,11 @@ const PARAMETERS = {
   latest: { sort: 'latest' },
 } as const;
 
-/** Places around a position. Pass null while the position is unknown. */
+/**
+ * Places around a position, without a connection those of the stored guides.
+ *
+ * @param position - Null while it is unknown.
+ */
 export function useNearbyPlaces(
   position: Position | null,
   filter: DiscoverFilter,
@@ -48,10 +53,27 @@ export function useNearbyPlaces(
         category: category ?? undefined,
         radius_m: radiusM,
       };
-      const answer = await unwrap(api.GET('/v1/discover/nearby', { params: { query }, signal }));
-      return answer.places;
+      try {
+        const answer = await unwrap(api.GET('/v1/discover/nearby', { params: { query }, signal }));
+        return answer.places;
+      } catch (error) {
+        const stored =
+          error instanceof ApiError && error.isPassing
+            ? await findStoredNearby(position, {
+                // The widest choice is a limit of the API, not a wish of the user. Stored guides
+                // can be far away.
+                radiusM: radiusM < MAX_RADIUS_M ? radiusM : Infinity,
+                category,
+                sort: query.sort,
+                isGemsOnly: filter === 'gems',
+              })
+            : null;
+        if (stored) return stored;
+        throw error;
+      }
     },
     enabled: position !== null,
+    refetchOnReconnect: 'always',
     // Moving a little keeps the cards; another filter starts with the loading shapes.
     placeholderData: (previous, query) =>
       query?.queryKey.at(-1) === choice ? keepPreviousData(previous) : undefined,

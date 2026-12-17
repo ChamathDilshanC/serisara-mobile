@@ -22,10 +22,11 @@ import {
   SectionHeader,
   ToggleRow,
 } from '@/components/ui';
-import { StopList, StopSheet, TravelModeChips } from '@/features/trips';
+import { SaveTripSheet, StopList, StopSheet, TravelModeChips } from '@/features/trips';
 import { useTranslation } from '@/lib/i18n';
 import { useUserPosition } from '@/lib/location';
 import { useGoBack } from '@/lib/useGoBack';
+import { useSession } from '@/stores/session';
 import { useRouteRequest } from '@/stores/routeRequest';
 import { MAX_STOPS, MIN_STOPS_FOR_ORDER, useTripDraft } from '@/stores/tripDraft';
 
@@ -39,6 +40,8 @@ export default function TripScreen() {
   const { stops, travelMode, isBestOrder } = draft;
   const setRequest = useRouteRequest((state) => state.setRequest);
   const [editedKey, setEditedKey] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const isMember = useSession((state) => state.status === 'member');
   const [isDragging, setIsDragging] = useState(false);
   const isFull = stops.length >= MAX_STOPS;
   const startsHere = stops[0]?.placeId === null && stops[0].googlePlaceId === null;
@@ -123,8 +126,23 @@ export default function TripScreen() {
             isDisabled={stops.length < 2}
             onPress={showRoute}
           />
+          <PrimaryButton
+            variant="secondary"
+            label={t(draft.tripId ? 'trips.saveChanges' : 'trips.save')}
+            isDisabled={stops.length < 2}
+            onPress={() => (isMember ? setIsSaving(true) : router.push('/sign-in'))}
+          />
         </View>
       </ScrollView>
+      {isSaving ? (
+        <SaveTripSheet
+          onClose={() => setIsSaving(false)}
+          onSaved={() => {
+            draft.clear();
+            router.dismissTo('/trips');
+          }}
+        />
+      ) : null}
       <StopSheet stopKey={editedKey} onClose={() => setEditedKey(null)} />
     </>
   );

@@ -11,8 +11,9 @@ import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { EmptyState, PrimaryButton, TripsIcon } from '@/components/ui';
+import { PrimaryButton, TripsIcon } from '@/components/ui';
 import { RequireSignIn } from '@/features/auth';
+import { SavedTripList } from '@/features/trips';
 import { useTranslation } from '@/lib/i18n';
 import { useTripDraft } from '@/stores/tripDraft';
 
@@ -33,13 +34,7 @@ export default function TripsScreen() {
         />
       </View>
       <RequireSignIn icon={TripsIcon} title={t('trips.guest.title')} text={t('trips.guest.text')}>
-        <View className="flex-1 justify-center">
-          <EmptyState
-            icon={TripsIcon}
-            title={t('trips.empty.title')}
-            text={t('trips.empty.text')}
-          />
-        </View>
+        <SavedTripList />
       </RequireSignIn>
     </View>
   );

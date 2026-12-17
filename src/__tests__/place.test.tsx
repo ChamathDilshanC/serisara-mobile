@@ -14,13 +14,17 @@ import { Linking } from 'react-native';
 import { api } from '@/lib/api';
 import { PLACES } from '@/lib/api/mock/places';
 import { MAX_STOPS, useTripDraft } from '@/stores/tripDraft';
+import { signInForTest } from '@/testing';
 
 const ID = PLACES[0]?.id ?? '';
 const open = (initialUrl: string) => renderRouter('./app', { initialUrl });
 const press = async (role: string, name: string) =>
   userEvent.press(await screen.findByRole(role, { name }));
 
-beforeEach(() => useTripDraft.setState({ stops: [] }));
+beforeEach(async () => {
+  await signInForTest();
+  useTripDraft.setState({ stops: [] });
+});
 afterEach(() => jest.restoreAllMocks());
 
 test('shows name, facts and a long text that can be opened', async () => {

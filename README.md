@@ -16,14 +16,14 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M6 | Search | Implemented |
 | M7 | Trip planner and routes | Implemented |
 | M8 | Sign-in | Implemented |
-| M9 | Saved places and offline packs | Proposed |
+| M9 | Saved places and offline packs | Implemented |
 | M10 | Languages, accessibility, performance | Proposed |
 
 There is no store build, and the app has never talked to a hosted backend.
 
 ## Quick start
 
-Needs Node.js 22 or newer.
+Needs Node.js 22.13 or newer.
 
 ```bash
 npm ci

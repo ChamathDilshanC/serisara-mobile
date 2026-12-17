@@ -1,56 +1,55 @@
 /**
  * @file hooks.ts
- * @description Favourites of the user. A tap shows at once and is taken back if it cannot be
- *   stored.
+ * @description Saved places for the screens. Read from and written to the device, so a tap shows
+ *   at once, also without a connection.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-17
  * @module features/favorites/hooks
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 
-import { listFavorites, setFavorite } from './repository';
+import { announceChange } from '@/lib/offline';
+import { useSession } from '@/stores/session';
 
-const KEY = ['favorites'];
+import { listSavedPlaces, togglePlace } from './savedPlaces';
 
-/** The IDs of all saved places. Empty while they load. */
-export function useFavorites(): ReadonlySet<string> {
-  const { data } = useQuery({ queryKey: KEY, queryFn: listFavorites });
-  return useMemo(() => new Set(data), [data]);
+const keyOf = (userId: string) => ['me', 'stored', 'favorites', userId];
+
+export function useSavedPlaces() {
+  const userId = useSession((state) => state.user?.id ?? '');
+  return useQuery({
+    queryKey: keyOf(userId),
+    queryFn: () => listSavedPlaces(userId),
+    enabled: userId !== '',
+  });
 }
 
-/** Returns a stable function that saves a place, or removes it if it is saved. */
+/** The IDs of all saved places. Empty for guests and while they load. */
+export function useFavorites(): ReadonlySet<string> {
+  const { data } = useSavedPlaces();
+  return useMemo(() => new Set(data?.map(({ id }) => id)), [data]);
+}
+
+/** Returns a stable function that saves a place or removes it. Guests are asked to sign in. */
 export function useToggleFavorite() {
   const client = useQueryClient();
+  const router = useRouter();
+  const userId = useSession((state) => state.user?.id ?? '');
   const { mutate } = useMutation({
-    mutationKey: KEY,
-    // One after the other, so that two quick taps cannot overtake each other.
-    scope: { id: 'favorites' },
-    mutationFn: ({ placeId, isSaved }: { placeId: string; isSaved: boolean }) =>
-      setFavorite(placeId, isSaved),
-    onError: (_error, { placeId, isSaved }) => show(client, placeId, !isSaved),
-    onSettled: () => {
-      // With more taps waiting, the stored list would undo what they already show.
-      if (client.isMutating({ mutationKey: KEY }) > 1) return;
-      return client.invalidateQueries({ queryKey: KEY });
+    mutationFn: (placeId: string) => togglePlace(userId, placeId),
+    onSuccess: () => {
+      announceChange();
+      return client.invalidateQueries({ queryKey: keyOf(userId) });
     },
   });
   return useCallback(
     (placeId: string) => {
-      const isSaved = !(client.getQueryData<string[]>(KEY) ?? []).includes(placeId);
-      // An answer that is still on its way would overwrite the change.
-      void client.cancelQueries({ queryKey: KEY });
-      show(client, placeId, isSaved);
-      mutate({ placeId, isSaved });
+      if (userId) mutate(placeId);
+      else router.push('/sign-in');
     },
-    [client, mutate],
+    [mutate, router, userId],
   );
-}
-
-function show(client: ReturnType<typeof useQueryClient>, placeId: string, isSaved: boolean) {
-  client.setQueryData<string[]>(KEY, (ids = []) => {
-    const others = ids.filter((id) => id !== placeId);
-    return isSaved ? [...others, placeId] : others;
-  });
 }

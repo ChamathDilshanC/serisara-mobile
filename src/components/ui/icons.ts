@@ -38,4 +38,7 @@ export { default as LocateIcon } from 'lucide-react-native/icons/locate';
 export { default as NavigationIcon } from 'lucide-react-native/icons/navigation';
 export { default as PlusIcon } from 'lucide-react-native/icons/plus';
 export { default as TrashIcon } from 'lucide-react-native/icons/trash-2';
+export { default as DownloadIcon } from 'lucide-react-native/icons/download';
+export { default as ForwardIcon } from 'lucide-react-native/icons/chevron-right';
+export { default as RefreshIcon } from 'lucide-react-native/icons/refresh-cw';
 export { default as StarIcon } from 'lucide-react-native/icons/star';

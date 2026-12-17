@@ -6,7 +6,7 @@
  * @lastModified 2026-12-17
  * @module lib/api/__tests__/mock
  */
-import { api, unwrap, type Schemas } from '@/lib/api';
+import { api, unwrap, type Schemas, setTokenSource } from '@/lib/api';
 import { decodePolyline } from '@/lib/geo';
 
 const ELLA = { lat: 6.873, lng: 81.049 };
@@ -14,6 +14,7 @@ const KANDY = { lat: 7.291, lng: 80.636 };
 const COLOMBO = { lat: 6.934, lng: 79.85 };
 
 beforeAll(() => {
+  setTokenSource(async () => 'mock-token');
   globalThis.fetch = jest.fn(() =>
     Promise.reject(new Error('Mock mode must not use the network.')),
   );
@@ -148,4 +149,10 @@ test('the number of places in a guide pack is right', async () => {
     const pack = await unwrap(api.GET('/v1/offline/regions/{region_id}/bundle', { params }));
     expect(pack.places).toHaveLength(region.places_count);
   }
+});
+
+test('guests are refused where the API refuses them', async () => {
+  setTokenSource(async () => null);
+  await expect(unwrap(api.GET('/v1/offline/regions'))).rejects.toMatchObject({ status: 401 });
+  await expect(nearby()).resolves.not.toHaveLength(0);
 });

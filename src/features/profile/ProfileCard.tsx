@@ -11,12 +11,12 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { Avatar, PrimaryButton } from '@/components/ui';
-import { auth } from '@/lib/auth';
 import { useTranslation } from '@/lib/i18n';
 import { useSession } from '@/stores/session';
 
 import { useProfile } from './hooks';
 import { NameSheet } from './NameSheet';
+import { SignOutButton } from './SignOutButton';
 
 export function ProfileCard() {
   const { t } = useTranslation();
@@ -45,11 +45,7 @@ export function ProfileCard() {
           onPress={edit}
           isDisabled={!profile}
         />
-        <PrimaryButton
-          variant="secondary"
-          label={t('auth.signOut')}
-          onPress={() => void auth.signOut()}
-        />
+        <SignOutButton />
       </View>
       {isEditing && profile ? <NameSheet name={name} onClose={() => setIsEditing(false)} /> : null}
     </View>

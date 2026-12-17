@@ -30,7 +30,6 @@ export function useSaveName(onSaved: () => void) {
   const userId = useSession((state) => state.user?.id ?? '');
   return useMutation({
     mutationFn: (name: string) => saveName(userId, name.trim() || null),
-    networkMode: 'always',
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: keyOf(userId) });
       onSaved();

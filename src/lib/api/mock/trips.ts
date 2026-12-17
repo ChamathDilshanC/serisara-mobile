@@ -6,18 +6,44 @@
  * @lastModified 2026-12-17
  * @module lib/api/mock/trips
  */
+import { storage } from '@/lib/storage';
+
 import type { Schemas } from '../client';
 import { PLACES } from './places';
 
 type Trip = Schemas['Trip'];
 
-const trips = new Map<string, Trip>();
-const createdByKey = new Map<string, string>();
-let counter = 0;
+interface Memory {
+  counter: number;
+  trips: Trip[];
+  /** Trip IDs by idempotency key. */
+  createdByKey: Record<string, string>;
+}
+
+const STORAGE_KEY = 'mock-trips';
+let memory: Memory | null = null;
+
+/** Survives a restart like a real server. Otherwise the app would think all trips were deleted. */
+function getMemory(): Memory {
+  const text = memory ? null : storage.getItem(STORAGE_KEY);
+  memory ??= typeof text === 'string' ? JSON.parse(text) : null;
+  memory ??= { counter: 0, trips: [], createdByKey: {} };
+  return memory;
+}
+
+function keep(trip: Trip) {
+  const { trips } = getMemory();
+  const index = trips.findIndex(({ id }) => id === trip.id);
+  if (index < 0) trips.push(trip);
+  else trips[index] = trip;
+  void storage.setItem(STORAGE_KEY, JSON.stringify(memory));
+  return trip;
+}
 
 function nextId(kind: string) {
-  counter += 1;
-  return `00000000-0000-4000-${kind}-${String(counter).padStart(12, '0')}`;
+  const state = getMemory();
+  state.counter += 1;
+  return `00000000-0000-4000-${kind}-${String(state.counter).padStart(12, '0')}`;
 }
 
 function toStops(inputs: Schemas['TripStopInput'][]): Schemas['TripStop'][] {
@@ -40,18 +66,19 @@ function toStops(inputs: Schemas['TripStopInput'][]): Schemas['TripStop'][] {
 
 /** Newest first, without stops, like the list of the API. */
 export function listTrips(): Schemas['TripPage'] {
-  const summaries = [...trips.values()]
-    .reverse()
+  const summaries = [...getMemory().trips]
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
     .map(({ stops: _stops, route: _route, ...rest }) => rest);
   return { trips: summaries, next_cursor: null };
 }
 
 export function readTrip(id: string) {
-  return trips.get(id);
+  return getMemory().trips.find((trip) => trip.id === id);
 }
 
 export function createTrip(input: Schemas['TripCreate'], key: string | null): Trip {
-  const known = trips.get(createdByKey.get(key ?? '') ?? '');
+  const { createdByKey } = getMemory();
+  const known = readTrip(createdByKey[key ?? ''] ?? '');
   if (known) return known;
   const now = new Date().toISOString();
   const stops = toStops(input.stops ?? []);
@@ -67,9 +94,8 @@ export function createTrip(input: Schemas['TripCreate'], key: string | null): Tr
     updated_at: now,
     stops,
   };
-  trips.set(trip.id, trip);
-  if (key) createdByKey.set(key, trip.id);
-  return trip;
+  if (key) createdByKey[key] = trip.id;
+  return keep(trip);
 }
 
 export function updateTrip(trip: Trip, changes: Schemas['TripUpdate']): Trip {
@@ -80,8 +106,7 @@ export function updateTrip(trip: Trip, changes: Schemas['TripUpdate']): Trip {
     depart_at: changes.depart_at === undefined ? trip.depart_at : changes.depart_at,
     updated_at: new Date().toISOString(),
   };
-  trips.set(trip.id, updated);
-  return updated;
+  return keep(updated);
 }
 
 export function replaceStops(trip: Trip, inputs: Schemas['TripStopInput'][]): Trip {
@@ -92,10 +117,11 @@ export function replaceStops(trip: Trip, inputs: Schemas['TripStopInput'][]): Tr
     stop_count: stops.length,
     updated_at: new Date().toISOString(),
   };
-  trips.set(trip.id, updated);
-  return updated;
+  return keep(updated);
 }
 
 export function deleteTrip(id: string) {
-  return trips.delete(id);
+  const state = getMemory();
+  state.trips = state.trips.filter((trip) => trip.id !== id);
+  void storage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
