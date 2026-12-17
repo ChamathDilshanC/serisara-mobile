@@ -66,7 +66,7 @@ async function deleteWith(code: string) {
 
 test('the account, the data on the server and the data on the device are deleted', async () => {
   const { data: trip } = await api.POST('/v1/trips', {
-    params: { header: { 'idempotency-key': '7d1c1d0e-5a52-4c39-9d55-0c1f6d2a6a11' } },
+    params: { header: { 'idempotency-key': 'key-1' } },
     body: { title: 'Secret trip', travel_mode: 'DRIVE', is_public: false, stops: [] },
   });
   expect(trip?.title).toBe('Secret trip');

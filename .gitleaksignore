@@ -1,0 +1,5 @@
+# Findings of the secret scan that were checked and are not secrets. One exact finding per line,
+# each with its reason. Never add a rule, a path or a real secret: a real secret is revoked.
+
+# A made-up idempotency key in a test. Replaced later, but history is never rewritten.
+f7d91d18bf918fa98a9bebb799b64f44f375e285:src/__tests__/deleteAccount.test.tsx:generic-api-key:69
