@@ -66,6 +66,12 @@ Google content is drawn on a Google map or shown with the text "Google Maps" bes
 - `EXPO_PUBLIC_API_MODE=mock` replaces the network with fixtures typed from the same schema, so the app runs without a backend. The fixtures are part of every build, which costs a few kilobytes and keeps one code path.
 - A request is given up after 20 seconds. Queries are repeated up to twice, and only for failures that can pass by themselves. A rate limit is never repeated automatically.
 
+## Location
+
+- Asked for only after a tap on "Use my location", and only while the app is open.
+- Without it, or outside Sri Lanka, places around Kandy are shown, and the screen says so.
+- Rounded to about 100 metres before it is sent to the API. Kept in memory only.
+
 ## Offline
 
 Offline means our own places, tips and photos, and the stops of saved trips. Changes made offline go to an outbox and are sent in order once a connection is back. A create carries an `Idempotency-Key`, so a retry cannot duplicate a trip.

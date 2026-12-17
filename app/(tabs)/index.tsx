@@ -1,0 +1,72 @@
+/**
+ * @file index.tsx
+ * @description Home: greeting, search, and a carousel of places around the user.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module app/(tabs)/index
+ */
+import { useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Avatar, SearchBar, SectionHeader } from '@/components/ui';
+import {
+  type DiscoverFilter,
+  FilterChips,
+  LocationNotice,
+  PlaceCarousel,
+} from '@/features/discover';
+import { useTranslation } from '@/lib/i18n';
+import { FALLBACK_POSITION, useUserPosition } from '@/lib/location';
+
+export default function HomeScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { top } = useSafeAreaInsets();
+  const [filter, setFilter] = useState<DiscoverFilter>('popular');
+  const location = useUserPosition();
+  const position = location.position ?? (location.status === 'loading' ? null : FALLBACK_POSITION);
+
+  const openPlace = useCallback((id: string) => router.push(`/places/${id}`), [router]);
+
+  return (
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingTop: top + 24 }}
+    >
+      <View className="flex-row items-center justify-between gap-4 px-screen">
+        <View className="flex-1">
+          <Text accessibilityRole="header" className="font-title text-title text-ink">
+            {t('home.helloGuest')}
+          </Text>
+          <Text className="font-body text-body text-muted">{t('home.subline')}</Text>
+        </View>
+        <Avatar
+          name={null}
+          photoUrl={null}
+          label={t('home.openProfile')}
+          onPress={() => router.navigate('/profile')}
+        />
+      </View>
+      <View className="px-screen pb-6 pt-8">
+        <SearchBar
+          placeholder={t('home.search')}
+          filterLabel={t('home.filters')}
+          onOpen={() => router.push('/search')}
+          onFilter={() => router.push('/search?filters=open')}
+        />
+      </View>
+      <View className="px-screen">
+        <SectionHeader
+          title={t(`discover.titles.${filter}`)}
+          action={{ label: t('home.viewAll'), onPress: () => router.push('/search') }}
+        />
+      </View>
+      <FilterChips value={filter} onChange={setFilter} />
+      <LocationNotice status={location.status} onAsk={location.ask} />
+      <PlaceCarousel position={position} filter={filter} onOpen={openPlace} />
+    </ScrollView>
+  );
+}

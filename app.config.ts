@@ -8,6 +8,8 @@
  */
 import type { ExpoConfig } from 'expo/config';
 
+import en from './src/lib/i18n/locales/en.json';
+
 const config: ExpoConfig = {
   name: 'Serisara',
   slug: 'serisara',
@@ -24,6 +26,16 @@ const config: ExpoConfig = {
   web: { bundler: 'metro', output: 'single', favicon: './assets/favicon.png' },
   plugins: [
     'expo-router',
+    'expo-localization',
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission: en.location.reason,
+        // Only used while the app is open.
+        locationAlwaysAndWhenInUsePermission: false,
+        locationAlwaysPermission: false,
+      },
+    ],
     [
       'expo-splash-screen',
       { image: './assets/splash-icon.png', imageWidth: 120, backgroundColor: '#FFFFFF' },

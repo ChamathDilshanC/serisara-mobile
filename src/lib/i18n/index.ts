@@ -1,0 +1,48 @@
+/**
+ * @file index.ts
+ * @description Translations. The language of the device is used if it is one of ours, English
+ *   otherwise.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module lib/i18n/index
+ */
+import { getLocales } from 'expo-localization';
+import { createInstance } from 'i18next';
+import { initReactI18next, useTranslation } from 'react-i18next';
+
+import en from './locales/en.json';
+import si from './locales/si.json';
+import ta from './locales/ta.json';
+
+export const LANGUAGES = ['en', 'si', 'ta'] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+/** Turns a language tag into one of our languages, or null. */
+export function toLanguage(tag: string | null | undefined): Language | null {
+  return LANGUAGES.find((language) => language === tag) ?? null;
+}
+
+function deviceLanguage(): Language {
+  for (const { languageCode } of getLocales()) {
+    const language = toLanguage(languageCode);
+    if (language) return language;
+  }
+  return 'en';
+}
+
+const i18n = createInstance();
+void i18n.use(initReactI18next).init({
+  resources: { en: { translation: en }, si: { translation: si }, ta: { translation: ta } },
+  lng: deviceLanguage(),
+  fallbackLng: 'en',
+  // React Native shows text as it is, so nothing has to be escaped.
+  interpolation: { escapeValue: false },
+});
+
+/** The language that is shown now. Also the `language` of API calls. */
+export function useLanguage(): Language {
+  return toLanguage(useTranslation().i18n.language) ?? 'en';
+}
+
+export { i18n, useTranslation };

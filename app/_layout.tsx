@@ -7,6 +7,7 @@
  * @module app/_layout
  */
 import '../global.css';
+import '@/lib/i18n';
 
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { Poppins_600SemiBold } from '@expo-google-fonts/poppins';

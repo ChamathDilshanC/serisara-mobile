@@ -26,4 +26,5 @@ export { default as PinIcon } from 'lucide-react-native/icons/map-pin';
 export { default as ProfileIcon } from 'lucide-react-native/icons/user-round';
 export { default as SearchIcon } from 'lucide-react-native/icons/search';
 export { default as SendIcon } from 'lucide-react-native/icons/send';
+export { default as TripsIcon } from 'lucide-react-native/icons/map';
 export { default as StarIcon } from 'lucide-react-native/icons/star';

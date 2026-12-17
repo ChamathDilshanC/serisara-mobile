@@ -77,6 +77,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `SearchBar` | Button on the home screen, text field on the search screen |
 | `FilterChip` | One of a group, announced as a radio button |
 | `SectionHeader`, `StatChip` | |
+| `Avatar` | Photo, initials, or a neutral symbol |
 | `PrimaryButton` | Also outlined, as `secondary` |
 | `TabBar` | Labels are read aloud, not shown |
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
@@ -103,6 +104,14 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 - Colour is never the only signal.
 - Drag to reorder always has "move up" and "move down" as an alternative.
 - A route is available as text as well as a line on the map.
+
+## Screenshots
+
+Taken from Expo web in mock mode, in Chromium at 430 × 932. They show the app as it is, not a target.
+
+| Screen | Image |
+| --- | --- |
+| Home | [home.png](design/screenshots/home.png) |
 
 ## Extension points
 
