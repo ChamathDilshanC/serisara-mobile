@@ -90,6 +90,7 @@ The same facts: email address, name, user ID, precise location, search history, 
 | --- | --- |
 | Screenshots of the real app on a phone | Open. Those in [design/screenshots](design/screenshots) come from a browser and must not be used, because stores want the app as it is |
 | Feature graphic, icon in store sizes | Open |
+| Android permissions | Open. The template of Expo asks for three that the app does not use: drawing over other apps, and reading and writing shared storage up to Android 12. Remove them and test the result on a phone before submitting |
 | Age rating and target age | Open. It must match the age limit in the privacy policy |
 | Test account for the reviewers | Open. The code arrives by email, so reviewers need an address that they can read |
 | Sinhala and Tamil texts | Open |

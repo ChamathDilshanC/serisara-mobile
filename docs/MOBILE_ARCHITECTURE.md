@@ -230,6 +230,8 @@ Measured on 2026-12-17: the Android bundle has 5.6 MB of Hermes bytecode, and 8.
 
 Read once in `app.config.ts` and `src/lib/env.ts`. Every variable is described in `.env.example`. Only publishable values are allowed in the app.
 
+**Builds:** `eas.json` has two profiles for testing. `preview` runs in mock mode and refuses plain HTTP, like every build for the public. `development` loads the code from a laptop and is the only one that may use plain HTTP; `APP_VARIANT` tells `app.config.ts`, and a test checks both. There is no profile for the stores yet. See the [phone test plan](PHONE_TEST_PLAN.md).
+
 ## Decisions that differ from the first plan
 
 | Plan | Here | Why |

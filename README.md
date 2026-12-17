@@ -33,6 +33,8 @@ npm run web        # in the browser
 
 Mock mode accepts any email address with the code 123456. For the real thing, start the [backend](https://github.com/ChamathDilshanC/serisara-backend) with its local Supabase, set `EXPO_PUBLIC_API_MODE=live` and the Supabase key in `.env`, and read the sign-in emails at <http://127.0.0.1:55324>. In a browser, the API also needs `CORS_ALLOW_ORIGINS=http://localhost:8081`.
 
+To try the app on an Android phone, with or without a laptop, follow the [phone test plan](docs/PHONE_TEST_PLAN.md). Expo builds the APK; no Android Studio is needed.
+
 `npm run android` builds the native app and needs JDK 17 or 21 and the Android SDK; `npm run ios` needs a Mac with Xcode. The browser is a convenience for development, not a supported platform.
 
 | Path | Content |
@@ -56,6 +58,7 @@ Folders appear with the phase that needs them.
 | [Coding standards](docs/CODING_STANDARDS.md) | Conventions |
 | [Testing strategy](docs/TESTING_STRATEGY.md) | What is tested and how |
 | [Quality gates](docs/QUALITY_GATES.md) | Commands and thresholds |
+| [Phone test plan](docs/PHONE_TEST_PLAN.md) | Building the APK, connecting it to a laptop, list of tests to fill in |
 | [Store listing](docs/STORE_LISTING.md) | Draft of the texts and the data safety answers |
 
 The API is described in [serisara-backend](https://github.com/ChamathDilshanC/serisara-backend), the product in the [main repository](https://github.com/ChamathDilshanC/serisara).
