@@ -19,7 +19,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M9 | Saved places and offline packs | Implemented |
 | M10 | Languages, accessibility, performance | Implemented |
 
-The Sinhala and Tamil texts **need a review by native speakers**. There is no store build, and the app has never talked to a hosted backend.
+The Sinhala and Tamil texts **need a review by native speakers**; the [review kit](i18n-review/README.md) is ready. There is no store build, and the app has never talked to a hosted backend.
 
 ## Quick start
 
@@ -43,6 +43,7 @@ Mock mode accepts any email address with the code 123456. For the real thing, st
 | `src/lib/` | API client, configuration, storage, translations |
 | `src/stores/` | Client state |
 | `src/theme/` | Design tokens |
+| `scripts/`, `i18n-review/` | Table of all texts for native speakers, export and import |
 
 Folders appear with the phase that needs them.
 

@@ -1,0 +1,243 @@
+/**
+ * @file i18nContext.ts
+ * @description Tells a reviewer where each text of the app is shown and what it is for.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module scripts/i18nContext
+ */
+export interface TextContext {
+  /** The screen, with its picture in docs/design/screenshots. */
+  screen: string;
+  context: string;
+  /** Visible characters that fit. Null where the text wraps onto more lines. */
+  maxLength: number | null;
+}
+
+type Rule = [prefix: string, context: string, maxLength?: number];
+
+const BUTTON = 'Button';
+const TITLE = 'Title of the screen';
+
+/** The longest matching prefix decides, so a rule can cover one text or a whole group. */
+const SCREENS: Record<string, Rule[]> = {
+  'All screens': [
+    ['common.', BUTTON],
+    ['common.retryIn', 'Button that counts down the seconds'],
+    ['common.loading', 'Read aloud while something loads'],
+    ['common.back', 'Arrow at the top left, read aloud'],
+    ['common.close', 'Cross of a panel, read aloud'],
+    ['common.readMore', 'Shows the rest of a long text', 24],
+    ['common.readLess', 'Hides it again', 24],
+    ['tabs.', 'Symbol at the bottom of the screen, read aloud'],
+    ['units.', 'Distance or length of time beside other facts, so keep it short', 34],
+    ['errors.', 'Message when something went wrong'],
+    [
+      'errors.request',
+      'Number that the user can tell us. "Request" means a question to the server',
+    ],
+    ['errors.crash.', 'Whole screen after the app has failed'],
+    ['categories.', 'Kind of a place. Use the same word in the file of the server', 24],
+  ],
+  'Home (home.png)': [
+    ['home.hello', 'Greeting at the top'],
+    ['home.subline', 'Below the greeting'],
+    ['home.search', 'Grey hint inside the search bar. One line only', 22],
+    ['home.filters', 'Symbol in the search bar, read aloud'],
+    ['home.openProfile', 'Picture of the user, read aloud'],
+    ['home.viewAll', 'Link beside a heading', 20],
+    ['discover.filters.', 'Round button that chooses what is listed', 20],
+    ['discover.titles.', 'Heading above the list'],
+    ['discover.save', 'Heart on a place, read aloud. {{name}} is the place'],
+    ['discover.rating', 'Stars of a place, read aloud'],
+    ['discover.empty.', 'Shown if there is no place'],
+    ['location.', 'Note about the position of the user'],
+    ['location.use', BUTTON],
+    ['location.settings', BUTTON],
+    ['location.reason', 'The phone shows it when it asks for the permission'],
+  ],
+  'Saved places (saved.png)': [
+    ['saved.', TITLE],
+    ['saved.empty.', 'Shown if nothing is saved'],
+    ['saved.empty.action', BUTTON],
+    ['saved.guest.', 'Shown to people who are not signed in'],
+  ],
+  'Trips (trips.png, saved-trip.png)': [
+    ['trips.', BUTTON],
+    ['trips.title', TITLE],
+    ['trips.empty.', 'Shown if there is no trip'],
+    ['trips.guest.', 'Shown to people who are not signed in'],
+    ['trips.continue', 'Button. {{stops}} is a number'],
+    ['trips.name', 'Label of a field'],
+    ['trips.nameHint', 'Small text below the field'],
+    ['trips.noRoutes', 'Note when saving a trip'],
+    ['trips.saveFailed', 'Message when something went wrong'],
+    ['trips.stops', '{{stops}} is a number, for example "5 stops"'],
+    ['trips.pending', 'State of a trip: it is on the phone, but not on the server yet'],
+    ['trips.refused', 'State of a trip: the server did not accept it'],
+    ['trips.synced', 'State of a trip: it is on the server'],
+    ['trips.googleStop', 'Shown for a stop whose name we may not store'],
+    ['trips.needsConnection', 'Note on a saved trip without a connection'],
+    ['trips.deleteTitle', 'Question before deleting'],
+    ['trips.deleteText', 'Below the question'],
+    ['trips.replaceTitle', 'Question before another trip replaces the one that is being planned'],
+    ['trips.replaceText', 'Below the question. "Its" means the trip that is being planned'],
+  ],
+  'Profile (profile.png)': [
+    ['profile.', BUTTON],
+    ['profile.title', TITLE],
+    ['profile.guest.', 'Shown to people who are not signed in'],
+    ['profile.name', 'Label of a field'],
+    ['profile.nameHint', 'Small text below the field'],
+    ['profile.saveFailed', 'Message when something went wrong'],
+    ['profile.unsentTitle', 'Question before signing out'],
+    ['profile.unsentText', 'Below the question. {{changes}} is a number'],
+    ['profile.language', 'Heading above the languages'],
+    ['profile.settings', 'Heading'],
+    ['about.', 'Link to a page of the same name. Use the title of that page'],
+    ['about.title', 'Heading. Means: about this app'],
+    ['about.version', 'Small text at the bottom'],
+    ['about.demoVersion', 'The same in the demonstration without a server'],
+    ['about.noServer', 'Message in the demonstration without a server'],
+  ],
+  'Place details (place-details.png)': [
+    ['place.tabs.', 'Words that switch between three parts of the screen', 14],
+    ['place.distance', 'Small label above the distance'],
+    ['place.distanceLabel', 'Distance, read aloud. {{distance}} is "3 km", for example'],
+    ['place.visitTime', 'How long a visit takes, read aloud'],
+    ['place.category', 'Kind of the place, read aloud'],
+    ['place.noDescription', 'Shown instead of a description'],
+    ['place.photoCredit', 'Who took the photo'],
+    ['place.details.', 'Label on the left of a fact'],
+    ['place.yes', 'Answer beside "Hidden gem"'],
+    ['place.noTips', 'Shown instead of tips'],
+    ['place.upvotes', 'How many people found a tip helpful'],
+    ['place.tripFull', 'Message'],
+    ['place.addToTrip', BUTTON],
+    ['place.openTrip', BUTTON],
+    ['place.directions', 'Button that shows the way to the place'],
+    ['place.openInGoogleMaps', 'Button. Keep the name "Google Maps"'],
+  ],
+  'Search (search.png)': [
+    ['search.', 'Heading above a list'],
+    ['search.clearRecent', 'Link that empties the list of recent searches', 20],
+    ['search.ours', 'Heading above our own places. Keep the name "Serisara"'],
+    ['search.nothing', 'Shown if nothing was found'],
+    ['search.guest.', 'Shown to people who are not signed in'],
+  ],
+  'Filters (filters.png)': [
+    ['filters.', 'Heading in the panel'],
+    ['filters.active', 'Symbol in the search bar while a filter is on, read aloud'],
+    ['filters.all', 'Round button: every kind of place', 20],
+    ['filters.upTo', 'Round button. {{distance}} is "10 km", for example', 24],
+    ['filters.reset', BUTTON],
+    ['filters.show', BUTTON],
+  ],
+  'Trip planner (trip.png, stop.png)': [
+    ['trip.', BUTTON],
+    ['trip.title', TITLE],
+    ['trip.empty', 'Shown while there are no stops'],
+    ['trip.start', 'Below the first stop'],
+    ['trip.destination', 'Below the last stop'],
+    ['trip.stay', 'Below a stop. {{time}} is "45 min", for example'],
+    ['trip.noStay', 'Below a stop without a longer stay'],
+    ['trip.myLocation', 'Name of a stop: where the user is'],
+    ['trip.full', 'Message'],
+    ['trip.bestOrder', 'Switch that sorts the stops'],
+    ['trip.bestOrderText', 'Below the switch'],
+    ['trip.travelMode', 'Heading above car, motorbike and so on'],
+    ['trip.modes.', 'Round button: how people travel', 20],
+    ['trip.edit', 'Read aloud. {{name}} is a stop'],
+    ['trip.move', 'Read aloud. {{name}} is a stop'],
+    ['trip.moveUp', 'Button: one place up in the list'],
+    ['trip.moveDown', 'Button: one place down in the list'],
+    ['trip.ownName', 'Label of a field'],
+    ['trip.ownNameHint', 'Small text below the field'],
+    ['trip.stayHere', 'Heading above lengths of time'],
+  ],
+  'Route (route.png)': [
+    ['route.', 'Fact about the route'],
+    ['route.title', TITLE],
+    ['route.labels.', 'Label on a card that describes a route', 18],
+    ['route.delay', 'Extra time because of traffic. {{time}} is "10 min", for example'],
+    ['route.options', 'Heading above the routes to choose from'],
+    ['route.stops', 'Heading above the list of stops'],
+    ['route.updated', 'When the traffic was read. {{time}} is "14:05", for example'],
+    ['route.refresh', BUTTON],
+    ['route.keepOrder', BUTTON],
+    ['route.orderKept', 'Shown after that button was used'],
+    ['route.google', 'Button. Keep the name "Google Maps"'],
+    ['route.waze', 'Button. Keep the name "Waze"'],
+    ['route.map', 'Map, read aloud'],
+    ['route.noMap', 'Note instead of the map'],
+    ['route.legend.', 'Meaning of the colours of the line: how the traffic moves', 14],
+  ],
+  'Sign-in (sign-in.png, code.png)': [
+    ['auth.', 'Text on the screen'],
+    ['auth.signIn', BUTTON],
+    ['auth.signOut', BUTTON],
+    ['auth.title', TITLE],
+    ['auth.codeTitle', 'Title of the second step'],
+    ['auth.email', 'Label of a field'],
+    ['auth.emailHint', 'Small text below the field'],
+    ['auth.code', 'Label of a field'],
+    ['auth.codeHint', 'Small text below the field'],
+    ['auth.codeText', 'Says where the code was sent. {{email}} is an address'],
+    ['auth.sendCode', BUTTON],
+    ['auth.or', 'Between two ways to sign in', 10],
+    ['auth.google', 'Button. Keep the name "Google"'],
+    ['auth.resend', BUTTON],
+    ['auth.resendIn', 'The same button while it counts down the seconds'],
+    ['auth.changeEmail', 'Arrow at the top left, read aloud'],
+    ['auth.demo', 'Only in the demonstration without a server'],
+    ['auth.errors.', 'Message when something went wrong'],
+    ['about.agree', 'Below the buttons. Legal text, so keep the meaning'],
+  ],
+  'Offline guides (offline-guides.png, offline.png)': [
+    ['offline.', BUTTON],
+    ['offline.banner', 'Dark line at the top of every screen without a connection'],
+    ['offline.title', TITLE],
+    ['offline.subtitle', 'Below the title in a list'],
+    ['offline.text', 'Explains the screen'],
+    ['offline.places', '{{places}} is a number'],
+    ['offline.states.', 'State of a guide'],
+    ['offline.loading', 'State while a guide is downloaded'],
+    ['offline.failed', 'Message when something went wrong'],
+    ['offline.download', 'Symbol, read aloud. {{name}} is a region'],
+    ['offline.update', 'Symbol, read aloud. {{name}} is a region'],
+    ['offline.delete', 'Symbol, read aloud. {{name}} is a region'],
+    ['offline.deleteTitle', 'Question before deleting. {{name}} is a region'],
+    ['offline.deleteText', 'Below the question'],
+    ['offline.deleteConfirm', BUTTON],
+    ['offline.empty.', 'Shown if there is no guide'],
+    ['offline.guest.', 'Shown to people who are not signed in'],
+  ],
+  'Delete account (delete-account.png, delete-account-confirm.png)': [
+    ['deleteAccount.', 'Explains what will happen. It must be very clear'],
+    ['deleteAccount.title', 'Title of the screen, and the link to it on the Profile screen'],
+    ['deleteAccount.hint', 'Below that link'],
+    ['deleteAccount.items.', 'Line in the list of what is deleted'],
+    ['deleteAccount.guest', 'Shown to people who are not signed in'],
+    ['deleteAccount.demo', 'Only in the demonstration without a server'],
+    ['deleteAccount.confirm', 'Red button'],
+    ['deleteAccount.askTitle', 'Last question before deleting'],
+    ['deleteAccount.askText', 'Below the question'],
+    ['deleteAccount.doneTitle', 'Title after deleting'],
+    ['deleteAccount.doneText', 'Below that title'],
+    ['deleteAccount.toStart', BUTTON],
+    ['deleteAccount.errors.', 'Message when something went wrong'],
+  ],
+};
+
+const RULES = Object.entries(SCREENS)
+  .flatMap(([screen, rules]) =>
+    rules.map(([prefix, context, maxLength = null]) => ({ prefix, screen, context, maxLength })),
+  )
+  .sort((a, b) => b.prefix.length - a.prefix.length);
+
+/** @throws Error if no rule fits, so that a new group of texts cannot be forgotten. */
+export function contextOf(key: string): TextContext {
+  const rule = RULES.find(({ prefix }) => key.startsWith(prefix));
+  if (!rule) throw new Error(`Describe "${key}" in scripts/i18nContext.ts.`);
+  return { screen: rule.screen, context: rule.context, maxLength: rule.maxLength };
+}

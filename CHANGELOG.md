@@ -18,5 +18,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Sign-in with a code by email or with Google through Supabase, session in SecureStore that survives a start without a connection, profile with a name, and invitations to sign in on the Trips, Saved and Profile tabs.
 - Saved places and trips that work without a connection and are uploaded later, offline guides with places, tips and photos, and a line that shows a missing connection. Mock mode refuses guests where the API does.
 - Choice between English, Sinhala and Tamil on the Profile tab, a screen for crashes, error reports (Sentry) and anonymous statistics (PostHog) that are off without keys, and corrections for screen readers, large text and small screens.
+- Review kit for native speakers of Sinhala and Tamil: a table of all texts with screen, context and limits, a guide with pictures, and a strict import.
 - Links to the terms of use and the privacy policy at sign-in and under Profile, About, which also shows the version. Draft of the store listing.
 - Deleting the account under Profile, Settings, with a code by email and a last question. It also empties the device.

@@ -33,3 +33,9 @@ Thumbs.db
 .idea/
 .vscode/
 .claude/
+
+# Reviewed translations may name their reviewers, so only our own table is kept
+/i18n-review/*
+!/i18n-review/README.md
+!/i18n-review/serisara-strings.csv
+returned*.csv

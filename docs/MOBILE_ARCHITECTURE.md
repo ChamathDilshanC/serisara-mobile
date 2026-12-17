@@ -192,7 +192,7 @@ flowchart LR
 ## Languages
 
 - English, Sinhala and Tamil. The choice on the Profile tab comes first, then the language of the device, then English. A test keeps keys and placeholders of all three in step.
-- **Open Question:** the Sinhala and Tamil texts were not written by native speakers and **need a native review** before a release.
+- **Open Question:** the Sinhala and Tamil texts were not written by native speakers and **need a native review** before a release. The [review kit](../i18n-review/README.md) is ready to be sent.
 - Android and iOS list the languages in their own settings for the app. A choice made inside the app comes before that one.
 - Names, descriptions and tips of our places are shown as the API delivers them, at present in English.
 - The choice stays on the device. `profiles.locale` in the database is not written, because nothing reads it yet.

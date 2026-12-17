@@ -5,13 +5,15 @@
 | Gate | Command | Threshold |
 | --- | --- | --- |
 | Install | `npm ci` | Lockfile current |
-| Types | `npm run typecheck` | No errors, strict |
+| Types | `npm run typecheck` | No errors, strict. The app and `scripts/` are checked separately, because only the scripts may use Node.js |
 | Lint | `npm run lint` | No errors or warnings |
 | Format | `npm run format:check` | No differences |
 | Tests | `npm test -- --coverage` | All pass, 80% of lines and 70% of branches |
 | Versions | `npx expo install --check` | Every package matches the Expo SDK |
 | Bundle | `npx expo export --platform android --platform ios` | The JavaScript bundles build |
 | Secrets | Gitleaks on the full history | No finding. A checked false alarm is listed by its fingerprint and with its reason in `.gitleaksignore` |
+
+The tests also fail if the [review table of the translations](../i18n-review/README.md) is out of date.
 
 A pull request merges only when every job passes on its latest commit.
 
