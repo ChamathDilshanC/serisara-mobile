@@ -9,3 +9,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Repository created with one bootstrap commit made directly on `main` (`chore: initialize repository`), because an empty repository has no branch to open a pull request against. Every later change goes through a task branch and pull request.
 - Governance, architecture, design system, and testing and quality documents.
 - Expo SDK 58 project with strict TypeScript, Expo Router, NativeWind 4, design tokens, fonts, validated configuration, tests and CI.
+- Typed API client with problem-details errors and time limit, TanStack Query settings, and a mock mode that answers from fixtures.

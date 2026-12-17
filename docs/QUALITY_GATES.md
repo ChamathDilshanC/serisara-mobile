@@ -16,3 +16,14 @@
 A pull request merges only when every job passes on its latest commit.
 
 Native builds do not run in CI. `npx expo-doctor` and `npm audit` are run by hand when dependencies change.
+
+## API types
+
+After a change of the API, in the backend and then here:
+
+```bash
+uv run python scripts/export_openapi.py openapi.json
+npm run api:types ../backend/openapi.json
+```
+
+The contract workflow of the main repository repeats this and fails on a difference. It needs the secret `SUBMODULES_TOKEN`; until that exists, the comparison is done by hand.

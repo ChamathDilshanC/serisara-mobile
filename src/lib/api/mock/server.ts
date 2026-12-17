@@ -1,0 +1,202 @@
+/**
+ * @file server.ts
+ * @description The API of mock mode: answers requests from fixtures, with the paths, statuses and
+ *   errors of the real one.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module lib/api/mock/server
+ */
+import { distanceBetween, type Position } from '@/lib/geo';
+
+import type { Schemas } from '../client';
+import { PLACES, REGIONS, TOWNS } from './places';
+import { computeRoutes } from './routes';
+import { createTrip, deleteTrip, listTrips, readTrip, replaceStops, updateTrip } from './trips';
+
+/** Long enough to see loading states. Tests do not wait. */
+const DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 400;
+const DEFAULT_RADIUS_M = 10_000;
+const MAX_NEARBY = 50;
+const MAX_SUGGESTIONS = 5;
+
+interface Call {
+  id: string;
+  query: URLSearchParams;
+  headers: Headers;
+  /** The client is typed from the same schema, so the body is trusted here. */
+  body: never;
+}
+interface Reply {
+  status?: number;
+  body?: unknown;
+}
+type Handler = (call: Call) => Reply;
+
+function problem(status: number, type: string, detail: string): Reply {
+  return {
+    status,
+    body: { type, title: type, status, detail, request_id: 'mock' } satisfies Schemas['Problem'],
+  };
+}
+
+const ok = <T>(body: T): Reply => ({ body });
+const missing = (type = 'not_found') => problem(404, type, 'This does not exist.');
+
+function toNearby(place: Schemas['CuratedPlaceDetails'], from: Position): Schemas['NearbyPlace'] {
+  const { photos, tips: _tips, ...rest } = place;
+  return {
+    ...rest,
+    photo_url: photos[0]?.url ?? null,
+    distance_m: Math.round(distanceBetween(from, place)),
+  };
+}
+
+function nearby({ query }: Call): Reply {
+  const from = { lat: Number(query.get('lat')), lng: Number(query.get('lng')) };
+  const radius = Number(query.get('radius_m') ?? DEFAULT_RADIUS_M);
+  const category = query.get('category');
+  const places = PLACES.map((place) => toNearby(place, from))
+    .filter((place) => place.distance_m <= radius)
+    .filter((place) => !category || place.category === category)
+    .filter((place) => query.get('hidden_gems_only') !== 'true' || place.is_hidden_gem)
+    .sort((a, b) => a.distance_m - b.distance_m);
+  if (query.get('sort') === 'popular') {
+    places.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviews_count - a.reviews_count);
+  }
+  if (query.get('sort') === 'latest') places.sort((a, b) => b.id.localeCompare(a.id));
+  return ok<Schemas['NearbyResponse']>({ places: places.slice(0, MAX_NEARBY) });
+}
+
+function autocomplete({ query }: Call): Reply {
+  const text = (query.get('q') ?? '').toLowerCase();
+  const suggestions = TOWNS.filter((town) => town.name.toLowerCase().includes(text))
+    .slice(0, MAX_SUGGESTIONS)
+    .map((town) => ({
+      google_place_id: town.google_place_id,
+      main_text: town.name,
+      secondary_text: town.address ?? '',
+      types: town.types,
+    }));
+  return ok<Schemas['AutocompleteResponse']>({ suggestions });
+}
+
+function bundle({ id, headers }: Call): Reply {
+  const region = REGIONS.find((candidate) => candidate.id === id);
+  if (!region) return missing();
+  if (headers.get('If-None-Match') === `"${region.version}"`) return { status: 304 };
+  const [west, south, east, north] = region.bbox;
+  const places = PLACES.filter(
+    ({ lat, lng }) => lat >= south && lat <= north && lng >= west && lng <= east,
+  );
+  return ok<Schemas['OfflineBundle']>({
+    region,
+    places,
+    urls_expire_at: new Date(Date.now() + 3_600_000).toISOString(),
+  });
+}
+
+function tripRoute({ id }: Call): Reply {
+  const trip = readTrip(id);
+  if (!trip) return missing();
+  const points = trip.stops.flatMap((stop) => {
+    const known = TOWNS.find((town) => town.google_place_id === stop.google_place_id);
+    const lat = stop.lat ?? known?.lat;
+    const lng = stop.lng ?? known?.lng;
+    return lat == null || lng == null ? [] : [{ lat, lng, dwell_minutes: stop.dwell_minutes }];
+  });
+  const [origin, ...rest] = points;
+  const destination = rest.pop();
+  if (!origin || !destination) {
+    return problem(409, 'trip_not_routable', 'A route needs at least two stops.');
+  }
+  return ok(
+    computeRoutes({
+      origin,
+      destination,
+      stops: rest,
+      travel_mode: trip.travel_mode,
+      departure_time: 'now',
+      traffic: true,
+      alternatives: false,
+      optimize_order: false,
+      include_steps: false,
+      language: 'en',
+    }),
+  );
+}
+
+/** Runs a handler for an existing trip, or answers 404. */
+function withTrip(handle: (trip: Schemas['Trip'], call: Call) => Reply): Handler {
+  return (call) => {
+    const trip = readTrip(call.id);
+    return trip ? handle(trip, call) : missing();
+  };
+}
+
+const HANDLERS: [string, RegExp, Handler][] = [
+  ['GET', /^\/v1\/discover\/nearby$/, nearby],
+  [
+    'GET',
+    /^\/v1\/discover\/places\/([^/]+)$/,
+    ({ id }) => {
+      const found = PLACES.find((place) => place.id === id);
+      return found ? ok(found) : missing('place_not_found');
+    },
+  ],
+  ['GET', /^\/v1\/places\/autocomplete$/, autocomplete],
+  [
+    'GET',
+    /^\/v1\/places\/([^/]+)$/,
+    ({ id }) => {
+      const found = TOWNS.find((town) => town.google_place_id === id);
+      return found ? ok(found) : missing('place_not_found');
+    },
+  ],
+  ['POST', /^\/v1\/routes\/compute$/, ({ body }) => ok(computeRoutes(body))],
+  ['GET', /^\/v1\/trips$/, () => ok(listTrips())],
+  [
+    'POST',
+    /^\/v1\/trips$/,
+    ({ body, headers }) => ({
+      status: 201,
+      body: createTrip(body, headers.get('Idempotency-Key')),
+    }),
+  ],
+  ['GET', /^\/v1\/trips\/([^/]+)$/, withTrip((trip) => ok(trip))],
+  ['PATCH', /^\/v1\/trips\/([^/]+)$/, withTrip((trip, { body }) => ok(updateTrip(trip, body)))],
+  ['DELETE', /^\/v1\/trips\/([^/]+)$/, ({ id }) => (deleteTrip(id) ? { status: 204 } : missing())],
+  [
+    'PUT',
+    /^\/v1\/trips\/([^/]+)\/stops$/,
+    withTrip((trip, { body }) => ok(replaceStops(trip, (body as Schemas['StopsReplace']).stops))),
+  ],
+  ['POST', /^\/v1\/trips\/([^/]+)\/route$/, tripRoute],
+  ['GET', /^\/v1\/offline\/regions$/, () => ok<Schemas['OfflineRegions']>({ regions: REGIONS })],
+  ['GET', /^\/v1\/offline\/regions\/([^/]+)\/bundle$/, bundle],
+];
+
+/** Answers a request the way the API would. */
+export async function answer(request: Request): Promise<Response> {
+  if (DELAY_MS > 0) await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
+  const url = new URL(request.url);
+  const text = request.method === 'GET' ? '' : await request.text();
+  let reply = missing();
+  for (const [method, pattern, handle] of HANDLERS) {
+    const match = method === request.method ? pattern.exec(url.pathname) : null;
+    if (match) {
+      reply = handle({
+        id: decodeURIComponent(match[1] ?? ''),
+        query: url.searchParams,
+        headers: request.headers,
+        body: (text ? JSON.parse(text) : undefined) as never,
+      });
+      break;
+    }
+  }
+  const status = reply.status ?? 200;
+  return new Response(reply.body === undefined ? null : JSON.stringify(reply.body), {
+    status,
+    headers: { 'Content-Type': status < 400 ? 'application/json' : 'application/problem+json' },
+  });
+}
