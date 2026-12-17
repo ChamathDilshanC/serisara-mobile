@@ -1,0 +1,52 @@
+/**
+ * @file appConfig.test.ts
+ * @description Only the development build may use connections without encryption.
+ * @author ChamathDilshanC
+ * @created 2026-12-17
+ * @lastModified 2026-12-17
+ * @module __tests__/appConfig
+ */
+import type { ExpoConfig } from 'expo/config';
+
+import eas from '../../eas.json';
+
+/** The app configuration as a build with this variant reads it. */
+function configOf(variant?: string): ExpoConfig {
+  const before = process.env.APP_VARIANT;
+  if (variant) process.env.APP_VARIANT = variant;
+  else delete process.env.APP_VARIANT;
+  let config: ExpoConfig | undefined;
+  jest.isolateModules(() => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- Read again per variant.
+    config = (require('../../app.config') as { default: ExpoConfig }).default;
+  });
+  if (before === undefined) delete process.env.APP_VARIANT;
+  else process.env.APP_VARIANT = before;
+  if (!config) throw new Error('No configuration.');
+  return config;
+}
+
+const buildProperties = (config: ExpoConfig) =>
+  config.plugins?.find((plugin) => plugin[0] === 'expo-build-properties')?.[1];
+
+test.each([
+  ['development', true],
+  ['production', false],
+  [undefined, false],
+])('variant %s: plain HTTP is %s', (variant, isAllowed) => {
+  expect(buildProperties(configOf(variant))).toEqual({
+    android: { usesCleartextTraffic: isAllowed },
+  });
+});
+
+test('only the development profile asks for that variant', () => {
+  const variants = Object.entries(eas.build).map(([name, profile]) => [
+    name,
+    'env' in profile && 'APP_VARIANT' in profile.env ? profile.env.APP_VARIANT : undefined,
+  ]);
+  expect(variants).toEqual([
+    ['base', undefined],
+    ['development', 'development'],
+    ['preview', undefined],
+  ]);
+});

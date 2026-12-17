@@ -22,6 +22,10 @@ const systemTexts = ({ location }: typeof en) => ({
 const androidMapsKey = process.env.GOOGLE_MAPS_ANDROID_KEY || undefined;
 const iosMapsKey = process.env.GOOGLE_MAPS_IOS_KEY || undefined;
 
+// Set by the "development" profile in eas.json. That build talks to a laptop in the same network,
+// which has no certificate. Every other build refuses plain HTTP.
+const isDevelopmentBuild = process.env.APP_VARIANT === 'development';
+
 const config: ExpoConfig = {
   name: 'Serisara',
   slug: 'serisara',
@@ -42,6 +46,7 @@ const config: ExpoConfig = {
     // Lists the languages in the settings of the system, where each app can have its own.
     ['expo-localization', { supportedLocales: ['en', 'si', 'ta'] }],
     'expo-web-browser',
+    ['expo-build-properties', { android: { usesCleartextTraffic: isDevelopmentBuild } }],
     // Nothing is locked with the face, so the permission text is left out.
     ['expo-secure-store', { faceIDPermission: false }],
     [
