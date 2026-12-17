@@ -9,6 +9,7 @@
 | End to end | Main workflows on a device | Maestro, **Proposed** |
 
 - Tests query by role, label and text, as a user would, not by test ID.
+- SQL runs for real, in the SQLite of Node.js (`__mocks__/expo-sqlite.ts`). Needs Node.js 22.13 or newer.
 - The network is never used. Tests run the real client against mock mode or a stubbed `fetch`.
 - Every API error type the app handles has a test.
 - A test proves that no Google content reaches storage.

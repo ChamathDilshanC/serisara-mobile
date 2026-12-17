@@ -7,7 +7,8 @@
     "readMore": "Read more",
     "readLess": "Read less",
     "close": "Close",
-    "save": "Save"
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "tabs": {
     "home": "Home",
@@ -67,7 +68,8 @@
     "guest": {
       "title": "Keep your favourite places",
       "text": "Sign in to save places and find them on every device."
-    }
+    },
+    "title": "Saved"
   },
   "trips": {
     "empty": {
@@ -79,8 +81,27 @@
     "continue": "Continue planning ({{stops}})",
     "guest": {
       "title": "Keep your trips",
-      "text": "You can plan without an account. Sign in to save a trip."
-    }
+      "text": "You can plan without an account. Sign in for routes and to save a trip."
+    },
+    "save": "Save trip",
+    "saveChanges": "Save changes",
+    "name": "Name of the trip",
+    "nameHint": "For example \"Hill country in May\"",
+    "noRoutes": "The stops are saved. Routes and times are always calculated again.",
+    "saveFailed": "The trip could not be saved on this device.",
+    "stops": "{{stops}} stops",
+    "pending": "Waiting to be uploaded",
+    "refused": "Only on this device. Please save it again.",
+    "synced": "Saved in your account",
+    "googleStop": "Place from Google Maps",
+    "needsConnection": "Some stops come from Google Maps. Their names and positions need a connection.",
+    "edit": "Change trip",
+    "delete": "Delete trip",
+    "deleteTitle": "Delete this trip?",
+    "deleteText": "It is removed from all your devices.",
+    "replaceTitle": "Replace the trip you are planning?",
+    "replaceText": "Its stops are not saved yet.",
+    "replace": "Replace"
   },
   "profile": {
     "guest": {
@@ -92,7 +113,10 @@
     "nameHint": "Shown on your start screen",
     "addName": "Add your name",
     "editName": "Change name",
-    "saveFailed": "The name could not be saved. Please try again."
+    "saveFailed": "The name could not be saved. Please try again.",
+    "unsentTitle": "Sign out and lose changes?",
+    "unsentText": "Changes that are not uploaded yet: {{changes}}. Connect to the internet first to keep them.",
+    "unsentConfirm": "Sign out anyway"
   },
   "errors": {
     "request": "Request {{id}}",
@@ -178,6 +202,10 @@
     },
     "nothingFiltered": {
       "text": "Try another category or a larger distance."
+    },
+    "guest": {
+      "title": "Search all of Sri Lanka",
+      "text": "Sign in to find towns and addresses too."
     }
   },
   "filters": {
@@ -276,6 +304,34 @@
       "network": "No connection. Please try again.",
       "unavailable": "Sign-in is not available right now. Please try again in a moment.",
       "unknown": "That did not work. Please try again."
+    }
+  },
+  "offline": {
+    "banner": "No connection. Saved trips and offline guides still work.",
+    "title": "Offline guides",
+    "subtitle": "Places, tips and photos without a connection",
+    "text": "Download a region to see its places, tips and photos without a connection. Routes and maps always need one.",
+    "places": "{{places}} places",
+    "states": {
+      "available": "Not downloaded",
+      "stored": "On this device",
+      "outdated": "Update available"
+    },
+    "loading": "Downloading, {{percent}}%",
+    "failed": "Download failed. Please try again.",
+    "download": "Download {{name}}",
+    "update": "Update {{name}}",
+    "delete": "Delete {{name}} from this device",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteText": "You can download the guide again at any time.",
+    "deleteConfirm": "Delete guide",
+    "empty": {
+      "title": "No guides yet",
+      "text": "Offline guides appear here as soon as they are ready."
+    },
+    "guest": {
+      "title": "Take guides with you",
+      "text": "Sign in to download regions to this device."
     }
   }
 }

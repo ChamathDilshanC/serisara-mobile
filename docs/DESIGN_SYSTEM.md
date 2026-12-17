@@ -84,6 +84,9 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `TextField`, `ToggleRow` | Input with label, hint and error; switch whose whole row can be tapped |
 | `SectionHeader`, `StatChip` | |
 | `Avatar` | Photo, initials, or a neutral symbol |
+| `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
+| `ConfirmSheet` | Before something that cannot be undone. The button names the action |
+| `OfflineFrame` | Dark line above every screen while there is no connection |
 | `PrimaryButton` | Also outlined, as `secondary` |
 | `GoogleButton` | In the sign-in feature. Google's rules require its logo in the original colours and no other icon |
 | `TabBar` | Labels are read aloud, not shown |
@@ -123,6 +126,8 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
 | Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |
 | Route, without a map | [route.png](design/screenshots/route.png) |
+| Saved places, trips | [saved.png](design/screenshots/saved.png), [trips.png](design/screenshots/trips.png), [saved-trip.png](design/screenshots/saved-trip.png) |
+| Offline guides, without a connection | [offline-guides.png](design/screenshots/offline-guides.png), [offline.png](design/screenshots/offline.png) |
 | Sign-in | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
 | Profile | [profile.png](design/screenshots/profile.png) |
 

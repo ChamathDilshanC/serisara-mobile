@@ -15,9 +15,10 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
+import { OfflineFrame } from '@/components/OfflineFrame';
+import { useSync } from '@/features/sync';
 import { createQueryClient, watchAppFocus } from '@/lib/query';
 import { startSession } from '@/stores/session';
 
@@ -42,15 +43,28 @@ export default function RootLayout() {
 
   // Keys that start with "me" hold data of the signed-in user.
   useEffect(
-    () => startSession(() => queryClient.removeQueries({ queryKey: ['me'] })),
+    () =>
+      startSession((hadUser) => {
+        if (hadUser) queryClient.removeQueries({ queryKey: ['me'] });
+        // What was refused to a guest may work now.
+        void queryClient.resetQueries({ predicate: ({ state }) => state.status === 'error' });
+      }),
     [queryClient],
   );
 
   if (!ready) return null;
   return (
     <QueryClientProvider client={queryClient}>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: 'white' } }} />
+      <Sync />
+      <OfflineFrame>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: 'white' } }} />
+      </OfflineFrame>
     </QueryClientProvider>
   );
+}
+
+/** A component of its own, because the sync needs the query client from above it. */
+function Sync() {
+  useSync();
+  return null;
 }

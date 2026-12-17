@@ -6,6 +6,8 @@
  * @lastModified 2026-12-17
  * @module lib/__tests__/query
  */
+import { onlineManager } from '@tanstack/react-query';
+
 import { ApiError } from '@/lib/api';
 import { createQueryClient } from '@/lib/query';
 
@@ -20,6 +22,12 @@ function retries(failures: number, failure: Error) {
 test.each(['network', 'timeout', 'provider_failed'])('repeats what can pass: %s', (type) => {
   expect(retries(0, error(type, 0))).toBe(true);
   expect(retries(2, error(type, 0))).toBe(false);
+});
+
+test('repeats nothing without a connection', () => {
+  onlineManager.setOnline(false);
+  expect(retries(0, error('network', 0))).toBe(false);
+  onlineManager.setOnline(true);
 });
 
 test.each([

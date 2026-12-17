@@ -6,11 +6,12 @@
  * @lastModified 2026-12-17
  * @module features/search/SuggestionList
  */
+import { useRouter } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import { ApiErrorState } from '@/components/ApiErrorState';
 import { GoogleMapsCredit } from '@/components/GoogleMapsCredit';
-import { PinIcon, SectionHeader } from '@/components/ui';
+import { ListRow, PinIcon, ProfileIcon, SectionHeader } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 import { colors } from '@/theme/tokens';
 
@@ -18,6 +19,8 @@ import type { Suggestion } from './useSuggestions';
 
 interface SuggestionListProps {
   suggestions: Suggestion[];
+  /** True for guests. They get an invitation to sign in instead. */
+  isForbidden: boolean;
   error: Error | null;
   onRetry: () => void;
   onSelect: (suggestion: Suggestion) => void;
@@ -25,8 +28,27 @@ interface SuggestionListProps {
 
 const ICON_SIZE = 20;
 
-export function SuggestionList({ suggestions, error, onRetry, onSelect }: SuggestionListProps) {
+export function SuggestionList({
+  suggestions,
+  isForbidden,
+  error,
+  onRetry,
+  onSelect,
+}: SuggestionListProps) {
   const { t } = useTranslation();
+  const router = useRouter();
+  if (isForbidden) {
+    return (
+      <View className="pt-4">
+        <ListRow
+          icon={ProfileIcon}
+          title={t('search.guest.title')}
+          details={t('search.guest.text')}
+          onPress={() => router.push('/sign-in')}
+        />
+      </View>
+    );
+  }
   if (error) return <ApiErrorState error={error} onRetry={onRetry} />;
   if (suggestions.length === 0) return null;
   return (

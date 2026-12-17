@@ -7,6 +7,7 @@
  * @lastModified 2026-12-17
  * @module components/ApiErrorState
  */
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { ApiError } from '@/lib/api';
@@ -31,7 +32,7 @@ function kindOf(error: Error) {
   return error.isPassing ? 'unavailable' : 'unknown';
 }
 
-const FINAL = new Set(['quota', 'noRoute', 'unauthorized', 'notFound']);
+const FINAL = new Set(['quota', 'noRoute', 'notFound']);
 
 /** Counts down the seconds of `Retry-After`. Starts again for every new error. */
 function useSecondsLeft(error: Error) {
@@ -52,6 +53,7 @@ function useSecondsLeft(error: Error) {
 
 export function ApiErrorState({ error, onRetry }: ApiErrorStateProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const seconds = useSecondsLeft(error);
   const kind = kindOf(error);
   const requestId = error instanceof ApiError ? error.requestId : null;
@@ -64,11 +66,13 @@ export function ApiErrorState({ error, onRetry }: ApiErrorStateProps) {
       action={
         FINAL.has(kind)
           ? undefined
-          : {
-              label: seconds > 0 ? t('common.retryIn', { seconds }) : t('common.retry'),
-              onPress: onRetry,
-              isDisabled: seconds > 0,
-            }
+          : kind === 'unauthorized'
+            ? { label: t('auth.signIn'), onPress: () => router.push('/sign-in') }
+            : {
+                label: seconds > 0 ? t('common.retryIn', { seconds }) : t('common.retry'),
+                onPress: onRetry,
+                isDisabled: seconds > 0,
+              }
       }
     />
   );

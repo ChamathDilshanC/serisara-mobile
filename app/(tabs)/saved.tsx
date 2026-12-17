@@ -1,31 +1,40 @@
 /**
  * @file saved.tsx
- * @description Saved tab. The list of places follows with the offline phase.
+ * @description Saved tab: guide packs for everybody, and the saved places of signed-in users.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-17
  * @module app/(tabs)/saved
  */
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { EmptyState, HeartIcon } from '@/components/ui';
+import { DownloadIcon, HeartIcon, ListRow } from '@/components/ui';
 import { RequireSignIn } from '@/features/auth';
+import { SavedPlaceList } from '@/features/favorites';
 import { useTranslation } from '@/lib/i18n';
 
 export default function SavedScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { top } = useSafeAreaInsets();
   return (
-    <RequireSignIn icon={HeartIcon} title={t('saved.guest.title')} text={t('saved.guest.text')}>
-      <View className="flex-1 justify-center">
-        <EmptyState
-          icon={HeartIcon}
-          title={t('saved.empty.title')}
-          text={t('saved.empty.text')}
-          action={{ label: t('saved.empty.action'), onPress: () => router.navigate('/') }}
+    <View className="flex-1" style={{ paddingTop: top + 24 }}>
+      <View className="gap-6 px-screen pb-4">
+        <Text accessibilityRole="header" className="font-title text-title text-ink">
+          {t('saved.title')}
+        </Text>
+        <ListRow
+          icon={DownloadIcon}
+          title={t('offline.title')}
+          details={t('offline.subtitle')}
+          onPress={() => router.push('/offline')}
         />
       </View>
-    </RequireSignIn>
+      <RequireSignIn icon={HeartIcon} title={t('saved.guest.title')} text={t('saved.guest.text')}>
+        <SavedPlaceList />
+      </RequireSignIn>
+    </View>
   );
 }

@@ -14,6 +14,7 @@ import { api, unwrap, type Schemas } from '@/lib/api';
 import type { Position } from '@/lib/geo';
 import { useLanguage } from '@/lib/i18n';
 import { useDebounced } from '@/lib/useDebounced';
+import { useSession } from '@/stores/session';
 
 export type Suggestion = Schemas['Suggestion'];
 
@@ -33,6 +34,8 @@ export function useSuggestions(text: string, near: Position | null) {
   const [session, setSession] = useState(randomUUID);
   const query = useDebounced(text.trim(), DEBOUNCE_MS);
   const isLongEnough = query.length >= MIN_QUERY_LENGTH;
+  // The API refuses guests, because every request costs money.
+  const status = useSession((state) => state.status);
 
   const result = useQuery({
     queryKey: ['suggestions', query, language],
@@ -45,12 +48,18 @@ export function useSuggestions(text: string, near: Position | null) {
       );
       return suggestions;
     },
-    enabled: isLongEnough,
+    enabled: isLongEnough && status === 'member',
     placeholderData: keepPreviousData,
     // Content from Google: forgotten as soon as it is not shown.
     gcTime: 0,
   });
 
   const endSession = useCallback(() => setSession(randomUUID()), []);
-  return { ...result, data: isLongEnough ? result.data : undefined, session, endSession };
+  return {
+    ...result,
+    data: isLongEnough ? result.data : undefined,
+    isForbidden: status === 'guest',
+    session,
+    endSession,
+  };
 }

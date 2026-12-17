@@ -11,6 +11,7 @@ import * as Location from 'expo-location';
 import { renderRouter } from 'expo-router/testing-library';
 
 import { ApiError, api } from '@/lib/api';
+import { resetDevice, signInForTest } from '@/testing';
 
 const permission = jest.mocked(Location.getForegroundPermissionsAsync);
 const request = jest.mocked(Location.requestForegroundPermissionsAsync);
@@ -25,7 +26,10 @@ const press = async (role: string, name: string) =>
   userEvent.press(screen.getByRole(role, { name }));
 
 beforeEach(() => permission.mockResolvedValue(answer(false)));
-afterEach(() => jest.restoreAllMocks());
+afterEach(async () => {
+  jest.restoreAllMocks();
+  await resetDevice();
+});
 
 test('without permission it shows places around Kandy and does not ask by itself', async () => {
   await renderRouter('./app');
@@ -77,6 +81,7 @@ test('the chips change the places and the title', async () => {
 });
 
 test('a place can be saved with the heart', async () => {
+  await signInForTest();
   await renderRouter('./app');
   await screen.findByRole('button', { name: /^Temple of the Tooth/ });
   await press('switch', 'Save Temple of the Tooth');

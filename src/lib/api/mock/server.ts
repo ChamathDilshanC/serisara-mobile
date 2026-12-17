@@ -7,7 +7,7 @@
  * @lastModified 2026-12-17
  * @module lib/api/mock/server
  */
-import { distanceBetween, type Position } from '@/lib/geo';
+import { selectNearby } from '@/lib/places';
 
 import type { Schemas } from '../client';
 import { PLACES, REGIONS, TOWNS } from './places';
@@ -17,7 +17,6 @@ import { createTrip, deleteTrip, listTrips, readTrip, replaceStops, updateTrip }
 /** Long enough to see loading states. Tests do not wait. */
 const DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 400;
 const DEFAULT_RADIUS_M = 10_000;
-const MAX_NEARBY = 50;
 const MAX_SUGGESTIONS = 5;
 
 interface Call {
@@ -43,29 +42,15 @@ function problem(status: number, type: string, detail: string): Reply {
 const ok = <T>(body: T): Reply => ({ body });
 const missing = (type = 'not_found') => problem(404, type, 'This does not exist.');
 
-function toNearby(place: Schemas['CuratedPlaceDetails'], from: Position): Schemas['NearbyPlace'] {
-  const { photos, tips: _tips, ...rest } = place;
-  return {
-    ...rest,
-    photo_url: photos[0]?.url ?? null,
-    distance_m: Math.round(distanceBetween(from, place)),
-  };
-}
-
 function nearby({ query }: Call): Reply {
   const from = { lat: Number(query.get('lat')), lng: Number(query.get('lng')) };
-  const radius = Number(query.get('radius_m') ?? DEFAULT_RADIUS_M);
-  const category = query.get('category');
-  const places = PLACES.map((place) => toNearby(place, from))
-    .filter((place) => place.distance_m <= radius)
-    .filter((place) => !category || place.category === category)
-    .filter((place) => query.get('hidden_gems_only') !== 'true' || place.is_hidden_gem)
-    .sort((a, b) => a.distance_m - b.distance_m);
-  if (query.get('sort') === 'popular') {
-    places.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviews_count - a.reviews_count);
-  }
-  if (query.get('sort') === 'latest') places.sort((a, b) => b.id.localeCompare(a.id));
-  return ok<Schemas['NearbyResponse']>({ places: places.slice(0, MAX_NEARBY) });
+  const places = selectNearby(PLACES, from, {
+    radiusM: Number(query.get('radius_m') ?? DEFAULT_RADIUS_M),
+    sort: (query.get('sort') as Schemas['PlaceSort'] | null) ?? 'distance',
+    category: query.get('category'),
+    isGemsOnly: query.get('hidden_gems_only') === 'true',
+  });
+  return ok<Schemas['NearbyResponse']>({ places });
 }
 
 function autocomplete({ query }: Call): Reply {
@@ -165,7 +150,14 @@ const HANDLERS: [string, RegExp, Handler][] = [
   ],
   ['GET', /^\/v1\/trips\/([^/]+)$/, withTrip((trip) => ok(trip))],
   ['PATCH', /^\/v1\/trips\/([^/]+)$/, withTrip((trip, { body }) => ok(updateTrip(trip, body)))],
-  ['DELETE', /^\/v1\/trips\/([^/]+)$/, ({ id }) => (deleteTrip(id) ? { status: 204 } : missing())],
+  [
+    'DELETE',
+    /^\/v1\/trips\/([^/]+)$/,
+    withTrip((trip) => {
+      deleteTrip(trip.id);
+      return { status: 204 };
+    }),
+  ],
   [
     'PUT',
     /^\/v1\/trips\/([^/]+)\/stops$/,
@@ -176,13 +168,17 @@ const HANDLERS: [string, RegExp, Handler][] = [
   ['GET', /^\/v1\/offline\/regions\/([^/]+)\/bundle$/, bundle],
 ];
 
+/** Everything else needs an account, because it costs money or belongs to one person. */
+const OPEN_TO_GUESTS = /^\/v1\/discover\//;
+
 /** Answers a request the way the API would. */
 export async function answer(request: Request): Promise<Response> {
   if (DELAY_MS > 0) await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
   const url = new URL(request.url);
   const text = request.method === 'GET' ? '' : await request.text();
-  let reply = missing();
-  for (const [method, pattern, handle] of HANDLERS) {
+  const isAllowed = OPEN_TO_GUESTS.test(url.pathname) || request.headers.has('Authorization');
+  let reply = isAllowed ? missing() : problem(401, 'unauthorized', 'Sign in first.');
+  for (const [method, pattern, handle] of isAllowed ? HANDLERS : []) {
     const match = method === request.method ? pattern.exec(url.pathname) : null;
     if (match) {
       reply = handle({

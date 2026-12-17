@@ -13,6 +13,7 @@ import { api, ApiError } from '@/lib/api';
 import { storage } from '@/lib/storage';
 import { useRecents } from '@/features/search';
 import { useFilters } from '@/stores/filters';
+import { signInForTest } from '@/testing';
 
 const open = (initialUrl = '/search') => renderRouter('./app', { initialUrl });
 const press = async (role: string, name: string | RegExp) =>
@@ -27,7 +28,8 @@ function suggestionCalls(get: jest.SpyInstance) {
     .map(([, options]) => options.params.query);
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+  await signInForTest();
   useRecents.getState().clear();
   useFilters.getState().reset();
 });

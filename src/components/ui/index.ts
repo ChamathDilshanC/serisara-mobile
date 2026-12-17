@@ -1,5 +1,6 @@
 export { Avatar } from './Avatar';
 export { BottomSheet } from './BottomSheet';
+export { ConfirmSheet } from './ConfirmSheet';
 export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { ExpandableText } from './ExpandableText';
@@ -7,6 +8,7 @@ export { FilterChip } from './FilterChip';
 export { GlassPanel } from './GlassPanel';
 export { IconCircleButton } from './IconCircleButton';
 export * from './icons';
+export { ListRow } from './ListRow';
 export { Photo } from './Photo';
 export { PlaceCard, type PlaceCardProps } from './PlaceCard';
 export { PlaceRow } from './PlaceRow';
