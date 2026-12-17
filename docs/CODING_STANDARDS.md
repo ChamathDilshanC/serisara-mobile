@@ -2,7 +2,7 @@
 
 ## Files
 
-- Every substantial source file starts with a header: `@file`, `@description`, `@author`, `@created`, `@lastModified`, `@module`. Generated files, fixtures and translations have none.
+- Every substantial source file starts with a header: `@file`, `@description`, `@author`, `@created`, `@lastModified`, `@module`. Generated files, fixtures, translations and tool configuration of a few lines have none.
 - Components are `PascalCase.tsx`, everything else `camelCase.ts`. Tests sit in `__tests__` next to the code. Nothing under `app/` is a test, because every file there becomes a route.
 - Import from `@/…`, which is `src/`. Other features are used through their `index.ts` only.
 

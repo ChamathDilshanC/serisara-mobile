@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+android
+ios
+.expo
+package-lock.json
+expo-env.d.ts
+src/lib/api/schema.d.ts
+*.md

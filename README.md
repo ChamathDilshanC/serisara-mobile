@@ -8,7 +8,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 
 | Phase | Content | State |
 | --- | --- | --- |
-| M1 | Project foundation and CI | Proposed |
+| M1 | Project foundation and CI | Implemented |
 | M2 | Typed API client and mock mode | Proposed |
 | M3 | Design system components | Proposed |
 | M4 | Home | Proposed |
@@ -20,6 +20,29 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M10 | Languages, accessibility, performance | Proposed |
 
 There is no store build, and the app has never talked to a hosted backend.
+
+## Quick start
+
+Needs Node.js 22 or newer.
+
+```bash
+npm ci
+cp .env.example .env
+npm run web        # in the browser
+```
+
+`npm run android` builds the native app and needs JDK 17 or 21 and the Android SDK; `npm run ios` needs a Mac with Xcode. The browser is a convenience for development, not a supported platform.
+
+| Path | Content |
+| --- | --- |
+| `app/` | Routes |
+| `src/features/` | Hooks, logic and components per area |
+| `src/components/ui/` | Shared components |
+| `src/lib/` | API client, configuration, storage, translations |
+| `src/stores/` | Client state |
+| `src/theme/` | Design tokens |
+
+Folders appear with the phase that needs them.
 
 ## Documentation
 
