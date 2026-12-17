@@ -1,3 +1,4 @@
+export { Avatar } from './Avatar';
 export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { FilterChip } from './FilterChip';

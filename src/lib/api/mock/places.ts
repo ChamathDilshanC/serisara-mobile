@@ -116,6 +116,19 @@ export const PLACES: Place[] = [
     rating: 4.1,
     reviews_count: 33,
   }),
+  place(11, 'Ambuluwawa Tower', 'viewpoint', 'Kandy', [7.161, 80.547], {
+    description: 'A thin spiral tower on a hilltop with a view in every direction.',
+    visit_minutes: 90,
+    rating: 4.2,
+    reviews_count: 58,
+  }),
+  place(12, 'Hanthana Range', 'hike', 'Kandy', [7.25, 80.62], {
+    description: 'Seven grassy peaks above Kandy. Fog comes quickly in the afternoon.',
+    visit_minutes: 240,
+    rating: 4.5,
+    reviews_count: 21,
+    gem: true,
+  }),
 ];
 
 export const REGIONS: Schemas['OfflineRegion'][] = [
