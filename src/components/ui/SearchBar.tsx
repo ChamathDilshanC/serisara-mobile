@@ -7,6 +7,7 @@
  * @lastModified 2026-12-17
  * @module components/ui/SearchBar
  */
+import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
@@ -36,8 +37,13 @@ const MAX_QUERY_LENGTH = 100;
 
 export function SearchBar(props: ButtonProps | FieldProps) {
   const { placeholder, filterLabel, onFilter, hasActiveFilters = false } = props;
+  const [isFocused, setIsFocused] = useState(false);
   return (
-    <View className="h-[60px] flex-row items-center rounded-pill border border-line bg-surface">
+    <View
+      className={`h-[60px] flex-row items-center rounded-pill border bg-surface ${
+        isFocused ? 'border-ink' : 'border-line'
+      }`}
+    >
       {'onOpen' in props ? (
         <Pressable
           accessibilityRole="search"
@@ -61,12 +67,15 @@ export function SearchBar(props: ButtonProps | FieldProps) {
           value={props.value}
           onChangeText={props.onChangeText}
           onSubmitEditing={props.onSubmit}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
           maxLength={MAX_QUERY_LENGTH}
           maxFontSizeMultiplier={MAX_FONT_SCALE}
           returnKeyType="search"
           autoCorrect={false}
           autoFocus
-          className="h-full flex-1 pl-8 font-body text-body leading-none text-ink"
+          // The border shows the focus instead of the square outline of browsers.
+          className="h-full flex-1 pl-8 font-body text-body leading-none text-ink outline-none"
         />
       )}
       <View className="h-8 w-px bg-line" />

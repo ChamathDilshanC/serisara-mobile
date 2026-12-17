@@ -8,12 +8,12 @@
  */
 import type { TFunction } from 'i18next';
 
-/** "850 m", "4.2 km" or "94 km". */
+/** "850 m", "4.2 km", "5 km" or "94 km". */
 export function formatDistance(metres: number, t: TFunction) {
   if (metres < 995) return t('units.metres', { value: Math.round(metres / 10) * 10 });
   const kilometres = metres / 1000;
   return t('units.kilometres', {
-    value: kilometres < 9.95 ? kilometres.toFixed(1) : Math.round(kilometres),
+    value: kilometres < 9.95 ? Number(kilometres.toFixed(1)) : Math.round(kilometres),
   });
 }
 

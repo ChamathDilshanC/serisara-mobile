@@ -13,7 +13,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M3 | Design system components | Implemented |
 | M4 | Home | Implemented |
 | M5 | Place details | Implemented |
-| M6 | Search | Proposed |
+| M6 | Search | Implemented |
 | M7 | Trip planner and routes | Proposed |
 | M8 | Sign-in | Proposed |
 | M9 | Saved places and offline packs | Proposed |

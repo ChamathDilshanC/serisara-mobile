@@ -19,6 +19,7 @@ const colors = {
   accent: '#E5383B',
   glass: 'rgba(16, 24, 32, 0.66)',
   'glass-button': 'rgba(47, 47, 47, 0.56)',
+  scrim: 'rgba(0, 0, 0, 0.45)',
   'on-dark': '#FFFFFF',
   'on-dark-muted': '#E8E8E8',
   // One of the three colours Google allows for its credit.

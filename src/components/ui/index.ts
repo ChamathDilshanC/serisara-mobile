@@ -1,4 +1,5 @@
 export { Avatar } from './Avatar';
+export { BottomSheet } from './BottomSheet';
 export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { ExpandableText } from './ExpandableText';
@@ -8,6 +9,7 @@ export { IconCircleButton } from './IconCircleButton';
 export * from './icons';
 export { Photo } from './Photo';
 export { PlaceCard, type PlaceCardProps } from './PlaceCard';
+export { PlaceRow } from './PlaceRow';
 export { PrimaryButton } from './PrimaryButton';
 export { SearchBar } from './SearchBar';
 export { SectionHeader } from './SectionHeader';
