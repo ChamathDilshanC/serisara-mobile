@@ -1,0 +1,92 @@
+# Design system
+
+The visual direction of the app. All values are **Proposed**: they were measured from two reference screenshots, adjusted for contrast, and have not been approved as brand identity.
+
+The screenshots in [design/reference](design/reference) are **style references only**. Their photos, avatar, names and texts are not Serisara's and must not appear in the app. The app uses its own photos from Supabase Storage and a neutral gradient where none exists.
+
+## From reference to Serisara
+
+| Element | Reference | Serisara |
+| --- | --- | --- |
+| Background | White, generous space | White. A dark theme is Proposed for later |
+| Greeting | "Hi, David", grey line below | Name of the user, "Explore Sri Lanka" |
+| Search | Outlined pill with a divider and a filter icon | Opens the search screen; the filter opens a sheet |
+| Section header | Bold title, grey "View all" | The same, reused on all screens |
+| Filter chips | Active near-black with a soft shadow, inactive very light | Popular, Nearby, Hidden gems, Latest |
+| Place card | Tall photo card, heart in a translucent circle, dark glass panel with name, place and rating | The same. No rating is shown for a place without reviews |
+| Tab bar | Outlined icons; the active one is filled, with a red dot below | Home, Trips, Saved, Profile |
+| Details hero | Large rounded photo, two circle buttons, glass panel with a price | Distance from you instead of a price |
+| Tabs | Bold active, grey inactive | Overview, Details, Tips |
+| Stat chips | Duration, weather, rating | Visit time, category, rating. Weather is an extension point, see below |
+| Body text | Grey, fading out at the bottom | The same, with "Read more" |
+| Main button | Full-width near-black pill with a paper plane | "Add to trip". A secondary button opens directions. No booking |
+
+## Colours
+
+Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios are calculated by a unit test.
+
+| Token | Value | Use | Contrast |
+| --- | --- | --- | --- |
+| `ink` | `#2F2F2F` | Titles, active chip, icons | 13.4 on white |
+| `ink-strong` | `#1B1B1B` | Main button, details title | 17.2 on white |
+| `muted` | `#6B6B6B` | Secondary text | 5.3 on white |
+| `line` | `#D2D2D2` | Borders, dividers | Decorative |
+| `surface` | `#FFFFFF` | Background | |
+| `surface-soft` | `#F6F6F6` | Inactive chips, stat icons | `muted` on it: 4.9 |
+| `accent` | `#E5383B` | Active tab dot, saved heart, errors | 4.2 on white, for icons and large text |
+| `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
+| `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
+| `traffic-normal`, `traffic-slow`, `traffic-jam` | `#1E8E5A`, `#B86E00`, `#C62828` | Route line | Always paired with text |
+
+**Changed from the reference on purpose:** its grey text (`#888888` on white, 3.5) and inactive chips (`#C4C4C4` on `#FBFBFB`, 1.7) are too faint to read for many people. The accent red (`#FF4A4A`) is darker here for the same reason.
+
+## Shape, space and depth
+
+| Scale | Values |
+| --- | --- |
+| Radius | `panel` 16, `chip` 20, `card` 28, `pill` 999 |
+| Spacing | 4, 8, 12, 16, 24, 32, 48. Screen margin 24 |
+| Elevation | One soft shadow for cards and the active chip |
+| Blur | Intensity 30 behind glass panels. The `glass` colour alone already gives enough contrast, so blur is decoration |
+| Touch target | At least 44 × 44 |
+
+## Type
+
+Poppins for titles, Inter for everything else, both under the SIL Open Font License and bundled through `@expo-google-fonts`. Neither contains Sinhala or Tamil letters; the operating system's own fonts fill them in. Line heights leave room for these taller scripts.
+
+| Class | Size / line | Font | Use |
+| --- | --- | --- | --- |
+| `text-title` | 28 / 38 | Poppins 600 | Greeting, screen titles |
+| `text-heading` | 20 / 30 | Poppins 600 | Section headers, place name |
+| `text-body` | 16 / 26 | Inter 400 | Text, inputs |
+| `text-label` | 16 / 24 | Inter 600 | Buttons, chips |
+| `text-caption` | 14 / 20 | Inter 500 | Secondary facts |
+
+Text scales with the system setting up to 1.3 without clipping. Larger settings are capped in fixed-height controls only.
+
+## States
+
+| State | Rule |
+| --- | --- |
+| Loading | Skeleton in the shape of the content |
+| Empty | One sentence and one action |
+| Error | What happened and how to recover. Retry only if it can help |
+| Rate limited | "Try again in N seconds" from `Retry-After`; no automatic loop |
+| Offline | A banner that stays; what works offline remains usable |
+
+## Motion
+
+150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change.
+
+## Accessibility
+
+- Every icon button has a label, and a toggle announces its state.
+- Colour is never the only signal.
+- Drag to reorder always has "move up" and "move down" as an alternative.
+- A route is available as text as well as a line on the map.
+
+## Extension points
+
+**Weather** is not in version 1, because no weather service was chosen. `StatChip` takes any icon and text, and the stat row of the details screen takes a list of chips, so adding one needs no change to either.
+
+There is no Brand Book. Creating one needs an explicit request.
