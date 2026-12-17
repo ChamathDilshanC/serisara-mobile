@@ -102,7 +102,7 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 | Loading | Skeleton in the shape of the content |
 | Empty | One sentence and one action |
 | Error | What happened and how to recover. Retry only if it can help |
-| Rate limited | "Try again in N seconds" from `Retry-After`; no automatic loop |
+| Rate limited | "Try again in N seconds" from `Retry-After`; no automatic loop. After more than two minutes it is a daily limit, which is explained without a countdown |
 | Offline | A banner that stays; what works offline remains usable |
 
 ## Motion
