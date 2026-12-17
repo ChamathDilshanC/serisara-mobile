@@ -37,6 +37,7 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 | `accent` | `#E5383B` | Active tab dot, saved heart on white, errors | 4.2 on white, for icons and large text |
 | `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
+| `google` | `#5E5E5E` | The credit "Google Maps", fixed by Google | 6.5 on white |
 | `traffic-normal`, `traffic-slow`, `traffic-jam` | `#1E8E5A`, `#B86E00`, `#C62828` | Route line | Always paired with text |
 
 **Changed from the reference on purpose:** its grey text (`#888888` on white, 3.5) and inactive chips (`#C4C4C4` on `#FBFBFB`, 1.7) are too faint to read for many people. The accent red (`#FF4A4A`) is darker here for the same reason.
@@ -76,6 +77,8 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `IconCircleButton` | `glass` on photos, `plain` on white. With `isOn` it is a switch |
 | `SearchBar` | Button on the home screen, text field on the search screen |
 | `FilterChip` | One of a group, announced as a radio button |
+| `TextTabs` | Tabs made of words |
+| `ExpandableText` | Fades out until "Read more" |
 | `SectionHeader`, `StatChip` | |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `PrimaryButton` | Also outlined, as `secondary` |
@@ -107,11 +110,12 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 
 ## Screenshots
 
-Taken from Expo web in mock mode, in Chromium at 430 × 932. They show the app as it is, not a target.
+Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target.
 
 | Screen | Image |
 | --- | --- |
 | Home | [home.png](design/screenshots/home.png) |
+| Place details | [place-details.png](design/screenshots/place-details.png) |
 
 ## Extension points
 

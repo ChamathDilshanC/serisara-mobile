@@ -2,7 +2,10 @@
   "common": {
     "retry": "නැවත උත්සාහ කරන්න",
     "retryIn": "තත්පර {{seconds}} කින් නැවත උත්සාහ කරන්න",
-    "loading": "පූරණය වෙමින්"
+    "loading": "පූරණය වෙමින්",
+    "back": "ආපසු",
+    "readMore": "තවත් කියවන්න",
+    "readLess": "අඩුවෙන් පෙන්වන්න"
   },
   "tabs": {
     "home": "මුල් පිටුව",
@@ -106,5 +109,42 @@
       "title": "යමක් වැරදී ඇත",
       "text": "කරුණාකර නැවත උත්සාහ කරන්න. දිගටම සිදු වන්නේ නම් පහත අංකය අපට කියන්න."
     }
+  },
+  "categories": {
+    "beach": "වෙරළ",
+    "waterfall": "දිය ඇල්ල",
+    "temple": "විහාරය",
+    "hike": "කඳු නැගීම",
+    "food": "ආහාර",
+    "viewpoint": "නැරඹුම් ස්ථානය"
+  },
+  "place": {
+    "tabs": {
+      "overview": "සාරාංශය",
+      "details": "විස්තර",
+      "tips": "උපදෙස්"
+    },
+    "distance": "දුර",
+    "distanceLabel": "ඔබගේ සිට {{distance}}",
+    "visitTime": "යෝජිත කාලය {{time}}",
+    "category": "වර්ගය {{name}}",
+    "noDescription": "තවම විස්තරයක් නැත.",
+    "photoCredit": "ඡායාරූපය: {{name}}",
+    "details": {
+      "district": "දිස්ත්‍රික්කය",
+      "category": "වර්ගය",
+      "visitTime": "යෝජිත කාලය",
+      "reviews": "සමාලෝචන",
+      "position": "පිහිටීම",
+      "hiddenGem": "සැඟවුණු ස්ථානයක්"
+    },
+    "yes": "ඔව්",
+    "noTips": "තවම උපදෙස් නැත",
+    "upvotes": "ප්‍රයෝජනවත්: {{count}}",
+    "addToTrip": "ගමනට එක් කරන්න",
+    "openTrip": "ගමන විවෘත කරන්න",
+    "tripFull": "ගමනේ උපරිමය වන නැවතුම් 10ක් ඇත.",
+    "directions": "මාර්ගය පෙන්වන්න",
+    "openInGoogleMaps": "Google Maps හි විවෘත කරන්න"
   }
 }

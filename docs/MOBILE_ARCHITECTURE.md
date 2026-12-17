@@ -57,7 +57,7 @@ Google's terms, read on 2026-12-17, forbid storing its content. The backend's AD
 
 Consequences: routes need a connection, a saved stop at a Google place is stored as its ID and the user's own label, and its name is requested again when it is shown. Google allows positions to be kept for 30 days; the app does not use that, which makes a cleanup on the device unnecessary.
 
-Google content is drawn on a Google map or shown with the text "Google Maps" beside it.
+Google content is drawn on a Google map or shown with the text "Google Maps" beside it (`GoogleMapsCredit`). Queries for it have a `gcTime` of 0, so it is forgotten when its screen closes.
 
 ## API client
 
