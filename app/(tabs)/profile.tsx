@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ProfileIcon } from '@/components/ui';
 import { RequireSignIn } from '@/features/auth';
-import { ProfileCard } from '@/features/profile';
+import { LanguageSection, ProfileCard } from '@/features/profile';
 import { useTranslation } from '@/lib/i18n';
 
 export default function ProfileScreen() {
@@ -31,6 +31,9 @@ export default function ProfileScreen() {
           <ProfileCard />
         </View>
       </RequireSignIn>
+      <View className="px-screen pt-10">
+        <LanguageSection />
+      </View>
     </ScrollView>
   );
 }

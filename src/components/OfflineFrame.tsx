@@ -13,6 +13,7 @@ import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area
 
 import { useTranslation } from '@/lib/i18n';
 import { useIsOnline } from '@/lib/network';
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
 
 import { OfflineIcon } from './ui';
@@ -23,6 +24,7 @@ export function OfflineFrame({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const isOnline = useIsOnline();
+  useAnnouncement(isOnline ? null : t('offline.banner'));
   return (
     <View className="flex-1 bg-ink">
       <StatusBar style={isOnline ? 'dark' : 'light'} />

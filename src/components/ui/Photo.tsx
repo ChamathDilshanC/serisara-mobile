@@ -41,6 +41,9 @@ export function Photo({ url, label }: PhotoProps) {
       source={{ uri: url }}
       style={StyleSheet.absoluteFill}
       contentFit="cover"
+      // Photos are ours or the user's own, so they may stay on the device. Never use this
+      // component for photos from Google.
+      cachePolicy="memory-disk"
       transition={FADE_MS}
       accessible={label !== undefined}
       accessibilityLabel={label}

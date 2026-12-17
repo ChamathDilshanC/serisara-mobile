@@ -9,6 +9,13 @@
 import type { ExpoConfig } from 'expo/config';
 
 import en from './src/lib/i18n/locales/en.json';
+import si from './src/lib/i18n/locales/si.json';
+import ta from './src/lib/i18n/locales/ta.json';
+
+/** Texts that iOS shows itself. English is the default below. */
+const systemTexts = ({ location }: typeof en) => ({
+  ios: { NSLocationWhenInUseUsageDescription: location.reason },
+});
 
 // Restricted by package name and fingerprint, or bundle identifier. Empty values build an app
 // that shows routes as text only.
@@ -28,10 +35,12 @@ const config: ExpoConfig = {
     package: 'lk.serisara.app',
     adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#1B1B1B' },
   },
+  locales: { si: systemTexts(si), ta: systemTexts(ta) },
   web: { bundler: 'metro', output: 'single', favicon: './assets/favicon.png' },
   plugins: [
     'expo-router',
-    'expo-localization',
+    // Lists the languages in the settings of the system, where each app can have its own.
+    ['expo-localization', { supportedLocales: ['en', 'si', 'ta'] }],
     'expo-web-browser',
     // Nothing is locked with the face, so the permission text is left out.
     ['expo-secure-store', { faceIDPermission: false }],

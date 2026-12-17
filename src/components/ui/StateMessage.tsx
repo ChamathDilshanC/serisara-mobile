@@ -8,6 +8,7 @@
  */
 import { Text, View } from 'react-native';
 
+import { useAnnouncement } from '@/lib/useAnnouncement';
 import { colors } from '@/theme/tokens';
 
 import type { Icon } from './icons';
@@ -33,6 +34,7 @@ export function StateMessage({
   action,
   isAlert = false,
 }: StateMessageProps) {
+  useAnnouncement(isAlert ? title : null);
   return (
     <View className="items-center gap-3 px-screen py-8">
       <View className="h-16 w-16 items-center justify-center rounded-pill bg-surface-soft">

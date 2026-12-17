@@ -47,7 +47,7 @@ export const PlaceRow = memo(function PlaceRow({
         <Photo url={photoUrl} />
       </View>
       <View className="flex-1">
-        <Text numberOfLines={1} className="font-label text-label text-ink">
+        <Text numberOfLines={2} className="font-label text-label text-ink">
           {name}
         </Text>
         <Text numberOfLines={1} className="font-medium text-caption text-muted">

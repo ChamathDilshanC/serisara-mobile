@@ -114,6 +114,11 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 - Colour is never the only signal.
 - Drag to reorder always has "move up" and "move down" as an alternative.
 - A route is available as text as well as a line on the map.
+- Names wrap instead of being cut off, and a section's action moves to its own line if both do not fit. Tamil words are up to twice as long as English ones.
+- Errors and a lost connection are read aloud when they appear.
+- States are written as `aria-checked`, `aria-selected`, `aria-busy` and so on. React Native understands them on all platforms, browsers do not understand `accessibilityState`.
+
+**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. **Not run:** TalkBack and VoiceOver.
 
 ## Screenshots
 
@@ -130,6 +135,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Offline guides, without a connection | [offline-guides.png](design/screenshots/offline-guides.png), [offline.png](design/screenshots/offline.png) |
 | Sign-in | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
 | Profile | [profile.png](design/screenshots/profile.png) |
+| Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
 
 ## Extension points
 

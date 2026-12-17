@@ -15,9 +15,17 @@ export interface Env {
   apiUrl: string;
   supabaseUrl: string;
   supabaseKey: string;
+  /** Without it, no errors are reported. */
+  sentryDsn: string | undefined;
+  /** Without it, no usage is counted. */
+  posthogKey: string | undefined;
+  posthogHost: string;
 }
 
-type Values = Record<'mode' | 'apiUrl' | 'supabaseUrl' | 'supabaseKey', string | undefined>;
+type Values = Record<'mode' | 'apiUrl' | 'supabaseUrl' | 'supabaseKey', string | undefined> &
+  Partial<Record<'sentryDsn' | 'posthogKey' | 'posthogHost', string>>;
+
+const POSTHOG_HOST = 'https://us.i.posthog.com';
 
 /**
  * Checks the configuration.
@@ -44,6 +52,9 @@ export function readEnv(values: Values): Env {
     apiUrl: url('EXPO_PUBLIC_API_URL', values.apiUrl),
     supabaseUrl: url('EXPO_PUBLIC_SUPABASE_URL', values.supabaseUrl),
     supabaseKey: values.supabaseKey ?? '',
+    sentryDsn: values.sentryDsn || undefined,
+    posthogKey: values.posthogKey || undefined,
+    posthogHost: url('EXPO_PUBLIC_POSTHOG_HOST', values.posthogHost || POSTHOG_HOST),
   };
 }
 
@@ -52,4 +63,7 @@ export const env = readEnv({
   apiUrl: process.env.EXPO_PUBLIC_API_URL,
   supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
   supabaseKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+  sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+  posthogKey: process.env.EXPO_PUBLIC_POSTHOG_KEY,
+  posthogHost: process.env.EXPO_PUBLIC_POSTHOG_HOST,
 });

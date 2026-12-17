@@ -23,7 +23,7 @@ export function ToggleRow({ title, text, isOn, onChange }: ToggleRowProps) {
       accessibilityRole="switch"
       accessibilityLabel={title}
       accessibilityHint={text}
-      accessibilityState={{ checked: isOn }}
+      aria-checked={isOn}
       onPress={() => onChange(!isOn)}
       className="min-h-touch flex-row items-center gap-4"
     >

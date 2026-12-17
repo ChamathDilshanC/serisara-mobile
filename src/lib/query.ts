@@ -7,10 +7,17 @@
  * @lastModified 2026-12-17
  * @module lib/query
  */
-import { focusManager, onlineManager, QueryClient } from '@tanstack/react-query';
+import {
+  focusManager,
+  MutationCache,
+  onlineManager,
+  QueryCache,
+  QueryClient,
+} from '@tanstack/react-query';
 import { AppState, Platform } from 'react-native';
 
 import { ApiError } from './api';
+import { reportFailure } from './monitoring';
 
 const MAX_RETRIES = 2;
 
@@ -32,6 +39,8 @@ function retryDelay(attempt: number) {
 
 export function createQueryClient() {
   return new QueryClient({
+    queryCache: new QueryCache({ onError: reportFailure }),
+    mutationCache: new MutationCache({ onError: reportFailure }),
     defaultOptions: {
       // "always": without a connection a query has to run, so that it can use the stored copy.
       queries: { staleTime: 60_000, retry: shouldRetry, retryDelay, networkMode: 'always' },

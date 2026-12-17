@@ -18,15 +18,15 @@ interface TextTabsProps<Key extends string> {
 
 export function TextTabs<Key extends string>({ tabs, value, onChange }: TextTabsProps<Key>) {
   return (
-    <View accessibilityRole="tablist" className="flex-row items-center gap-8">
+    <View accessibilityRole="tablist" className="flex-row flex-wrap items-center gap-x-8">
       {tabs.map(({ key, label }) => (
         <Pressable
           key={key}
           accessibilityRole="tab"
           accessibilityLabel={label}
-          accessibilityState={{ selected: key === value }}
+          aria-selected={key === value}
           onPress={() => onChange(key)}
-          className="min-h-touch justify-center active:opacity-70"
+          className="min-h-touch min-w-touch justify-center active:opacity-70"
         >
           <Text
             maxFontSizeMultiplier={MAX_FONT_SCALE}

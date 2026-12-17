@@ -85,10 +85,10 @@ function Details({ place }: { place: Place }) {
           <View
             key={name}
             accessible
-            className="min-h-touch flex-row items-center justify-between gap-4 border-b border-line py-2"
+            className="min-h-touch flex-row flex-wrap items-center gap-x-4 border-b border-line py-2"
           >
             <Text className="font-body text-body text-muted">{name}</Text>
-            <Text className="shrink text-right font-label text-label text-ink">{value}</Text>
+            <Text className="ml-auto text-right font-label text-label text-ink">{value}</Text>
           </View>
         ),
       )}

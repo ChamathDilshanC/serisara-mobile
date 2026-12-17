@@ -16,6 +16,8 @@ import { colors } from '@/theme/tokens';
 interface DragHandleProps {
   label: string;
   index: number;
+  /** Number of stops in the list. */
+  count: number;
   /** These must keep their identity during a drag, because a change would interrupt it. */
   onDrag: (index: number, distance: number) => void;
   onDrop: (index: number, distance: number) => void;
@@ -25,7 +27,7 @@ interface DragHandleProps {
 
 const ICON_SIZE = 22;
 
-export function DragHandle({ label, index, onDrag, onDrop, onStep }: DragHandleProps) {
+export function DragHandle({ label, index, count, onDrag, onDrop, onStep }: DragHandleProps) {
   const { t } = useTranslation();
   const responder = useMemo(
     () =>
@@ -47,6 +49,10 @@ export function DragHandle({ label, index, onDrag, onDrop, onStep }: DragHandleP
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={label}
+      aria-valuemin={1}
+      aria-valuemax={count}
+      aria-valuenow={index + 1}
+      aria-valuetext={`${index + 1} / ${count}`}
       accessibilityActions={[
         { name: 'decrement', label: t('trip.moveUp') },
         { name: 'increment', label: t('trip.moveDown') },

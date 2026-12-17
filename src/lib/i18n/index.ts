@@ -1,7 +1,7 @@
 /**
  * @file index.ts
- * @description Translations. The language of the device is used if it is one of ours, English
- *   otherwise.
+ * @description Translations. Used is the language chosen in the app, then the language of the
+ *   device, then English.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-17
@@ -10,6 +10,8 @@
 import { getLocales } from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next, useTranslation } from 'react-i18next';
+
+import { storage } from '@/lib/storage';
 
 import en from './locales/en.json';
 import si from './locales/si.json';
@@ -31,10 +33,12 @@ function deviceLanguage(): Language {
   return 'en';
 }
 
+const CHOICE_KEY = 'language';
+
 const i18n = createInstance();
 void i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, si: { translation: si }, ta: { translation: ta } },
-  lng: deviceLanguage(),
+  lng: toLanguage(storage.getItem(CHOICE_KEY)) ?? deviceLanguage(),
   fallbackLng: 'en',
   // React Native shows text as it is, so nothing has to be escaped.
   interpolation: { escapeValue: false },
@@ -43,6 +47,12 @@ void i18n.use(initReactI18next).init({
 /** The language that is shown now. Also the `language` of API calls. */
 export function useLanguage(): Language {
   return toLanguage(useTranslation().i18n.language) ?? 'en';
+}
+
+/** Changes the language at once and for the next starts. */
+export function setLanguage(language: Language) {
+  storage.setItem(CHOICE_KEY, language);
+  void i18n.changeLanguage(language);
 }
 
 export { i18n, useTranslation };

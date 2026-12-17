@@ -10,6 +10,7 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { googlePlaceQuery } from '@/features/place';
+import { track } from '@/lib/analytics';
 import { useLanguage, useTranslation } from '@/lib/i18n';
 import { announceChange } from '@/lib/offline';
 import { useSession } from '@/stores/session';
@@ -36,7 +37,8 @@ export function useSaveTrip(onSaved: () => void) {
   const userId = useUserId();
   return useMutation({
     mutationFn: ({ id, ...draft }: Draft & { id: string | null }) => saveTrip(userId, id, draft),
-    onSuccess: async () => {
+    onSuccess: async (_result, { id, stops, travelMode }) => {
+      if (!id) track('trip_saved', { stops: stops.length, travel_mode: travelMode });
       announceChange();
       await client.invalidateQueries({ queryKey: keyOf(userId) });
       onSaved();

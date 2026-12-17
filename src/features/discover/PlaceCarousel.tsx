@@ -70,7 +70,7 @@ export function PlaceCarousel({ position, filter, onOpen }: PlaceCarouselProps) 
       <View
         accessible
         accessibilityLabel={t('common.loading')}
-        accessibilityState={{ busy: true }}
+        aria-busy
         className="flex-row overflow-hidden pb-8 pl-screen pt-2"
         style={{ gap: GAP }}
       >

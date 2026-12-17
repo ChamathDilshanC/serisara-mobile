@@ -51,7 +51,7 @@ export function RouteCards({ routes, hasTraffic, selectedId, onSelect }: RouteCa
             key={route.id}
             accessibilityRole="radio"
             accessibilityLabel={[label, time, distance, delay].join(', ')}
-            accessibilityState={{ checked: isSelected }}
+            aria-checked={isSelected}
             onPress={() => onSelect(route.id)}
             style={isSelected ? shadow : undefined}
             className={`min-w-[170px] gap-1 rounded-chip p-4 active:opacity-80 ${

@@ -154,7 +154,7 @@ export default function RouteScreen() {
           <View
             accessible
             accessibilityLabel={t('common.loading')}
-            accessibilityState={{ busy: true }}
+            aria-busy
             className="gap-5 px-screen pt-4"
           >
             <Skeleton className="h-32 w-44 rounded-chip" />
