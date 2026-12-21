@@ -4,7 +4,7 @@
  *   tab.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/legal
  */
 import { act, screen, userEvent } from '@testing-library/react-native';
@@ -60,6 +60,14 @@ test('without a browser for apps, the one of the phone opens', async () => {
   await renderRouter('./app', { initialUrl: '/profile' });
   await userEvent.press(await screen.findByRole('button', { name: 'Terms of Use' }));
   expect(openOutside).toHaveBeenCalledWith('https://api.test/legal/terms?lang=en');
+});
+
+test('without any browser a text explains it', async () => {
+  jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('Unable to open'));
+  openPage.mockRejectedValue(new Error('no browser'));
+  await renderRouter('./app', { initialUrl: '/profile' });
+  await userEvent.press(await screen.findByRole('button', { name: 'Terms of Use' }));
+  expect(await screen.findByText(/^This could not be opened/)).toBeOnTheScreen();
 });
 
 test('the demo without a server says why nothing opens, and shows its version', async () => {

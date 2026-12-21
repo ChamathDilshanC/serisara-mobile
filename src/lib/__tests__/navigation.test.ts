@@ -6,66 +6,76 @@
  * @lastModified 2026-12-21
  * @module lib/__tests__/navigation
  */
-import { googleMapsUrl, googleNavigationUrl, partsOf, wazeUrl } from '@/lib/navigation';
+import { Platform } from 'react-native';
+
+import { googleMapsLinks, partsOf, wazeLinks } from '@/lib/navigation';
 
 const stop = (lat: number, lng: number) => ({ position: { lat, lng } });
 const trip = (count: number) => Array.from({ length: count }, (_, index) => stop(index + 1, 80));
-const parametersOf = (url: string) => Object.fromEntries(new URL(url).searchParams);
+const parametersOf = (url = '') => Object.fromEntries(new URL(url).searchParams);
 
-test('a single stop starts where the user is', () => {
-  expect(parametersOf(googleMapsUrl([stop(7.29, 80.63)]))).toEqual({
+afterEach(() => jest.restoreAllMocks());
+
+test('a single stop starts where the user is, as a preview with other routes', () => {
+  // `dir_action=navigate` would start at once and leave no choice.
+  expect(parametersOf(googleMapsLinks([stop(7.29, 80.63)])[0])).toEqual({
     api: '1',
     travelmode: 'driving',
     destination: '7.29,80.63',
   });
 });
 
-test('a trip has its stops as waypoints', () => {
-  const url = googleMapsUrl([stop(1, 2), stop(3, 4), stop(5, 6), stop(7, 8)], 'WALK');
-  expect(url).toMatch(/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&/);
-  expect(parametersOf(url)).toEqual({
+test('iOS gets the app of Google Maps, then the web link, then Apple Maps', () => {
+  const [app, web, apple, ...others] = googleMapsLinks(
+    [stop(1, 2), stop(3, 4), stop(5, 6), stop(7, 8)],
+    'WALK',
+  );
+  expect(app).toMatch(/^comgooglemapsurl:\/\/www\.google\.com\/maps\/dir\/\?api=1&/);
+  expect(web).toBe(app?.replace('comgooglemapsurl', 'https'));
+  expect(parametersOf(web)).toEqual({
     api: '1',
     travelmode: 'walking',
     origin: '1,2',
     waypoints: '3,4|5,6',
     destination: '7,8',
   });
+  expect(apple).toBe(
+    'https://maps.apple.com/directions?mode=walking&source=1%2C2&waypoint=3%2C4&waypoint=5%2C6&destination=7%2C8',
+  );
+  expect(others).toEqual([]);
+});
+
+test('Android gets the web link, which opens the app by itself', () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  expect(googleMapsLinks([stop(1, 2)])).toEqual([
+    'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=1%2C2',
+  ]);
+  expect(wazeLinks(stop(1, 2))).toEqual(['https://waze.com/ul?ll=1%2C2&navigate=yes']);
 });
 
 test('a trip from the position of the user has no origin', () => {
   const here = { ...stop(1, 2), isUserPosition: true };
-  expect(parametersOf(googleMapsUrl([here, stop(3, 4), stop(5, 6)], 'TWO_WHEELER'))).toEqual({
+  const [app, , apple] = googleMapsLinks([here, stop(3, 4), stop(5, 6)], 'TWO_WHEELER');
+  expect(parametersOf(app)).toEqual({
     api: '1',
     travelmode: 'two-wheeler',
     waypoints: '3,4',
     destination: '5,6',
   });
+  expect(parametersOf(apple)).toEqual({ mode: 'driving', waypoint: '3,4', destination: '5,6' });
 });
 
 test('a place ID never gets into a link', () => {
   const found = { ...stop(1, 2), googlePlaceId: 'secret-id', placeId: 'own-id' };
-  const links = [
-    googleMapsUrl([found, found, found]),
-    googleNavigationUrl(found),
-    wazeUrl(found),
-  ].join();
+  const links = [...googleMapsLinks([found, found, found]), ...wazeLinks(found)].join();
   expect(links).not.toMatch(/-id|place_id/);
 });
 
 test('the longest trip fits into one link', () => {
   const precise = Array.from({ length: 10 }, () => stop(7.123456789012345, 80.12345678901234));
-  const url = googleMapsUrl(precise, 'TWO_WHEELER');
-  expect(url.length).toBeLessThanOrEqual(2048);
-  expect(parametersOf(url).waypoints?.split('|')).toHaveLength(8);
-});
-
-test('navigation starts at once, to one stop and without an origin', () => {
-  expect(parametersOf(googleNavigationUrl(stop(7.29, 80.63), 'BICYCLE'))).toEqual({
-    api: '1',
-    travelmode: 'bicycling',
-    destination: '7.29,80.63',
-    dir_action: 'navigate',
-  });
+  const links = googleMapsLinks(precise, 'TWO_WHEELER');
+  for (const link of links) expect(link.length).toBeLessThanOrEqual(2048);
+  expect(parametersOf(links[0]).waypoints?.split('|')).toHaveLength(8);
 });
 
 test.each([
@@ -83,5 +93,8 @@ test.each([
 });
 
 test('Waze gets the destination', () => {
-  expect(wazeUrl(stop(7.29, 80.63))).toBe('https://waze.com/ul?ll=7.29%2C80.63&navigate=yes');
+  expect(wazeLinks(stop(7.29, 80.63))).toEqual([
+    'waze://?ll=7.29%2C80.63&navigate=yes',
+    'https://waze.com/ul?ll=7.29%2C80.63&navigate=yes',
+  ]);
 });

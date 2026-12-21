@@ -22,6 +22,7 @@ const open = (initialUrl: string) => renderRouter('./app', { initialUrl });
 const press = async (role: string, name: string | RegExp) =>
   userEvent.press(await screen.findByRole(role, { name }));
 /** The parameters of every link that was opened. */
+const CANNOT_OPEN = /^This could not be opened/;
 const linksOf = (openURL: jest.SpyInstance<Promise<void>, [string]>) =>
   openURL.mock.calls.map(([url]) => Object.fromEntries(new URL(url).searchParams));
 const names = () => useTripDraft.getState().stops.map(({ name }) => name);
@@ -258,11 +259,50 @@ describe('route', () => {
       api: '1',
       travelmode: 'driving',
       destination: '6.873,81.049',
-      dir_action: 'navigate',
     });
     // After the last stop it starts again.
-    expect(screen.getByRole('button', { name: 'Navigate to Colombo Fort' })).toBeOnTheScreen();
+    expect(
+      await screen.findByRole('button', { name: 'Navigate to Colombo Fort' }),
+    ).toBeOnTheScreen();
   });
+
+  test('says where to choose a route, because Google Maps shows one for several stops', async () => {
+    for (const town of ['Colombo Fort', 'Kandy', 'Ella']) addTown(town);
+    await open('/trip');
+    await press('button', 'Show route');
+    expect(await screen.findByText(/Google Maps may show only one route/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Google Maps shows the routes to this stop/)).toBeOnTheScreen();
+  });
+
+  test('explains a link that cannot be opened, and stays at the same stop', async () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('Unable to open'));
+    addTown('Kandy');
+    addTown('Ella');
+    await open('/trip');
+    await press('button', 'Show route');
+    await press('button', 'Navigate to Kandy');
+    expect(await screen.findByText(CANNOT_OPEN)).toBeOnTheScreen();
+    expect(openURL).toHaveBeenCalledTimes(3);
+    expect(screen.getByRole('button', { name: 'Navigate to Kandy' })).toBeOnTheScreen();
+    // The next try works, so the text goes and the following stop comes.
+    openURL.mockResolvedValue(undefined);
+    await press('button', 'Navigate to Kandy');
+    expect(await screen.findByRole('button', { name: 'Navigate to Ella' })).toBeOnTheScreen();
+    expect(screen.queryByText(CANNOT_OPEN)).toBeNull();
+  });
+
+  test.each(['Open in Google Maps', 'Open destination in Waze', 'Powered by Geoapify'])(
+    'explains that "%s" did not work',
+    async (name) => {
+      jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('Unable to open'));
+      addTown('Kandy');
+      addTown('Ella');
+      await open('/trip');
+      await press('button', 'Show route');
+      await press(name.startsWith('Powered') ? 'link' : 'button', name);
+      expect(await screen.findByText(CANNOT_OPEN)).toBeOnTheScreen();
+    },
+  );
 
   test('a long trip can be opened in parts', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();

@@ -1,12 +1,15 @@
 /**
  * @file navigation.ts
  * @description Links that hand a route or a destination over to Google Maps or Waze. They carry
- *   coordinates only and need no key. Rules: https://developers.google.com/maps/documentation/urls
+ *   coordinates only and need no key. Each function returns every link that can do the job, the
+ *   best one first, for `openFirst`. Rules: https://developers.google.com/maps/documentation/urls
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-21
  * @module lib/navigation
  */
+import { Platform } from 'react-native';
+
 import type { Schemas } from './api';
 import type { Position } from './geo';
 
@@ -30,44 +33,53 @@ const GOOGLE_MODES = {
   WALK: 'walking',
 } satisfies Record<Schemas['TravelMode'], string>;
 
+/** Apple Maps has no motorbikes. */
+const APPLE_MODES = {
+  DRIVE: 'driving',
+  TWO_WHEELER: 'driving',
+  BICYCLE: 'cycling',
+  WALK: 'walking',
+} satisfies Record<Schemas['TravelMode'], string>;
+
 /** Browsers on phones keep only three stops in between. The app of Google Maps keeps nine. */
 const MAX_WAYPOINTS_IN_BROWSERS = 3;
 
 const coordinates = ({ position: { lat, lng } }: LinkStop) => `${lat},${lng}`;
 
-const googleUrl = (mode: Schemas['TravelMode'], parameters: Record<string, string>) =>
-  `https://www.google.com/maps/dir/?${new URLSearchParams({
-    api: '1',
-    travelmode: GOOGLE_MODES[mode],
-    ...parameters,
-  }).toString()}`;
-
 /**
- * Shows the way through all stops. Opens the app if it is installed, the website otherwise.
+ * Shows the way through all stops as a preview, where the user chooses a route and starts.
+ *
+ * Google Maps offers other routes only without stops in between.
  *
  * @param stops - In order, ten at most. A single one is a destination from where the user is now.
+ * @returns On iOS the app of Google Maps, the web link and Apple Maps. Elsewhere the web link, which
+ *   opens the app by itself.
  */
-export function googleMapsUrl(stops: LinkStop[], mode: Schemas['TravelMode'] = 'DRIVE') {
-  const parameters: Record<string, string> = {};
-  const [origin] = stops;
-  const destination = stops.at(-1);
-  const between = stops.slice(1, -1);
-  // Without an origin, Google Maps starts at the current position, which is newer than ours.
-  if (origin && stops.length > 1 && !origin.isUserPosition) {
-    parameters.origin = coordinates(origin);
-  }
-  if (destination) parameters.destination = coordinates(destination);
-  if (between.length > 0) parameters.waypoints = between.map(coordinates).join('|');
-  return googleUrl(mode, parameters);
-}
+export function googleMapsLinks(stops: LinkStop[], mode: Schemas['TravelMode'] = 'DRIVE') {
+  const [first] = stops;
+  // Without an origin, both start at the current position, which is newer than ours.
+  const origin = first && stops.length > 1 && !first.isUserPosition ? coordinates(first) : null;
+  const between = stops.slice(1, -1).map(coordinates);
+  const destination = stops.slice(-1).map(coordinates).join();
 
-/**
- * Starts turn-by-turn navigation from where the user is.
- *
- * To one stop only: with an origin that is not near the user, Google Maps shows a preview.
- */
-export function googleNavigationUrl(stop: LinkStop, mode: Schemas['TravelMode'] = 'DRIVE') {
-  return googleUrl(mode, { destination: coordinates(stop), dir_action: 'navigate' });
+  const google = new URLSearchParams({ api: '1', travelmode: GOOGLE_MODES[mode] });
+  if (origin) google.set('origin', origin);
+  google.set('destination', destination);
+  if (between.length > 0) google.set('waypoints', between.join('|'));
+  const address = `www.google.com/maps/dir/?${google.toString()}`;
+  if (Platform.OS !== 'ios') return [`https://${address}`];
+
+  // Needs iOS 18.4: https://developer.apple.com/documentation/mapkit/unified-map-urls
+  const apple = new URLSearchParams({ mode: APPLE_MODES[mode] });
+  if (origin) apple.set('source', origin);
+  for (const stop of between) apple.append('waypoint', stop);
+  apple.set('destination', destination);
+  return [
+    // Hands the web link to the app. The scheme `comgooglemaps` knows no stops in between.
+    `comgooglemapsurl://${address}`,
+    `https://${address}`,
+    `https://maps.apple.com/directions?${apple.toString()}`,
+  ];
 }
 
 /**
@@ -88,7 +100,8 @@ export function partsOf<Stop>(stops: Stop[]): TripPart<Stop>[] {
 }
 
 /** Waze knows one destination only and starts where the user is. */
-export function wazeUrl(destination: LinkStop) {
-  const query = new URLSearchParams({ ll: coordinates(destination), navigate: 'yes' });
-  return `https://waze.com/ul?${query.toString()}`;
+export function wazeLinks(destination: LinkStop) {
+  const query = new URLSearchParams({ ll: coordinates(destination), navigate: 'yes' }).toString();
+  const web = `https://waze.com/ul?${query}`;
+  return Platform.OS === 'ios' ? [`waze://?${query}`, web] : [web];
 }

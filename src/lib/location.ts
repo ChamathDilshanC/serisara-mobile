@@ -4,7 +4,7 @@
  *   before use.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/location
  */
 import { useQuery } from '@tanstack/react-query';
@@ -77,8 +77,8 @@ export function useUserPosition() {
   /** Asks for the permission, or opens the settings. Resolves to the position if it is known then. */
   const ask = useCallback(async (): Promise<Position | null> => {
     if (status === 'blocked') {
-      // Not available in browsers.
-      await Linking.openSettings?.();
+      // Not available in browsers. If it fails, the text about the location stays on the screen.
+      await Linking.openSettings?.().catch(() => undefined);
       return null;
     }
     await Location.requestForegroundPermissionsAsync();

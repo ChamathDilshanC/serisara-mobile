@@ -42,6 +42,7 @@ They come from Geoapify and OpenStreetMap through our API. See [the architecture
 
 - No Google Maps SDK, Google Maps Platform API or Google Cloud key in the app. It draws no map.
 - Google Maps and Waze are opened through links from `src/lib/navigation.ts`. A link carries coordinates only, never a place ID or a name.
+- Open every link with `useOpenLink` and show `LinkNotice` when it fails. Never call `Linking.openURL` elsewhere.
 - Travel times are always labelled as an estimate without live traffic.
 
 ## Other rules

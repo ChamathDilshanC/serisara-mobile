@@ -2,7 +2,7 @@
 
 For the first test of Serisara on a real Android phone. Sections 1 to 3 build and start the app, section 4 is the list to fill in, section 5 is for problems.
 
-**Status:** prepared, not run. Nobody has built the app with EAS or started it on a phone yet. **Do not commit a copy with your results** if it names people, accounts or addresses.
+**Status:** the list has not been worked through yet. A development build ran on an iPhone in December 2026, where links to Google Maps failed; tests 21 to 21c check the fix. **Do not commit a copy with your results** if it names people, accounts or addresses.
 
 ## 1. Choose a build
 
@@ -97,7 +97,10 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | 18 | Hold the handle of a stop and drag it | It follows the finger and stays at the new position | | |
 | 19 | Tap a stop, set a stay of 1 h, then switch on "Best order" | The stay is shown. Start and destination stay where they are | | |
 | 20 | Tap "Show route" (**G**) | Time and distance with "Estimate without live traffic", and below them the arrival times with the stay added. There is no map in the app | | |
-| 21 | Tap "Navigate to …", go back to Serisara, tap it again | Google Maps starts to navigate to one stop at once. The second time it is the following stop. The arrow beside the button skips a stop | | |
+| 21 | Tap "Navigate to …" | Google Maps shows a preview from where you are, with more than one route if there are any. Tap a grey route, then Start | | |
+| 21a | Go back to Serisara and tap the button again | It names the following stop. The arrow beside it skips a stop | | |
+| 21b | Trip with 3 stops: "Open in Google Maps" | All stops are there. Write down how many routes it offers. One is expected | | |
+| 21c | iPhone: delete the app of Google Maps and tap "Open in Google Maps" | The browser shows the trip. Without a browser, Apple Maps does (iOS 18.4 or later). If nothing opens, a text says so | | |
 | 22 | Open a place, tap "Directions" (**G**), then "Open in Google Maps" | The route starts at "My location". Google Maps starts where the phone is, and calls it "Your location" | | |
 | 23 | Open the route of a trip with 10 stops in Google Maps, then its parts "Stops 1–5", "Stops 5–9" and "Stops 9–10" | The app of Google Maps has all stops in the same order. Each part starts where the one before ends. Repeat with a motorbike | | |
 | 24 | Save the trip with a name, close the app, open it again | The trip is under Trips with the right number of stops, and its route can be shown again | | |
@@ -142,4 +145,5 @@ Add a screenshot (power and volume down) or a screen recording. **Cover your ema
 | The browser does not open it either | Other Wi-Fi, firewall, or the laptop has a new address |
 | "There was a problem loading the project" | Metro is not running, or port 8081 is blocked |
 | No places in live mode | The sample places are not published in the local database |
+| "This could not be opened" | No link was accepted. Install Google Maps, or check that a browser is installed and not blocked under Settings, Screen Time |
 | Google Maps opens in the browser and stops are missing | The app of Google Maps is not installed or not allowed to open links. Use the parts |
