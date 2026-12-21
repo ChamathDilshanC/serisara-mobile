@@ -22,11 +22,12 @@ import {
   Skeleton,
 } from '@/components/ui';
 import { RouteLinks, RouteSummary, RouteTimeline, useRoutes } from '@/features/routes';
+import { useWeatherSummaries, WeatherCredit } from '@/features/weather';
 import { formatTime } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 import { useGoBack } from '@/lib/useGoBack';
 import { useRouteRequest } from '@/stores/routeRequest';
-import { useTripDraft } from '@/stores/tripDraft';
+import { isUpcoming, useTripDraft } from '@/stores/tripDraft';
 
 export default function RouteScreen() {
   const { t } = useTranslation();
@@ -46,6 +47,16 @@ export default function RouteScreen() {
       ? [...all.slice(0, 1), ...order.flatMap((index) => between[index] ?? []), ...all.slice(-1)]
       : all;
   }, [request, route]);
+
+  const points = route
+    ? stops.map(({ position }, index) => {
+        const time = index > 0 ? route.legs[index - 1]?.eta : data?.departure_time;
+        // A forecast has no past, and the route can stay open for hours.
+        return time && isUpcoming(time) ? { ...position, time } : position;
+      })
+    : [];
+  const { summaryOf } = useWeatherSummaries(points);
+  const weather = points.map(summaryOf);
 
   // Opened by a link, or after a restart.
   if (!request) return <Redirect href="/trip" />;
@@ -77,7 +88,18 @@ export default function RouteScreen() {
             </View>
             <View>
               <SectionHeader title={t('route.stops')} />
-              <RouteTimeline route={route} departure={data.departure_time} stops={stops} />
+              <RouteTimeline
+                route={route}
+                departure={data.departure_time}
+                stops={stops}
+                weather={weather}
+              />
+              {weather.includes(null) ? (
+                <Text className="pt-3 font-medium text-caption text-muted">
+                  {t('route.noForecast')}
+                </Text>
+              ) : null}
+              {weather.some(Boolean) ? <WeatherCredit /> : null}
             </View>
             <MapCredit />
             {request.isDraft && isReordered ? (

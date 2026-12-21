@@ -3,7 +3,7 @@
  * @description Panel that asks for the title and saves the planned trip.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/trips/SaveTripSheet
  */
 import { useState } from 'react';
@@ -24,11 +24,11 @@ const MAX_TITLE_LENGTH = 120;
 
 export function SaveTripSheet({ onClose, onSaved }: SaveTripSheetProps) {
   const { t } = useTranslation();
-  const { tripId, title, stops, travelMode } = useTripDraft();
+  const { tripId, title, stops, travelMode, departAt } = useTripDraft();
   const [text, setText] = useState(title);
   const { mutate, isPending, isError } = useSaveTrip(onSaved);
   const submit = () => {
-    if (text.trim()) mutate({ id: tripId, title: text.trim(), travelMode, stops });
+    if (text.trim()) mutate({ id: tripId, title: text.trim(), travelMode, departAt, stops });
   };
   return (
     <BottomSheet

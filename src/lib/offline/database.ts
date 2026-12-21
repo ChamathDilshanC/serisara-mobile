@@ -67,6 +67,7 @@ const MIGRATIONS = [
     content text not null
   ) strict;
   `,
+  'alter table trips add column depart_at text',
 ];
 
 let opening: Promise<Database> | null = null;

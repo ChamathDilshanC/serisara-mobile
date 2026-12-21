@@ -14,21 +14,30 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   BackIcon,
+  ClockIcon,
   DirectionsIcon,
   IconCircleButton,
+  ListRow,
   LocateIcon,
   PlusIcon,
   PrimaryButton,
   SectionHeader,
   ToggleRow,
 } from '@/components/ui';
-import { SaveTripSheet, StopList, StopSheet, TravelModeChips } from '@/features/trips';
+import {
+  SaveTripSheet,
+  StartTimeSheet,
+  StopList,
+  StopSheet,
+  TravelModeChips,
+} from '@/features/trips';
+import { formatMoment } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 import { useUserPosition } from '@/lib/location';
 import { useGoBack } from '@/lib/useGoBack';
 import { useSession } from '@/stores/session';
 import { useRouteRequest } from '@/stores/routeRequest';
-import { MAX_STOPS, MIN_STOPS_FOR_ORDER, useTripDraft } from '@/stores/tripDraft';
+import { isUpcoming, MAX_STOPS, MIN_STOPS_FOR_ORDER, useTripDraft } from '@/stores/tripDraft';
 
 export default function TripScreen() {
   const { t } = useTranslation();
@@ -37,10 +46,11 @@ export default function TripScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const { position, ask } = useUserPosition();
   const draft = useTripDraft();
-  const { stops, travelMode, isBestOrder } = draft;
+  const { stops, travelMode, departAt, isBestOrder } = draft;
   const setRequest = useRouteRequest((state) => state.setRequest);
   const [editedKey, setEditedKey] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [isChoosingStart, setIsChoosingStart] = useState(false);
   const isMember = useSession((state) => state.status === 'member');
   const [isDragging, setIsDragging] = useState(false);
   const isFull = stops.length >= MAX_STOPS;
@@ -61,7 +71,7 @@ export default function TripScreen() {
   };
 
   const showRoute = () => {
-    setRequest({ stops, travelMode, isBestOrder, isDraft: true });
+    setRequest({ stops, travelMode, departAt, isBestOrder, isDraft: true });
     router.push('/route');
   };
 
@@ -117,6 +127,19 @@ export default function TripScreen() {
         </View>
         <TravelModeChips value={travelMode} onChange={draft.setTravelMode} />
         <View className="gap-6 px-screen pt-2">
+          <View className="gap-2">
+            <ListRow
+              icon={ClockIcon}
+              title={t('trip.when.title')}
+              details={isUpcoming(departAt) ? formatMoment(departAt, t) : t('trip.when.now')}
+              onPress={() => setIsChoosingStart(true)}
+            />
+            {departAt && !isUpcoming(departAt) ? (
+              <Text className="font-medium text-caption text-muted">
+                {t('trip.when.passed', { time: formatMoment(departAt, t) })}
+              </Text>
+            ) : null}
+          </View>
           {stops.length >= MIN_STOPS_FOR_ORDER ? (
             <ToggleRow
               title={t('trip.bestOrder')}
@@ -146,6 +169,13 @@ export default function TripScreen() {
             draft.clear();
             router.dismissTo('/trips');
           }}
+        />
+      ) : null}
+      {isChoosingStart ? (
+        <StartTimeSheet
+          value={departAt}
+          onChange={draft.setDepartAt}
+          onClose={() => setIsChoosingStart(false)}
         />
       ) : null}
       <StopSheet stopKey={editedKey} onClose={() => setEditedKey(null)} />

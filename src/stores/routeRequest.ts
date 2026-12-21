@@ -14,6 +14,8 @@ export interface RouteRequest {
   /** At least two: the first is the start, the last the destination. */
   stops: DraftStop[];
   travelMode: TravelMode;
+  /** As an ISO time. Null to start now. */
+  departAt: string | null;
   isBestOrder: boolean;
   /** True if the stops belong to the trip draft, so a better order can be kept. */
   isDraft: boolean;

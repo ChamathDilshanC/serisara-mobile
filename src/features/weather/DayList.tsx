@@ -8,9 +8,10 @@
  */
 import { Text, View } from 'react-native';
 
+import { formatWeekday } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 
-import { describeRain, formatTemperature, formatWeekday } from './format';
+import { describeRain, formatTemperature } from './format';
 import type { Weather } from './types';
 import { WeatherIcon } from './WeatherIcon';
 

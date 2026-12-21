@@ -40,6 +40,7 @@ interface LoadedTrip {
   tripId: string;
   title: string;
   travelMode: TravelMode;
+  departAt: string | null;
   stops: NewStop[];
 }
 
@@ -49,6 +50,8 @@ interface TripDraft {
   title: string;
   stops: DraftStop[];
   travelMode: TravelMode;
+  /** When the trip starts, as an ISO time. Null for a trip that starts when its route is shown. */
+  departAt: string | null;
   isBestOrder: boolean;
   /** Adds a stop, at the end by default. Does nothing if the trip is full. */
   addStop: (stop: NewStop, at?: 'start' | 'end') => void;
@@ -58,6 +61,7 @@ interface TripDraft {
   /** Sorts the stops in the order of the given keys. Ignored if they are not the same stops. */
   setOrder: (keys: string[]) => void;
   setTravelMode: (travelMode: TravelMode) => void;
+  setDepartAt: (departAt: string | null) => void;
   setBestOrder: (isBestOrder: boolean) => void;
   /** Replaces the draft with a saved trip. */
   load: (trip: LoadedTrip) => void;
@@ -66,7 +70,13 @@ interface TripDraft {
   clear: () => void;
 }
 
-const EMPTY = { tripId: null, title: '', travelMode: 'DRIVE', isBestOrder: false } as const;
+const EMPTY = {
+  tripId: null,
+  title: '',
+  travelMode: 'DRIVE',
+  departAt: null,
+  isBestOrder: false,
+} as const;
 let counter = 0;
 
 const toDraftStop = (stop: NewStop): DraftStop => {
@@ -106,6 +116,7 @@ export const useTripDraft = create<TripDraft>()((set) => ({
         : {};
     }),
   setTravelMode: (travelMode) => set({ travelMode }),
+  setDepartAt: (departAt) => set({ departAt }),
   setBestOrder: (isBestOrder) => set({ isBestOrder }),
   load: ({ stops, ...trip }) => set({ ...trip, stops: toDraftStops(stops), isBestOrder: false }),
   unlink: () => set({ tripId: null }),
@@ -119,6 +130,10 @@ export const isSamePlace = (a: Spot, b: Spot) =>
   a.placeId || b.placeId
     ? a.placeId === b.placeId
     : a.position.lat === b.position.lat && a.position.lng === b.position.lng;
+
+/** False for a trip that starts now, also because its time has passed. */
+export const isUpcoming = (departAt: string | null): departAt is string =>
+  departAt !== null && Date.parse(departAt) > Date.now();
 
 /** What the user calls the stop, or its own name. */
 export const nameOf = (stop: Pick<DraftStop, 'label' | 'name'>) => stop.label ?? stop.name;

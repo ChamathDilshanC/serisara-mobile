@@ -23,7 +23,7 @@ import {
   TrashIcon,
 } from '@/components/ui';
 import { toNewStop, useDeleteTrip, useSavedTrips } from '@/features/trips';
-import { formatDuration } from '@/lib/format';
+import { formatDuration, formatMoment } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 import { useGoBack } from '@/lib/useGoBack';
 import { useRouteRequest } from '@/stores/routeRequest';
@@ -50,7 +50,13 @@ export default function SavedTripScreen() {
 
   const edit = () => {
     if (!trip) return;
-    draft.load({ tripId: trip.id, title: trip.title, travelMode: trip.travelMode, stops });
+    draft.load({
+      tripId: trip.id,
+      title: trip.title,
+      travelMode: trip.travelMode,
+      departAt: trip.departAt,
+      stops,
+    });
     router.push('/trip');
   };
 
@@ -88,6 +94,11 @@ export default function SavedTripScreen() {
                         : t('trips.synced'),
                   ].join(' · ')}
                 </Text>
+                {trip.departAt ? (
+                  <Text className="font-medium text-caption text-muted">
+                    {t('trip.when.starts', { time: formatMoment(trip.departAt, t) })}
+                  </Text>
+                ) : null}
               </View>
               <View className="gap-2">
                 {stops.map((stop, index) => (
@@ -121,6 +132,7 @@ export default function SavedTripScreen() {
                     setRequest({
                       stops: toDraftStops(stops),
                       travelMode: trip.travelMode,
+                      departAt: trip.departAt,
                       isBestOrder: false,
                       isDraft: false,
                     });

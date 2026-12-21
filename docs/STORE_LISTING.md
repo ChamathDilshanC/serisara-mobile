@@ -36,6 +36,7 @@ DISCOVER
 • Explore any town within 5 to 50 kilometres
 • Facts, photos and tips for each place
 • The weather there, for today and the next days
+• Choose when your trip starts and see the weather at every stop
 
 PLAN
 • Up to 10 stops, sorted by hand or in the best order

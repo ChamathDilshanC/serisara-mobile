@@ -60,6 +60,7 @@ export function AddToTripSheet({ stop, onClose }: AddToTripSheetProps) {
         tripId: target.id,
         title: target.title,
         travelMode: target.travelMode,
+        departAt: target.departAt,
         stops: target.stops.map(toNewStop),
       });
     }
