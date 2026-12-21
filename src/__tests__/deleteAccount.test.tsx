@@ -24,7 +24,7 @@ import { readDevice, resetDevice, signInToEmptyAccount, TEST_USER } from '@/test
 
 import { files } from '../../__mocks__/expo-file-system';
 
-const EMPTY_DATABASE = JSON.stringify([[], [], [], [], []]);
+const EMPTY_DATABASE = JSON.stringify([[], [], [], [], [], []]);
 
 const press = async (name: string | RegExp) =>
   userEvent.press(await screen.findByRole('button', { name }));
@@ -79,6 +79,9 @@ test('the account, the data on the server and the data on the device are deleted
       `insert into favorites (user_id, place_id, saved_at) values (?, 'p1', '2026-12-17')`,
       [TEST_USER],
     );
+    await database.runAsync(`insert into last_explore (user_id, content) values (?, '{}')`, [
+      TEST_USER,
+    ]);
   });
   files.add('file:///documents/packs/kandy/1/p1-0.jpg');
   useRecents.getState().add({ type: 'query', text: 'secret beach' });
