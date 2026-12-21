@@ -9,6 +9,7 @@ common.close,All screens,"Cross of a panel, read aloud",,Close,වසන්න,,
 common.save,All screens,Button,,Save,සුරකින්න,,சேமி,,
 common.cancel,All screens,Button,,Cancel,අවලංගු කරන්න,,ரத்து செய்,,
 tabs.home,All screens,"Symbol at the bottom of the screen, read aloud",,Home,මුල් පිටුව,,முகப்பு,,
+tabs.explore,All screens,"Symbol at the bottom of the screen, read aloud",,Explore,අවට බලන්න,,ஆராயுங்கள்,,"needs Sinhala review, needs Tamil review"
 tabs.trips,All screens,"Symbol at the bottom of the screen, read aloud",,Trips,ගමන්,,பயணங்கள்,,
 tabs.saved,All screens,"Symbol at the bottom of the screen, read aloud",,Saved,සුරැකි,,சேமித்தவை,,
 tabs.profile,All screens,"Symbol at the bottom of the screen, read aloud",,Profile,පැතිකඩ,,சுயவிவரம்,,
@@ -122,6 +123,9 @@ categories.temple,All screens,Kind of a place. Use the same word in the file of 
 categories.hike,All screens,Kind of a place. Use the same word in the file of the server,24,Hike,කඳු නැගීම,,மலையேற்றம்,,
 categories.food,All screens,Kind of a place. Use the same word in the file of the server,24,Food,ආහාර,,உணவு,,
 categories.viewpoint,All screens,Kind of a place. Use the same word in the file of the server,24,Viewpoint,නැරඹුම් ස්ථානය,,காட்சி முனை,,
+categories.attraction,All screens,Kind of a place. Use the same word in the file of the server,24,Attractions,ආකර්ෂණීය ස්ථාන,,சுற்றுலா இடங்கள்,,"needs Sinhala review, needs Tamil review"
+categories.nature,All screens,Kind of a place. Use the same word in the file of the server,24,Parks and nature,උද්‍යාන සහ ස්වභාවය,,"பூங்காக்கள், இயற்கை",,"needs Sinhala review, needs Tamil review"
+categories.heritage,All screens,Kind of a place. Use the same word in the file of the server,24,Museums and heritage,කෞතුකාගාර සහ උරුමය,,"அருங்காட்சியகங்கள், பாரம்பரியம்",,"needs Sinhala review, needs Tamil review"
 place.tabs.overview,Place details (place-details.png),Words that switch between three parts of the screen,14,Overview,සාරාංශය,,மேலோட்டம்,,
 place.tabs.details,Place details (place-details.png),Words that switch between three parts of the screen,14,Details,විස්තර,,விவரங்கள்,,
 place.tabs.tips,Place details (place-details.png),Words that switch between three parts of the screen,14,Tips,උපදෙස්,,குறிப்புகள்,,
@@ -179,6 +183,36 @@ weather.uv.moderate,Weather (weather.png),"How strong the UV radiation is, after
 weather.uv.high,Weather (weather.png),"How strong the UV radiation is, after a number",20,High,ඉහළයි,,அதிகம்,,"needs Sinhala review, needs Tamil review"
 weather.uv.veryHigh,Weather (weather.png),"How strong the UV radiation is, after a number",20,Very high,ඉතා ඉහළයි,,மிக அதிகம்,,"needs Sinhala review, needs Tamil review"
 weather.uv.extreme,Weather (weather.png),"How strong the UV radiation is, after a number",20,Extreme,අන්තරායකාරීයි,,அபாயகரம்,,"needs Sinhala review, needs Tamil review"
+explore.title,Explore (explore.png),Title of the screen,,Explore nearby,අවට බලන්න,,அருகில் ஆராயுங்கள்,,"needs Sinhala review, needs Tamil review"
+explore.changeArea,Explore (explore.png),"Field with the area, read aloud. {{name}} is a town, for example",,Area: {{name}}. Change it,ප්‍රදේශය: {{name}}. වෙනස් කරන්න,,பகுதி: {{name}}. மாற்று,,"needs Sinhala review, needs Tamil review"
+explore.chooseArea,Explore (explore.png),Button,,Choose a town or place,නගරයක් හෝ ස්ථානයක් තෝරන්න,,ஊர் அல்லது இடத்தைத் தேர்ந்தெடுக்கவும்,,"needs Sinhala review, needs Tamil review"
+explore.searchArea,Explore (explore.png),Grey hint inside a search bar. One line only,24,Town or place,නගරය හෝ ස්ථානය,,ஊர் அல்லது இடம்,,"needs Sinhala review, needs Tamil review"
+explore.sorts.distance,Explore (explore.png),Word that chooses the order of the list,20,Nearest,ළඟම ඇති,,மிக அருகில்,,"needs Sinhala review, needs Tamil review"
+explore.sorts.known,Explore (explore.png),Word that chooses the order of the list,20,Best known,වඩාත් ප්‍රසිද්ධ,,மிகவும் பிரபலம்,,"needs Sinhala review, needs Tamil review"
+explore.sorts.gems,Explore (explore.png),Word that chooses the order of the list,20,Hidden gems,සැඟවුණු ස්ථාන,,மறைந்த இடங்கள்,,"needs Sinhala review, needs Tamil review"
+explore.straight,Explore (explore.png),"Note below: as the crow flies, not along the roads",,Distances in a straight line,දුර සෘජු රේඛාවකින් මනින ලදී,,நேர்கோட்டுத் தூரம்,,"needs Sinhala review, needs Tamil review"
+explore.add,Explore (explore.png),"Plus sign beside a place, read aloud. {{name}} is the place",,Add {{name}} to a trip,{{name}} ගමනකට එක් කරන්න,,{{name}} ஐப் பயணத்தில் சேர்,,"needs Sinhala review, needs Tamil review"
+explore.more,Explore (explore.png),Button,,Show more,තව පෙන්වන්න,,மேலும் காட்டு,,"needs Sinhala review, needs Tamil review"
+explore.wider,Explore (explore.png),"Button. {{distance}} is ""25 km"", for example",,Search within {{distance}},{{distance}} ඇතුළත සොයන්න,,{{distance}} க்குள் தேடு,,"needs Sinhala review, needs Tamil review"
+explore.google,Explore (explore.png),"Button. Keep the name ""Google Maps""",,Open this area in Google Maps,මෙම ප්‍රදේශය Google Maps හි විවෘත කරන්න,,இந்தப் பகுதியை Google Maps இல் திற,,"needs Sinhala review, needs Tamil review"
+explore.empty.title,Explore (explore.png),Shown if there is no place,,Nothing found here,මෙහි කිසිවක් හමු නොවීය,,இங்கே எதுவும் கிடைக்கவில்லை,,"needs Sinhala review, needs Tamil review"
+explore.empty.text,Explore (explore.png),Shown if there is no place,,Try another kind of place or a larger distance.,වෙනත් වර්ගයේ ස්ථානයක් හෝ වැඩි දුරක් තෝරන්න.,,வேறு வகை இடத்தை அல்லது அதிக தூரத்தைத் தேர்ந்தெடுக்கவும்.,,"needs Sinhala review, needs Tamil review"
+explore.noArea.title,Explore (explore.png),Shown before an area is chosen,,Where do you want to explore?,ඔබට බැලීමට අවශ්‍ය කුමන ප්‍රදේශයද?,,எந்தப் பகுதியை ஆராய விரும்புகிறீர்கள்?,,"needs Sinhala review, needs Tamil review"
+explore.noArea.text,Explore (explore.png),Shown before an area is chosen,,"Use your location, or choose a town or place.","ඔබ සිටින ස්ථානය භාවිත කරන්න, නැතහොත් නගරයක් හෝ ස්ථානයක් තෝරන්න.",,"உங்கள் இருப்பிடத்தைப் பயன்படுத்தவும், அல்லது ஒரு ஊரை அல்லது இடத்தைத் தேர்ந்தெடுக்கவும்.",,"needs Sinhala review, needs Tamil review"
+explore.noArea.outside,Explore (explore.png),Shown before an area is chosen,,You are not in Sri Lanka right now. Choose a town or place there.,ඔබ දැන් ශ්‍රී ලංකාවේ නොමැත. එහි නගරයක් හෝ ස්ථානයක් තෝරන්න.,,நீங்கள் இப்போது இலங்கையில் இல்லை. அங்குள்ள ஒரு ஊரை அல்லது இடத்தைத் தேர்ந்தெடுக்கவும்.,,"needs Sinhala review, needs Tamil review"
+explore.guest.title,Explore (explore.png),Shown to people who are not signed in,,See more places,තවත් ස්ථාන බලන්න,,மேலும் இடங்களைப் பாருங்கள்,,"needs Sinhala review, needs Tamil review"
+explore.guest.text,Explore (explore.png),Shown to people who are not signed in,,Sign in to see all places in this area.,මෙම ප්‍රදේශයේ සියලු ස්ථාන බැලීමට පුරනය වන්න.,,இந்தப் பகுதியின் எல்லா இடங்களையும் பார்க்க உள்நுழையவும்.,,"needs Sinhala review, needs Tamil review"
+explore.limit,Explore (explore.png),"Note below the list. Keep the name ""Serisara""",,Today's limit for more places is reached. Places on Serisara still work.,තවත් ස්ථාන සඳහා අද සීමාවට ළඟා වී ඇත. Serisara හි ස්ථාන තවමත් බැලිය හැක.,,மேலும் இடங்களுக்கான இன்றைய வரம்பு முடிந்தது. Serisara இல் உள்ள இடங்களைத் தொடர்ந்து பார்க்கலாம்.,,"needs Sinhala review, needs Tamil review"
+explore.unavailable,Explore (explore.png),Note below the list,,More places are not available right now.,තවත් ස්ථාන දැන් පෙන්විය නොහැක.,,மேலும் இடங்கள் இப்போது கிடைக்கவில்லை.,,"needs Sinhala review, needs Tamil review"
+explore.offline,Explore (explore.png),Shown without a connection if nothing is stored,,Places you explore are kept on this device. There are none yet.,ඔබ බලන ස්ථාන මෙම උපාංගයේ තබා ගැනේ. තවම කිසිවක් නැත.,,நீங்கள் ஆராயும் இடங்கள் இந்தச் சாதனத்தில் வைக்கப்படும். இன்னும் எதுவும் இல்லை.,,"needs Sinhala review, needs Tamil review"
+explore.savedAt,Explore (explore.png),"Above places that are on the phone. {{time}} is ""14:05"", for example",,No connection. Saved at {{time}},සම්බන්ධතාවක් නැත. {{time}} ට සුරැකිණි,,இணைப்பு இல்லை. சேமித்த நேரம் {{time}},,"needs Sinhala review, needs Tamil review"
+addToTrip.planned,Add to trip (add-to-trip.png),Button,,The trip you are planning,ඔබ සැලසුම් කරන ගමන,,நீங்கள் திட்டமிடும் பயணம்,,"needs Sinhala review, needs Tamil review"
+addToTrip.new,Add to trip (add-to-trip.png),Button,,New trip,නව ගමනක්,,புதிய பயணம்,,"needs Sinhala review, needs Tamil review"
+addToTrip.saved,Add to trip (add-to-trip.png),Heading above the saved trips,,Saved trips,සුරැකි ගමන්,,சேமித்த பயணங்கள்,,"needs Sinhala review, needs Tamil review"
+addToTrip.already,Add to trip (add-to-trip.png),Why the place cannot be added to a trip,,Already in this trip,දැනටමත් මෙම ගමනේ ඇත,,ஏற்கனவே இந்தப் பயணத்தில் உள்ளது,,"needs Sinhala review, needs Tamil review"
+addToTrip.done,Add to trip (add-to-trip.png),Message after adding. {{name}} is the place,,{{name}} is in your trip.,{{name}} ඔබගේ ගමනට එක් කරන ලදී.,,{{name}} உங்கள் பயணத்தில் சேர்க்கப்பட்டது.,,"needs Sinhala review, needs Tamil review"
+addToTrip.saveNote,Add to trip (add-to-trip.png),Below that message,,Open the trip and save it to keep this change.,මෙම වෙනස තබා ගැනීමට ගමන විවෘත කර සුරකින්න.,,"இந்த மாற்றத்தை வைத்திருக்க, பயணத்தைத் திறந்து சேமிக்கவும்.",,"needs Sinhala review, needs Tamil review"
+addToTrip.keep,Add to trip (add-to-trip.png),Button,,Keep exploring,තවත් ස්ථාන බලන්න,,தொடர்ந்து ஆராயுங்கள்,,"needs Sinhala review, needs Tamil review"
 search.recent,Search (search.png),Heading above a list,,Recent searches,මෑත සෙවීම්,,சமீபத்திய தேடல்கள்,,
 search.clearRecent,Search (search.png),Link that empties the list of recent searches,20,Clear,මකන්න,,அழி,,
 search.ours,Search (search.png),"Heading above our own places. Keep the name ""Serisara""",,On Serisara,Serisara හි,,Serisara இல்,,

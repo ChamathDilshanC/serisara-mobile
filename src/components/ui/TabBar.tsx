@@ -4,7 +4,7 @@
  *   about navigation.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module components/ui/TabBar
  */
 import { Pressable, View } from 'react-native';
@@ -44,7 +44,7 @@ export function TabBar({ items, bottomInset }: TabBarProps) {
           accessibilityLabel={label}
           aria-selected={isActive}
           onPress={onPress}
-          className="h-[60px] w-16 items-center justify-center gap-2 active:opacity-70"
+          className="h-[60px] max-w-16 flex-1 items-center justify-center gap-2 active:opacity-70"
         >
           <IconComponent
             color={isActive ? colors.ink : colors.muted}

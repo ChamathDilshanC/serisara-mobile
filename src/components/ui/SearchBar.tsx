@@ -4,7 +4,7 @@
  *   or the text field of that screen.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module components/ui/SearchBar
  */
 import { useState } from 'react';
@@ -16,8 +16,9 @@ import { FilterIcon } from './icons';
 
 interface CommonProps {
   placeholder: string;
-  filterLabel: string;
-  onFilter: () => void;
+  /** Both or none. Without them there is no filter icon. */
+  filterLabel?: string;
+  onFilter?: () => void;
   /** Shows a red dot on the filter icon. Say so in `filterLabel` too. */
   hasActiveFilters?: boolean;
 }
@@ -78,18 +79,22 @@ export function SearchBar(props: ButtonProps | FieldProps) {
           className="h-full min-w-0 flex-1 pl-8 font-body text-body leading-none text-ink outline-none"
         />
       )}
-      <View className="h-8 w-px bg-line" />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={filterLabel}
-        onPress={onFilter}
-        className="h-full w-[76px] items-center justify-center active:opacity-70"
-      >
-        <FilterIcon color={colors.muted} size={ICON_SIZE} />
-        {hasActiveFilters ? (
-          <View className="absolute right-6 top-4 h-2 w-2 rounded-pill bg-accent" />
-        ) : null}
-      </Pressable>
+      {onFilter ? (
+        <>
+          <View className="h-8 w-px bg-line" />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={filterLabel}
+            onPress={onFilter}
+            className="h-full w-[76px] items-center justify-center active:opacity-70"
+          >
+            <FilterIcon color={colors.muted} size={ICON_SIZE} />
+            {hasActiveFilters ? (
+              <View className="absolute right-6 top-4 h-2 w-2 rounded-pill bg-accent" />
+            ) : null}
+          </Pressable>
+        </>
+      ) : null}
     </View>
   );
 }

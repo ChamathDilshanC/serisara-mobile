@@ -16,6 +16,7 @@ export { PlaceRow } from './PlaceRow';
 export { PrimaryButton } from './PrimaryButton';
 export { SearchBar } from './SearchBar';
 export { SectionHeader } from './SectionHeader';
+export { SegmentedControl } from './SegmentedControl';
 export { Skeleton } from './Skeleton';
 export { StatChip, type StatChipProps } from './StatChip';
 export { TextField } from './TextField';

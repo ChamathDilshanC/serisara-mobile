@@ -95,6 +95,16 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | 15a | Search for "ඇල්ල" and for "மகாநுவர" | The first finds places of Serisara. If nothing at all is found, the text suggests the English name | | |
 | 15b | Tap one of "More places" (**G**), add it to the trip, save the trip and open it in flight mode | Its name is there. "Show route" explains that there is no connection | | |
 | 16 | Open the filters, choose a category and a distance, "Show places" | Only matching places. Reset shows all again | | |
+| | **Explore** | | | |
+| 16a | Open Explore, the second tab, without having allowed the location | It asks for an area. Nothing is searched before | | |
+| 16b | "Choose a town or place", search for "Ella", tap it (**G**) | Places around Ella: ours first, then others, each with distance and weather. The weather of Ella above them | | |
+| 16c | Tap the distances and kinds quickly one after another | The highlight slides without jumps, and only the last choice loads | | |
+| 16d | Tap Best known and Hidden gems | The order changes at once, ours stay in front | | |
+| 16e | Tap the plus of a place: New trip, then the plus of another: the planned trip | A sentence confirms it. "Open trip" shows both | | |
+| 16f | Save that trip, tap the plus of a third place and choose the saved trip | The planner opens the saved trip with the place at its end. "Save changes" keeps it | | |
+| 16g | "Open this area in Google Maps" at the end of the list | The map around the area. Write down which app opened and whether the area fits | | |
+| 16h | Airplane mode, open Explore | "No connection. Saved at …" and the last places with their weather. No distance and no kind can be chosen | | |
+| 16i | Signed out: open Explore | Our places only, and "See more places" leads to the sign-in | | |
 | | **Trip and route** | | | |
 | 17 | Trips, "Plan a trip": add at least 3 stops | Numbered, first "Start", last "Destination" | | |
 | 18 | Hold the handle of a stop and drag it | It follows the finger and stays at the new position | | |

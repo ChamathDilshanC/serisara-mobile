@@ -3,7 +3,7 @@
  * @description Removes everything the app keeps on this device after the account is gone.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/account/eraseDevice
  */
 import { Image } from 'expo-image';
@@ -15,6 +15,7 @@ import { LANGUAGE_KEY } from '@/lib/i18n';
 import { reportError } from '@/lib/monitoring';
 import { eraseOfflineData } from '@/lib/offline';
 import { storage } from '@/lib/storage';
+import { useExploreSearch } from '@/stores/exploreSearch';
 import { useTripDraft } from '@/stores/tripDraft';
 
 /** The language belongs to the device and not to the account, so the app stays readable. */
@@ -29,6 +30,7 @@ const STEPS: (() => unknown)[] = [
   () => auth.signOut(),
   eraseOfflineData,
   () => useTripDraft.getState().clear(),
+  () => useExploreSearch.getState().reset(),
   () => useRecents.getState().clear(),
   () => resetAnalytics(),
   // Last, because the steps before may write once more.

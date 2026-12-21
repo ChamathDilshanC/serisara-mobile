@@ -4,7 +4,7 @@
  *   them.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/offline/outbox
  */
 import { randomUUID } from 'expo-crypto';
@@ -126,7 +126,7 @@ export async function pushOutbox(
 /** Forgets everything the user stored on this device, including changes that were never sent. */
 export async function clearPersonalData(userId: string) {
   await transaction(async (database) => {
-    for (const table of ['outbox', 'trips', 'favorites']) {
+    for (const table of ['outbox', 'trips', 'favorites', 'last_explore']) {
       await database.runAsync(`delete from ${table} where user_id = ?`, [userId]);
     }
   });

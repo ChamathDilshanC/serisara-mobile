@@ -14,7 +14,7 @@ The screenshots in [design/reference](design/reference) are **style references o
 | Section header | Bold title, grey "View all" | The same, reused on all screens |
 | Filter chips | Active near-black with a soft shadow, inactive very light | Popular, Nearby, Hidden gems, Latest |
 | Place card | Tall photo card, heart in a translucent circle, dark glass panel with name, place and rating | The same. No rating is shown for a place without reviews |
-| Tab bar | Outlined icons; the active one is filled, with a red dot below | Home, Trips, Saved, Profile |
+| Tab bar | Outlined icons; the active one is filled, with a red dot below | Home, Explore, Trips, Saved, Profile |
 | Details hero | Large rounded photo, two circle buttons, glass panel with a fact on the right | The fact is the distance from you. Serisara sells nothing, so no screen shows an amount of money |
 | Tabs | Bold active, grey inactive | Overview, Details, Tips |
 | Stat chips | Duration, weather, rating | Visit time, category, rating. The weather has its own card above the tabs |
@@ -76,13 +76,14 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `GlassPanel`, `Photo` | `Photo` falls back to a neutral gradient without a photo or when loading fails |
 | `IconCircleButton` | `glass` on photos, `plain` on white. With `isOn` it is a switch |
 | `SearchBar` | Button on the home screen, text field on the search screen |
-| `FilterChip` | One of a group, announced as a radio button |
+| `FilterChip` | One of a group, announced as a radio button. An icon in front is optional |
 | `TextTabs` | Tabs made of words |
 | `ExpandableText` | Fades out until "Read more" |
 | `BottomSheet` | Closes with its button, a tap outside, or the back action |
 | `PlaceRow` | Compact line of a place for lists |
 | `TextField`, `ToggleRow` | Input with label, hint and error; switch whose whole row can be tapped |
 | `SectionHeader`, `StatChip` | |
+| `SegmentedControl` | Few short choices side by side. The highlight slides within 200 ms |
 | `FadeIn` | New content rises by 8 points and appears within 220 ms, at once with reduced motion |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
@@ -103,7 +104,18 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 | --- | --- |
 | `WeatherCard` | Icon, temperature, sky, high and low. A tap opens the panel. Without a forecast it is one line that asks again after a tap, because the rest of the screen works without it |
 | `WeatherSheet` | Now, 24 hours, facts, up to 7 days. A bar compares the temperatures of the days |
+| `WeatherBadge` | Small icon, which moves once, and the temperature. For lists |
 | `WeatherCredit` | Wherever a forecast is shown: "MET Norway" and "CC BY 4.0" as links, and the word "adapted". The licence requires all three |
+
+### Explore
+
+| Part | Notes |
+| --- | --- |
+| Area, distance, kind | Above the list. They disappear without a connection, because no other search is possible then |
+| `ExploreCard` | Photo or icon of the kind, name, kind, straight-line distance, `WeatherBadge`, and a plus button beside it, not inside |
+| Order | Ours under "On Serisara", then "More places", each in the chosen order |
+| Fewer than 5 places | Offers a larger distance. The app never enlarges it by itself |
+| `AddToTripSheet` | The planned trip, a new one or a saved one. A planned trip is replaced only after a question |
 
 ## States
 
@@ -117,7 +129,7 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 
 ## Motion
 
-150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists are still.
+150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists move once or not at all.
 
 Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render.
 
@@ -143,6 +155,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | --- | --- |
 | Home | [home.png](design/screenshots/home.png) |
 | Place details | [place-details.png](design/screenshots/place-details.png) |
+| Explore, adding a place to a trip | [explore.png](design/screenshots/explore.png), [add-to-trip.png](design/screenshots/add-to-trip.png) |
 | Weather. The browser shows still icons, the app animated ones | [weather.png](design/screenshots/weather.png) |
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
 | Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |

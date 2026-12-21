@@ -8,6 +8,8 @@
  */
 import type { TFunction } from 'i18next';
 
+import type { Schemas } from '@/lib/api';
+
 import type { RainLevel } from './types';
 
 export const formatTemperature = (celsius: number, t: TFunction) =>
@@ -43,3 +45,9 @@ export function describeUv(index: number, t: TFunction) {
   const level = UV_LEVELS.find(([below]) => value < below)?.[1] ?? 'extreme';
   return `${value}, ${t(`weather.uv.${level}`)}`;
 }
+
+/** "28°, Light rain" */
+export const describeSummary = (
+  { temperature_c, condition }: Pick<Schemas['WeatherSummary'], 'temperature_c' | 'condition'>,
+  t: TFunction,
+) => `${formatTemperature(temperature_c, t)}, ${t(`weather.conditions.${condition}`)}`;

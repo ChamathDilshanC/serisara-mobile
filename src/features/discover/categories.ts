@@ -3,16 +3,19 @@
  * @description Icon and name of each category of our places.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/discover/categories
  */
 import type { TFunction } from 'i18next';
 
 import {
   type Icon,
+  AttractionIcon,
   BeachIcon,
   FoodIcon,
+  HeritageIcon,
   HikeIcon,
+  NatureIcon,
   PinIcon,
   TempleIcon,
   ViewpointIcon,
@@ -26,6 +29,9 @@ const ICONS = {
   hike: HikeIcon,
   food: FoodIcon,
   viewpoint: ViewpointIcon,
+  attraction: AttractionIcon,
+  nature: NatureIcon,
+  heritage: HeritageIcon,
 } as const;
 
 export type Category = keyof typeof ICONS;

@@ -8,7 +8,7 @@
  */
 import { Platform } from 'react-native';
 
-import { googleMapsLinks, partsOf, wazeLinks } from '@/lib/navigation';
+import { googleMapsAreaLinks, googleMapsLinks, partsOf, wazeLinks } from '@/lib/navigation';
 
 const stop = (lat: number, lng: number) => ({ position: { lat, lng } });
 const trip = (count: number) => Array.from({ length: count }, (_, index) => stop(index + 1, 80));
@@ -97,4 +97,22 @@ test('Waze gets the destination', () => {
     'waze://?ll=7.29%2C80.63&navigate=yes',
     'https://waze.com/ul?ll=7.29%2C80.63&navigate=yes',
   ]);
+});
+
+test('an area is a map around its position, wider for a larger distance', () => {
+  const [app, web, apple] = googleMapsAreaLinks({ lat: 6.87, lng: 81.05 }, 10);
+  expect(app).toBe(web?.replace('https', 'comgooglemapsurl'));
+  expect(web).toMatch(/^https:\/\/www\.google\.com\/maps\/@\?/);
+  expect(parametersOf(web)).toEqual({
+    api: '1',
+    map_action: 'map',
+    center: '6.87,81.05',
+    zoom: '11',
+  });
+  expect(apple).toBe('https://maps.apple.com/?ll=6.87%2C81.05&z=11');
+
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const [wide, ...others] = googleMapsAreaLinks({ lat: 6.87, lng: 81.05 }, 50);
+  expect(parametersOf(wide)).toMatchObject({ zoom: '9' });
+  expect(others).toEqual([]);
 });

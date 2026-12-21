@@ -50,6 +50,18 @@ function hourAt(lat: number, lng: number, time: number): Schemas['WeatherHour'] 
   };
 }
 
+/** The weather now at each point, or at the time somebody will be there. */
+export function summariesAt({
+  points,
+}: Schemas['WeatherSummariesRequest']): Schemas['WeatherSummariesResponse'] {
+  return {
+    summaries: points.map(({ lat, lng, time }) => ({
+      ...hourAt(lat, lng, time ? Date.parse(time) : Date.now()),
+      hours: 1,
+    })),
+  };
+}
+
 /** The whole forecast for one point. */
 export function weatherAt(lat: number, lng: number): Schemas['Weather'] {
   // Sri Lanka is half an hour off, so its full hours begin at half past in UTC.
