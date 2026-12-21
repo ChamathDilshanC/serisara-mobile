@@ -120,6 +120,7 @@
   },
   "errors": {
     "request": "Request {{id}}",
+    "link": "This could not be opened. Check that the app or a browser is installed on this phone.",
     "network": {
       "title": "No connection",
       "text": "Check your internet connection and try again."
@@ -265,9 +266,11 @@
     "orderKept": "Your trip has this order",
     "google": "Open in Google Maps",
     "googleHint": "Shows the map, live traffic and other routes.",
+    "googleHintStops": "Shows the map and live traffic. With stops in between, Google Maps may show only one route.",
     "parts": "If stops are missing there, open the trip in parts.",
     "part": "Stops {{from}}–{{to}}",
     "navigate": "Navigate to {{name}}",
+    "navigateHint": "Google Maps shows the routes to this stop. Choose one and tap Start there.",
     "skip": "Skip this stop",
     "waze": "Open destination in Waze"
   },

@@ -29,7 +29,12 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/icon.png',
-  ios: { bundleIdentifier: 'lk.serisara.app', supportsTablet: true },
+  ios: {
+    bundleIdentifier: 'lk.serisara.app',
+    supportsTablet: true,
+    // Lets `canOpenURL` see whether these are installed. Opening them works without the list.
+    infoPlist: { LSApplicationQueriesSchemes: ['comgooglemaps', 'comgooglemapsurl', 'waze'] },
+  },
   android: {
     package: 'lk.serisara.app',
     adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#1B1B1B' },

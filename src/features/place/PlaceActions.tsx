@@ -7,12 +7,14 @@
  * @module features/place/PlaceActions
  */
 import { useRouter } from 'expo-router';
-import { Linking, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
+import { LinkNotice } from '@/components/LinkNotice';
 import { DirectionsIcon, PrimaryButton, SendIcon, TripsIcon } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 import { useUserPosition } from '@/lib/location';
-import { googleMapsUrl } from '@/lib/navigation';
+import { googleMapsLinks } from '@/lib/navigation';
+import { useOpenLink } from '@/lib/useOpenLink';
 import { useRouteRequest } from '@/stores/routeRequest';
 import { isSamePlace, MAX_STOPS, type NewStop, useTripDraft } from '@/stores/tripDraft';
 
@@ -20,6 +22,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { position, ask } = useUserPosition();
+  const { open, isFailed } = useOpenLink();
   const setRequest = useRouteRequest((state) => state.setRequest);
   const isFull = useTripDraft(({ stops }) => stops.length >= MAX_STOPS);
   const addStop = useTripDraft((state) => state.addStop);
@@ -29,7 +32,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
     const from = position ?? (await ask());
     if (!from) {
       // Google Maps finds the start by itself.
-      await Linking.openURL(googleMapsUrl([stop]));
+      await open(...googleMapsLinks([stop]));
       return;
     }
     const here = {
@@ -78,6 +81,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
         variant="secondary"
         onPress={() => void showDirections()}
       />
+      {isFailed ? <LinkNotice /> : null}
     </View>
   );
 }

@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- "Navigate to …" shows a preview in Google Maps, where the user chooses a route and starts, instead of starting at once. The route screen says that Google Maps may show only one route for a trip with stops in between.
 - Places and routes come from Geoapify and OpenStreetMap instead of Google, with both credits as links. The app needs the new API of the backend and does not work with the earlier one.
 - Search shows our own places of the whole island first, by their names in English, Sinhala and Tamil. It asks from three letters on, after half a second without typing. If a Sinhala or Tamil search finds nothing, it suggests the English name.
 - A stop is saved with its name and position, so saved trips can be read and changed without a connection.
@@ -38,4 +39,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Fixed
 
+- Links to Google Maps on an iPhone, where iOS refused the web link. The app of Google Maps is opened first, then the web link, then Apple Maps. If nothing opens, a text says so, also for Waze, the credits and the legal pages.
 - A daily limit is explained instead of counting down thousands of seconds.

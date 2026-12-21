@@ -7,7 +7,11 @@
  * @lastModified 2026-12-21
  * @module components/MapCredit
  */
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+
+import { useOpenLink } from '@/lib/useOpenLink';
+
+import { LinkNotice } from './LinkNotice';
 
 /** Wording and addresses are set by the two, so they are not translated. */
 const CREDITS = [
@@ -16,18 +20,20 @@ const CREDITS = [
 ];
 
 export function MapCredit() {
+  const { open, isFailed } = useOpenLink();
   return (
     <View className="flex-row flex-wrap gap-x-4">
       {CREDITS.map(({ text, url }) => (
         <Pressable
           key={url}
           accessibilityRole="link"
-          onPress={() => void Linking.openURL(url)}
+          onPress={() => void open(url)}
           className="min-h-touch justify-center active:opacity-70"
         >
           <Text className="font-medium text-caption text-muted underline">{text}</Text>
         </Pressable>
       ))}
+      {isFailed ? <LinkNotice /> : null}
     </View>
   );
 }

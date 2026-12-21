@@ -8,11 +8,13 @@
  * @module features/routes/RouteLinks
  */
 import { useState } from 'react';
-import { Linking, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
+import { LinkNotice } from '@/components/LinkNotice';
 import { ForwardIcon, IconCircleButton, NavigationIcon, PrimaryButton } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
-import { googleMapsUrl, googleNavigationUrl, partsOf, wazeUrl } from '@/lib/navigation';
+import { googleMapsLinks, partsOf, wazeLinks } from '@/lib/navigation';
+import { useOpenLink } from '@/lib/useOpenLink';
 import { type DraftStop, nameOf, type TravelMode } from '@/stores/tripDraft';
 
 interface RouteLinksProps {
@@ -21,10 +23,9 @@ interface RouteLinksProps {
   travelMode: TravelMode;
 }
 
-const open = (url: string) => void Linking.openURL(url);
-
 export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
   const { t } = useTranslation();
+  const { open, isFailed } = useOpenLink();
   // The key and not the number, because a refresh can change the order.
   const [nextKey, setNextKey] = useState<string | null>(null);
   // Nobody has to be led to where they are.
@@ -39,6 +40,10 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
   const parts = partsOf(stops);
   // After the last stop it starts again with the first.
   const goOn = () => setNextKey(stops[at + 1]?.key ?? null);
+  const navigate = async (stop: DraftStop) => {
+    // One stop without an origin, so Google Maps starts at the user and offers other routes.
+    if (await open(...googleMapsLinks([stop], travelMode))) goOn();
+  };
 
   return (
     <View className="gap-6">
@@ -46,9 +51,11 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
         <PrimaryButton
           icon={NavigationIcon}
           label={t('route.google')}
-          onPress={() => open(googleMapsUrl(stops, travelMode))}
+          onPress={() => void open(...googleMapsLinks(stops, travelMode))}
         />
-        <Text className="font-medium text-caption text-muted">{t('route.googleHint')}</Text>
+        <Text className="font-medium text-caption text-muted">
+          {t(stops.length > 2 ? 'route.googleHintStops' : 'route.googleHint')}
+        </Text>
         {parts.length > 0 ? (
           <>
             <Text className="font-medium text-caption text-muted">{t('route.parts')}</Text>
@@ -57,12 +64,14 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
                 key={from}
                 variant="secondary"
                 label={t('route.part', { from, to })}
-                onPress={() => open(googleMapsUrl(part, travelMode))}
+                onPress={() => void open(...googleMapsLinks(part, travelMode))}
               />
             ))}
           </>
         ) : null}
       </View>
+      {/* Between the two groups, so it is in sight of every button. */}
+      {isFailed ? <LinkNotice /> : null}
       <View className="gap-3">
         {next ? (
           <View className="flex-row items-center gap-3">
@@ -71,10 +80,7 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
                 variant="secondary"
                 icon={NavigationIcon}
                 label={t('route.navigate', { name: nameOf(next) })}
-                onPress={() => {
-                  open(googleNavigationUrl(next, travelMode));
-                  goOn();
-                }}
+                onPress={() => void navigate(next)}
               />
             </View>
             {stops.length - first > 1 ? (
@@ -87,12 +93,13 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
             ) : null}
           </View>
         ) : null}
+        <Text className="font-medium text-caption text-muted">{t('route.navigateHint')}</Text>
         {destination && isMotorised ? (
           <PrimaryButton
             variant="secondary"
             icon={NavigationIcon}
             label={t('route.waze')}
-            onPress={() => open(wazeUrl(destination))}
+            onPress={() => void open(...wazeLinks(destination))}
           />
         ) : null}
       </View>

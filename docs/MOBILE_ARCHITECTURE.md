@@ -96,10 +96,21 @@ flowchart LR
 
 | Button | Link | Why |
 | --- | --- | --- |
-| Open in Google Maps | All stops in order | Shows the map, live traffic and other routes. A trip has at most 8 stops in between, and the app of Google Maps accepts 9 |
+| Open in Google Maps | All stops in order | A preview with the map and live traffic. A trip has at most 8 stops in between, and the app of Google Maps accepts 9 |
 | Stops 1–5, 5–9, 9–10 | One part of a trip with more than 5 stops | Browsers on phones accept only 3 stops in between |
-| Navigate to … | One stop with `dir_action=navigate`, then the button names the following stop | With an origin that is not near the user, Google Maps shows a preview instead of starting |
+| Navigate to … | One stop and no origin, then the button names the following stop | A preview from where the user is. The user chooses a route and taps Start in Google Maps. The button goes on only if a link opened |
 | Open destination in Waze | The last stop | Waze accepts one destination |
+
+**Other routes.** Google Maps offers them only without stops in between. **Verified** on 2026-12-21 on google.com/maps in desktop Chromium: Colombo to Kandy showed three routes, Colombo to Ella with a stop in Kandy showed one. Google's help does not mention this limit, and the apps for Android and iOS are **not yet verified**. The route screen says that a trip with stops in between may show one route, and that "Navigate to …" is the place to choose. No link has `dir_action=navigate`, because it would start at once.
+
+**Which link opens.** `useOpenLink` tries the links of `navigation.ts` in order and shows a text if none opens. An error is never logged, because it contains the coordinates.
+
+| System | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| iOS | `comgooglemapsurl://`, the app of Google Maps | `https://www.google.com/maps/…` | `https://maps.apple.com/directions`, needs iOS 18.4 |
+| Android | `https://www.google.com/maps/…`, which opens the app by itself | | |
+
+The app does not ask `canOpenURL` first. [Apple](https://developer.apple.com/documentation/uikit/uiapplication/open(_:options:completionhandler:)) lets an app open any scheme and answers whether it worked, while `canOpenURL` needs `LSApplicationQueriesSchemes` in the build. That list is in `app.config.ts` for a later use only. The scheme [`comgooglemapsurl`](https://developers.google.com/maps/documentation/urls/ios-urlscheme) takes the whole web link; `comgooglemaps` knows neither stops in between nor motorbikes. Apple Maps has no motorbikes either and shows the way for cars.
 
 A trip that begins with "My location" has no origin in its link, so Google Maps uses the position at that moment. The mark for it, `isUserPosition`, is never saved: in a saved trip, the position is an ordinary place, because the user may be somewhere else by then.
 

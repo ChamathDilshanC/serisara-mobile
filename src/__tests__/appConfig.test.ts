@@ -40,7 +40,11 @@ test.each([
 });
 
 test('no build contains a map or a key for one', () => {
-  expect(JSON.stringify(configOf('production'))).not.toMatch(/maps/i);
+  const { ios, ...others } = configOf('production');
+  // The names of the apps that links open are the only exception.
+  const { LSApplicationQueriesSchemes: schemes, ...infoPlist } = ios?.infoPlist ?? {};
+  expect(JSON.stringify([others, { ...ios, infoPlist }])).not.toMatch(/maps/i);
+  expect(schemes).toEqual(['comgooglemaps', 'comgooglemapsurl', 'waze']);
 });
 
 test('only the development profile asks for that variant', () => {
