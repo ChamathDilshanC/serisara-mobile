@@ -12,6 +12,7 @@ import { selectNearby } from '@/lib/places';
 
 import type { Schemas } from '../client';
 import { PLACES, REGIONS, SINHALA_NAMES, TOWNS } from './places';
+import { explore, SIGHTS } from './explore';
 import { computeRoutes } from './routes';
 import {
   createTrip,
@@ -22,7 +23,7 @@ import {
   replaceStops,
   updateTrip,
 } from './trips';
-import { weatherAt } from './weather';
+import { summariesAt, weatherAt } from './weather';
 
 /** Long enough to see loading states. Tests do not wait. */
 const DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 400;
@@ -157,10 +158,12 @@ const HANDLERS: [string, RegExp, Handler][] = [
     'GET',
     /^\/v1\/places\/([^/]+)$/,
     ({ id }) => {
-      const found = TOWNS.find((town) => town.provider_place_id === id);
+      const found = [...TOWNS, ...SIGHTS].find((place) => place.provider_place_id === id);
       return found ? ok(found) : missing('place_not_found');
     },
   ],
+  ['GET', /^\/v1\/explore$/, ({ query, headers }) => ok(explore(query, headers))],
+  ['POST', /^\/v1\/weather\/summaries$/, ({ body }) => ok(summariesAt(body))],
   [
     'GET',
     /^\/v1\/weather$/,
@@ -199,7 +202,7 @@ const HANDLERS: [string, RegExp, Handler][] = [
 ];
 
 /** Everything else needs an account, because it counts towards a limit or belongs to one person. */
-const OPEN_TO_GUESTS = /^\/v1\/(discover\/|weather)/;
+const OPEN_TO_GUESTS = /^\/v1\/(discover\/|explore|weather)/;
 
 /** Answers a request the way the API would. */
 export async function answer(request: Request): Promise<Response> {

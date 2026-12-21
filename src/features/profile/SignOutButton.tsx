@@ -4,7 +4,7 @@
  *   be lost.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/profile/SignOutButton
  */
 import { useState } from 'react';
@@ -13,6 +13,7 @@ import { ConfirmSheet, PrimaryButton } from '@/components/ui';
 import { auth } from '@/lib/auth';
 import { useTranslation } from '@/lib/i18n';
 import { clearPersonalData, countPending } from '@/lib/offline';
+import { useExploreSearch } from '@/stores/exploreSearch';
 import { useSession } from '@/stores/session';
 import { useTripDraft } from '@/stores/tripDraft';
 
@@ -26,6 +27,7 @@ export function SignOutButton() {
     await auth.signOut();
     await clearPersonalData(userId);
     useTripDraft.getState().clear();
+    useExploreSearch.getState().reset();
   };
   const ask = async () => {
     const count = await countPending(userId);

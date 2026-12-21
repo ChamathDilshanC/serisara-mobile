@@ -3,16 +3,17 @@
  * @description The four main tabs with our own tab bar.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app/(tabs)/_layout
  */
 import { Tabs } from 'expo-router';
 
-import { HeartIcon, HomeIcon, ProfileIcon, TabBar, TripsIcon } from '@/components/ui';
+import { HeartIcon, HomeIcon, PinIcon, ProfileIcon, TabBar, TripsIcon } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 
 const TABS = {
   index: { label: 'tabs.home', icon: HomeIcon },
+  explore: { label: 'tabs.explore', icon: PinIcon },
   trips: { label: 'tabs.trips', icon: TripsIcon },
   saved: { label: 'tabs.saved', icon: HeartIcon },
   profile: { label: 'tabs.profile', icon: ProfileIcon },
@@ -44,6 +45,7 @@ export default function TabsLayout() {
       )}
     >
       <Tabs.Screen name="index" />
+      <Tabs.Screen name="explore" />
       <Tabs.Screen name="trips" />
       <Tabs.Screen name="saved" />
       <Tabs.Screen name="profile" />

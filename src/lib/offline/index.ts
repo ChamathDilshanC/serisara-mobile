@@ -1,5 +1,6 @@
 export { getDatabase, TABLES, transaction, type Database } from './database';
 export { eraseOfflineData } from './device';
+export { type LastExplore, readLastExplore, saveLastExplore } from './lastExplore';
 export {
   announceChange,
   clearPersonalData,

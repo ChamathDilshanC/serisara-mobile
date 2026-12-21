@@ -12,6 +12,7 @@
   },
   "tabs": {
     "home": "Home",
+    "explore": "Explore",
     "trips": "Trips",
     "saved": "Saved",
     "profile": "Profile"
@@ -178,7 +179,10 @@
     "temple": "Temple",
     "hike": "Hike",
     "food": "Food",
-    "viewpoint": "Viewpoint"
+    "viewpoint": "Viewpoint",
+    "attraction": "Attractions",
+    "nature": "Parks and nature",
+    "heritage": "Museums and heritage"
   },
   "place": {
     "tabs": {
@@ -250,6 +254,48 @@
       "veryHigh": "Very high",
       "extreme": "Extreme"
     }
+  },
+  "explore": {
+    "title": "Explore nearby",
+    "changeArea": "Area: {{name}}. Change it",
+    "chooseArea": "Choose a town or place",
+    "searchArea": "Town or place",
+    "sorts": {
+      "distance": "Nearest",
+      "known": "Best known",
+      "gems": "Hidden gems"
+    },
+    "straight": "Distances in a straight line",
+    "add": "Add {{name}} to a trip",
+    "more": "Show more",
+    "wider": "Search within {{distance}}",
+    "google": "Open this area in Google Maps",
+    "empty": {
+      "title": "Nothing found here",
+      "text": "Try another kind of place or a larger distance."
+    },
+    "noArea": {
+      "title": "Where do you want to explore?",
+      "text": "Use your location, or choose a town or place.",
+      "outside": "You are not in Sri Lanka right now. Choose a town or place there."
+    },
+    "guest": {
+      "title": "See more places",
+      "text": "Sign in to see all places in this area."
+    },
+    "limit": "Today's limit for more places is reached. Places on Serisara still work.",
+    "unavailable": "More places are not available right now.",
+    "offline": "Places you explore are kept on this device. There are none yet.",
+    "savedAt": "No connection. Saved at {{time}}"
+  },
+  "addToTrip": {
+    "planned": "The trip you are planning",
+    "new": "New trip",
+    "saved": "Saved trips",
+    "already": "Already in this trip",
+    "done": "{{name}} is in your trip.",
+    "saveNote": "Open the trip and save it to keep this change.",
+    "keep": "Keep exploring"
   },
   "search": {
     "recent": "Recent searches",

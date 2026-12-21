@@ -82,6 +82,31 @@ export function googleMapsLinks(stops: LinkStop[], mode: Schemas['TravelMode'] =
   ];
 }
 
+/** The smallest zoom of Google Maps that shows the whole distance on a phone. */
+const ZOOMS: Record<Schemas['ExploreRadius'], number> = { 5: 12, 10: 11, 25: 10, 50: 9 };
+
+/** The map around a point, without a search and without a mark. */
+export function googleMapsAreaLinks(
+  { lat, lng }: Position,
+  radius: Schemas['ExploreRadius'],
+): string[] {
+  const zoom = ZOOMS[radius];
+  const google = new URLSearchParams({
+    api: '1',
+    map_action: 'map',
+    center: `${lat},${lng}`,
+    zoom: String(zoom),
+  });
+  const address = `www.google.com/maps/@?${google.toString()}`;
+  if (Platform.OS !== 'ios') return [`https://${address}`];
+  const apple = new URLSearchParams({ ll: `${lat},${lng}`, z: String(zoom) });
+  return [
+    `comgooglemapsurl://${address}`,
+    `https://${address}`,
+    `https://maps.apple.com/?${apple.toString()}`,
+  ];
+}
+
 /**
  * Cuts a long trip into links that every browser can open. Each part starts where the one before
  * ends.

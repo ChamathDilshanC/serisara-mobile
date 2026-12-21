@@ -33,6 +33,7 @@ Serisara helps you discover Sri Lanka and plan trips with several stops.
 
 DISCOVER
 • Temples, waterfalls, viewpoints, beaches and quiet places near you
+• Explore any town within 5 to 50 kilometres
 • Facts, photos and tips for each place
 • The weather there, for today and the next days
 
@@ -47,7 +48,7 @@ TAKE IT WITH YOU
 • Saved trips and places on all your devices
 • English, Sinhala and Tamil
 
-Serisara is free. It has no advertisements and no purchases. You can look around without an account. Searching all of Sri Lanka, routes, offline guides and saving need a free account with your email address.
+Serisara is free. It has no advertisements and no purchases. You can look around without an account. Searching all of Sri Lanka, all places in Explore, routes, offline guides and saving need a free account with your email address.
 
 Routes need an internet connection. Travel times are estimates without live traffic. Please follow road signs and local rules, and do not use the app while driving.
 
@@ -71,7 +72,7 @@ Draft from the [privacy policy](https://github.com/ChamathDilshanC/serisara-back
 | Email address | Yes | Optional | Account management | Sign-in |
 | Name | Yes | Optional | App functionality | Typed by the user, or from Google sign-in, which also sends a profile picture |
 | User IDs | Yes | Optional | Account management, app functionality | Account number |
-| Precise location | Yes | Optional | App functionality | The position is rounded to about 100 metres. Google Play calls every area below 3 square kilometres precise. For the weather, about 1 kilometre |
+| Precise location | Yes | Optional | App functionality | The position is rounded to about 100 metres, also for Explore. Google Play calls every area below 3 square kilometres precise. For the weather, the middle of an area of about 5 kilometres |
 | Approximate location | Yes | Optional | App functionality | About 11 kilometres for search suggestions |
 | In-app search history | Yes, processed for the moment only | Optional | App functionality | Words go to Geoapify through our server. The answers are kept for up to 7 days, without the account. Recent searches stay on the phone |
 | App interactions | Yes | Optional | App functionality, fraud prevention and security | Number, kind and time of map requests, for the daily limits |

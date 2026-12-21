@@ -50,10 +50,10 @@ test('a place shows its weather with the credit, and guests see it too', async (
   expect(card).toHaveAccessibleName('Weather, 28°, Light rain, High 28°, low 21°');
   expect(screen.getByRole('link', { name: 'MET Norway' })).toBeOnTheScreen();
   expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeOnTheScreen();
-  // Rounded, so that the server does not learn more than it needs.
+  // The middle of an area, so that the server does not learn more than it needs.
   expect(get).toHaveBeenCalledWith(
     '/v1/weather',
-    expect.objectContaining({ params: { query: { lat: 6.73, lng: 81.03 } } }),
+    expect.objectContaining({ params: { query: { lat: 6.75, lng: 81.05 } } }),
   );
 });
 

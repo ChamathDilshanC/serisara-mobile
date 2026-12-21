@@ -11,7 +11,7 @@ import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
 export type Database = SQLiteDatabase;
 
-export const TABLES = ['packs', 'pack_places', 'trips', 'favorites', 'outbox'];
+export const TABLES = ['packs', 'pack_places', 'trips', 'favorites', 'outbox', 'last_explore'];
 
 /** One entry per version. Never change an entry that has been released; add a new one. */
 const MIGRATIONS = [
@@ -60,6 +60,12 @@ const MIGRATIONS = [
     created_at text not null
   ) strict;
   create index outbox_by_target on outbox (user_id, target);
+  `,
+  `
+  create table last_explore (
+    user_id text primary key,
+    content text not null
+  ) strict;
   `,
 ];
 

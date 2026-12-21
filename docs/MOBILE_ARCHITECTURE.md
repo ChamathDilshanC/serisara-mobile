@@ -52,20 +52,42 @@ Places outside our own collection and all routes come from Geoapify, whose data 
 | --- | --- |
 | Name and position of a stop in a saved trip | Yes |
 | Suggestions, details of a found place | In memory, until the app closes |
+| Places of the last answer of Explore | Yes, until the next answer or signing out |
 | Routes and times | While the route screen is open. Arrival times count from the moment of the request |
 
-`MapCredit` shows "Powered by Geoapify" and "© OpenStreetMap contributors" as links, below suggestions, on the screen of a found place, on a saved trip with such stops, and on the route screen. The free plan and the licence of the data require both.
+`MapCredit` shows "Powered by Geoapify" and "© OpenStreetMap contributors" as links, below suggestions, on the screen of a found place, on a saved trip with such stops, on the route screen, and in Explore. The free plan and the licence of the data require both.
 
 ## Weather
 
 The forecast is from MET Norway and comes from our own API, also for guests. The backend's ADR 0005 has the reasons and limits.
 
-- The position is rounded to about 1 kilometre before it is sent. The forecast covers areas of about 5.
+- The app sends the middle of an area of about 5 kilometres, which is also the grid of the forecast. Places in the same area share one request, and the server does not learn the exact position.
 - An answer is kept in memory and asked for again after 15 minutes. "Now" is the forecast for the current hour, not a measurement, so the panel says when it was made.
 - Without a forecast, a place shows one line instead of the card. That is expected and not reported as an error.
 - `WeatherIcon.tsx` uses `lottie-react-native`, a native library, so an older development build cannot show it. `WeatherIcon.web.tsx` is the still version for the browser, where Lottie would need another library. The large icon pauses while another screen covers its own.
 
 **Verified** in Chromium in mock mode at 360 points in Sinhala and Tamil, and at 430 in English. **Not run:** the animations on a device.
+
+## Explore
+
+```mermaid
+flowchart LR
+  area["Area: position of the user or a chosen place"] --> search["Search: area, distance, kind"]
+  search -- "400 ms after the last tap" --> api["GET /v1/explore"]
+  api --> list["Our places, then others"]
+  list -- "20 places at a time" --> weather["POST /v1/weather/summaries"]
+  list -- "answer and weather" --> copy[("SQLite: last_explore")]
+  copy -- "without a connection" --> list
+```
+
+- Nothing is searched before there is an area. Each search can cost the server up to 6 credits of its daily limit.
+- The search is in memory only (`stores/exploreSearch.ts`), because it can hold where somebody is.
+- The order is made on the device, so changing it needs no request. "Best known" uses our ratings, and for other places whether an encyclopedia or a heritage list knows them. "Hidden gems" is the opposite.
+- Guests get our own places. If the daily limit is reached or the map provider fails, our places stay and a sentence says why others are missing.
+- **Without a connection** the last answer is shown with the time it was saved. It has its weather for up to 3 hours, because "now" would be wrong later. Only the last answer is kept, one per account, and signing out removes it.
+- "Open this area in Google Maps" carries the position and a zoom, no name and no search.
+
+**Verified** in Chromium in mock mode, at 430 points in English and at 360 in Sinhala and Tamil. **Not run:** on a device, and with the real API as a signed-in user.
 
 ## API client
 
@@ -145,7 +167,7 @@ sequenceDiagram
   A->>B: Bearer token with every request
 ```
 
-- Guests can look around, search our own places and plan a trip. Searching the map provider, routes, offline guides and saving need an account, because the API refuses guests there. Mock mode refuses them too.
+- Guests can look around, search our own places and plan a trip. In Explore they see only our own places. Searching the map provider, routes, offline guides and saving need an account, because the API refuses guests there. Mock mode refuses them too.
 - `src/lib/auth` hides the service behind one interface. Mock mode accepts any address with the code 123456.
 - A session is larger than the 2048 bytes that an entry of SecureStore may safely hold, so it is stored in parts.
 - Supabase reports no session if the access token ran out while there is no connection. The app then shows the user of the stored session, because saved trips must open offline. The token is renewed when the connection is back; only a refusal by the server signs the user out.
@@ -190,11 +212,11 @@ sequenceDiagram
 
 ## Offline
 
-Offline means our own places, tips and photos, and the stops of saved trips.
+Offline means our own places, tips and photos, the stops of saved trips, and the last answer of [Explore](#explore).
 
 ```mermaid
 flowchart LR
-  screens["Screens"] -- "read and write" --> db[("SQLite: packs, trips, favorites")]
+  screens["Screens"] -- "read and write" --> db[("SQLite: packs, trips, favorites, last_explore")]
   db -- "every change adds an entry" --> outbox[("outbox")]
   outbox -- "1. push, in order" --> api["API, Supabase"]
   api -- "2. pull" --> db
@@ -215,7 +237,7 @@ flowchart LR
 | Saved places | Keep a copy of our own place, renewed daily, at most 20 per sync |
 | Guide pack | Photos first, then one transaction. An older version stays in use until the new one is complete |
 | Places without a connection | Home, search and place details fall back to packs and copies |
-| Signing out | Removes trips, saved places and waiting changes, after a question if something would be lost. Guide packs stay |
+| Signing out | Removes trips, saved places, the last answer of Explore and waiting changes, after a question if something would be lost. Guide packs stay |
 | Deleting the account | Removes everything, guide packs too |
 
 - A stop is saved with its position. One of our own places keeps its ID, so its name stays up to date; any other stop keeps its name as the label. Saved trips can therefore be read and changed without a connection. Only the route needs one.

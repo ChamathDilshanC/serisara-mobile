@@ -16,6 +16,7 @@ import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
 
 import { formatTemperature } from './format';
 import { useWeather } from './queries';
+import type { Weather } from './types';
 import { WeatherCredit } from './WeatherCredit';
 import { WeatherIcon } from './WeatherIcon';
 import { WeatherSheet } from './WeatherSheet';
@@ -24,15 +25,18 @@ interface WeatherCardProps {
   /** Name of the place or area, the title of the panel that opens. */
   title: string;
   position: Position;
+  /** Shown if there is no newer forecast. */
+  stored?: Weather | null;
 }
 
 const ICON_SIZE = 64;
 const SMALL_ICON = 20;
 
-export function WeatherCard({ title, position }: WeatherCardProps) {
+export function WeatherCard({ title, position, stored }: WeatherCardProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
-  const { data: weather, isFetching, refetch } = useWeather(position);
+  const { data, isFetching, refetch } = useWeather(position);
+  const weather = data ?? stored;
 
   if (!weather && isFetching) {
     return (

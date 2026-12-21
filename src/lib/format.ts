@@ -3,7 +3,7 @@
  * @description Distances and times in words, in the language of the app.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/format
  */
 import type { TFunction } from 'i18next';
@@ -23,6 +23,11 @@ const COLOMBO_OFFSET_MS = 5.5 * 3_600_000;
 /** Time of day in Sri Lanka, "14:05", also if the device uses another time zone. */
 export function formatTime(iso: string) {
   return new Date(Date.parse(iso) + COLOMBO_OFFSET_MS).toISOString().slice(11, 16);
+}
+
+/** The day in Sri Lanka, "2026-12-21". */
+export function formatDate(time: number) {
+  return new Date(time + COLOMBO_OFFSET_MS).toISOString().slice(0, 10);
 }
 
 /** "35 min", "2 h" or "1 h 20 min". Never less than one minute. */

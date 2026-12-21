@@ -22,6 +22,7 @@ import {
   PrimaryButton,
   SearchBar,
   SectionHeader,
+  SegmentedControl,
   Skeleton,
   StarIcon,
   StatChip,
@@ -243,4 +244,18 @@ describe('messages', () => {
     expect(screen.getByText('Request req-1')).toBeOnTheScreen();
     expect(screen.queryByRole('button')).toBeNull();
   });
+});
+
+test('SegmentedControl is a group of radio buttons', async () => {
+  const onChange = jest.fn();
+  const options = [
+    { value: 5, label: '5 km' },
+    { value: 10, label: '10 km' },
+  ];
+  await render(
+    <SegmentedControl label="Distance" options={options} value={10} onChange={onChange} />,
+  );
+  expect(screen.getByRole('radio', { name: '10 km', checked: true })).toBeOnTheScreen();
+  await press(screen.getByRole('radio', { name: '5 km', checked: false }));
+  expect(onChange).toHaveBeenCalledWith(5);
 });

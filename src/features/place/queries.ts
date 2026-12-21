@@ -7,6 +7,7 @@
  * @module features/place/queries
  */
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
 
 import { api, ApiError, type Schemas, unwrap } from '@/lib/api';
 import { type Language, useLanguage } from '@/lib/i18n';
@@ -56,16 +57,20 @@ export function useFoundPlace(id: string) {
   return useQuery(foundPlaceQuery(id, useLanguage()));
 }
 
-/** Keeps a chosen suggestion, so that its screen needs no request of its own. */
-export function useRememberSuggestion() {
+/** Keeps a place that is already known, so that its screen needs no request of its own. */
+export function useRememberPlace() {
   const client = useQueryClient();
   const language = useLanguage();
-  return (suggestion: Schemas['Suggestion']) => {
-    const { main_text: name, secondary_text: address, ...place } = suggestion;
-    client.setQueryData(foundPlaceQuery(place.provider_place_id, language).queryKey, {
-      ...place,
-      name,
-      address,
-    });
-  };
+  return useCallback(
+    (place: FoundPlace) =>
+      client.setQueryData(foundPlaceQuery(place.provider_place_id, language).queryKey, place),
+    [client, language],
+  );
+}
+
+/** The same for a chosen suggestion. */
+export function useRememberSuggestion() {
+  const remember = useRememberPlace();
+  return ({ main_text: name, secondary_text: address, ...place }: Schemas['Suggestion']) =>
+    remember({ ...place, name, address });
 }
