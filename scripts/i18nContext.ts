@@ -3,7 +3,7 @@
  * @description Tells a reviewer where each text of the app is shown and what it is for.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module scripts/i18nContext
  */
 export interface TextContext {
@@ -158,19 +158,19 @@ const SCREENS: Record<string, Rule[]> = {
   'Route (route.png)': [
     ['route.', 'Fact about the route'],
     ['route.title', TITLE],
-    ['route.labels.', 'Label on a card that describes a route', 18],
-    ['route.delay', 'Extra time because of traffic. {{time}} is "10 min", for example'],
-    ['route.options', 'Heading above the routes to choose from'],
+    ['route.estimate', 'Below the length of time, which does not know the traffic of the moment'],
     ['route.stops', 'Heading above the list of stops'],
-    ['route.updated', 'When the traffic was read. {{time}} is "14:05", for example'],
+    ['route.updated', 'When the route was calculated. {{time}} is "14:05", for example'],
     ['route.refresh', BUTTON],
     ['route.keepOrder', BUTTON],
     ['route.orderKept', 'Shown after that button was used'],
     ['route.google', 'Button. Keep the name "Google Maps"'],
+    ['route.googleHint', 'Below that button. Says what Google Maps does'],
+    ['route.parts', 'Above buttons that open a part of a long trip in Google Maps'],
+    ['route.part', 'One of these buttons, for example "Stops 1–5"'],
+    ['route.navigate', 'Button that starts navigation to one stop. {{name}} is the stop'],
+    ['route.skip', 'Arrow beside that button that chooses the following stop, read aloud'],
     ['route.waze', 'Button. Keep the name "Waze"'],
-    ['route.map', 'Map, read aloud'],
-    ['route.noMap', 'Note instead of the map'],
-    ['route.legend.', 'Meaning of the colours of the line: how the traffic moves', 14],
   ],
   'Sign-in (sign-in.png, code.png)': [
     ['auth.', 'Text on the screen'],

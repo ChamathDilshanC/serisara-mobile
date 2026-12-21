@@ -3,7 +3,7 @@
  * @description Contrast of the design tokens, calculated with the WCAG 2.2 formula.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module theme/__tests__/tokens
  */
 import { colors } from '@/theme/tokens';
@@ -52,9 +52,6 @@ test.each([
 test.each([
   ['accent', rgb(colors.accent), WHITE],
   ['white icon on a circle button', WHITE, overWhite(colors['glass-button'])],
-  ['normal traffic', rgb(colors['traffic-normal']), WHITE],
-  ['slow traffic', rgb(colors['traffic-slow']), WHITE],
-  ['traffic jam', rgb(colors['traffic-jam']), WHITE],
-])('icons and lines reach 3: %s', (_, icon, background) => {
+])('icons reach 3: %s', (_, icon, background) => {
   expect(contrast(icon, background)).toBeGreaterThanOrEqual(3);
 });

@@ -257,16 +257,7 @@
   },
   "route": {
     "title": "Route",
-    "labels": {
-      "fastest": "Fastest",
-      "shortcut": "Shortcut",
-      "less_traffic": "Less traffic",
-      "alternative": "Alternative"
-    },
-    "delay": "+ {{time}} in traffic",
-    "noDelay": "No delays",
-    "noTraffic": "Without live traffic",
-    "options": "Routes",
+    "estimate": "Estimate without live traffic",
     "stops": "Arrival times",
     "depart": "Depart {{time}}",
     "arrive": "Arrive {{time}}",
@@ -275,14 +266,12 @@
     "keepOrder": "Use this order for my trip",
     "orderKept": "Your trip has this order",
     "google": "Open in Google Maps",
-    "waze": "Open destination in Waze",
-    "map": "Map of the route",
-    "noMap": "The map is not available here. The route is listed below.",
-    "legend": {
-      "normal": "Flowing",
-      "slow": "Slow",
-      "jam": "Jam"
-    }
+    "googleHint": "Shows the map, live traffic and other routes.",
+    "parts": "If stops are missing there, open the trip in parts.",
+    "part": "Stops {{from}}–{{to}}",
+    "navigate": "Navigate to {{name}}",
+    "skip": "Skip this stop",
+    "waze": "Open destination in Waze"
   },
   "auth": {
     "signIn": "Sign in",

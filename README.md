@@ -14,7 +14,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M4 | Home | Implemented |
 | M5 | Place details | Implemented |
 | M6 | Search | Implemented |
-| M7 | Trip planner and routes | Implemented |
+| M7 | Trip planner and routes. The map and the navigation are in Google Maps or Waze, opened by a link | Implemented |
 | M8 | Sign-in | Implemented |
 | M9 | Saved places and offline packs | Implemented |
 | M10 | Languages, accessibility, performance | Implemented |
@@ -53,7 +53,7 @@ Folders appear with the phase that needs them.
 
 | Document | Content |
 | --- | --- |
-| [Architecture](docs/MOBILE_ARCHITECTURE.md) | Layers, state, offline, Google content |
+| [Architecture](docs/MOBILE_ARCHITECTURE.md) | Layers, state, offline, Google content, links to navigation apps |
 | [Design system](docs/DESIGN_SYSTEM.md) | Tokens, components, accessibility |
 | [Coding standards](docs/CODING_STANDARDS.md) | Conventions |
 | [Testing strategy](docs/TESTING_STRATEGY.md) | What is tested and how |

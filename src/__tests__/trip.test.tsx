@@ -3,17 +3,16 @@
  * @description Planning a trip and looking at its route inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/trip
  */
-import { fireEvent, screen, userEvent, within } from '@testing-library/react-native';
+import { fireEvent, screen, userEvent } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { renderRouter } from 'expo-router/testing-library';
 import { Linking } from 'react-native';
 
 import { api, ApiError } from '@/lib/api';
 import { PLACES, TOWNS } from '@/lib/api/mock/places';
-import * as maps from '@/lib/maps';
 import { storage } from '@/lib/storage';
 import { useRouteRequest } from '@/stores/routeRequest';
 import { useTripDraft } from '@/stores/tripDraft';
@@ -22,6 +21,9 @@ import { signInForTest } from '@/testing';
 const open = (initialUrl: string) => renderRouter('./app', { initialUrl });
 const press = async (role: string, name: string | RegExp) =>
   userEvent.press(await screen.findByRole(role, { name }));
+/** The parameters of every link that was opened. */
+const linksOf = (openURL: jest.SpyInstance<Promise<void>, [string]>) =>
+  openURL.mock.calls.map(([url]) => Object.fromEntries(new URL(url).searchParams));
 const names = () => useTripDraft.getState().stops.map(({ name }) => name);
 
 function addTown(name: string, dwellMinutes = 0) {
@@ -163,18 +165,24 @@ describe('planner', () => {
 });
 
 describe('route', () => {
-  test('a direct route offers alternatives with time, distance and delay', async () => {
+  test('a route has time, distance and arrival, marked as an estimate', async () => {
+    const post = jest.spyOn(api, 'POST');
     addTown('Colombo Fort');
     addTown('Ella');
     const write = jest.spyOn(storage, 'setItem');
     await open('/trip');
     await press('button', 'Show route');
-    const fastest = await screen.findByRole('radio', { name: /^Fastest, .* in traffic$/ });
-    expect(fastest).toBeChecked();
-    await press('radio', /^Less traffic/);
-    expect(screen.getByRole('radio', { name: /^Less traffic/ })).toBeChecked();
-    expect(screen.getByText('Google Maps')).toBeOnTheScreen();
+    // The whole trip, and its only leg.
+    expect(await screen.findAllByText(/^\d+ h.* · \d+ km$/)).toHaveLength(2);
+    expect(screen.getByText('Estimate without live traffic')).toBeOnTheScreen();
     expect(screen.getByText(/^Arrive \d\d:\d\d$/)).toBeOnTheScreen();
+    expect(screen.getByText('Google Maps')).toBeOnTheScreen();
+    expect(post).toHaveBeenCalledWith(
+      '/v1/routes/compute',
+      expect.objectContaining({
+        body: expect.objectContaining({ traffic: false, alternatives: false }),
+      }),
+    );
     expect(write).not.toHaveBeenCalled();
   });
 
@@ -189,15 +197,13 @@ describe('route', () => {
     expect(screen.getAllByText(/Stay 30 min/)).toHaveLength(2);
   });
 
-  test('walking has no live traffic and no Waze', async () => {
+  test('walking has no Waze', async () => {
     addTown('Kandy');
     addTown('Ella');
     await open('/trip');
     await press('radio', 'Walk');
     await press('button', 'Show route');
-    expect(
-      await screen.findByRole('radio', { name: /Without live traffic$/, checked: true }),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Estimate without live traffic')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Waze/ })).toBeNull();
   });
 
@@ -208,9 +214,70 @@ describe('route', () => {
     await press('button', 'Show route');
     await press('button', 'Open in Google Maps');
     await press('button', 'Open destination in Waze');
-    const [google, waze] = openURL.mock.calls.map(([url]) => new URL(url).searchParams);
-    expect(google?.get('waypoints')).toBe('7.291,80.636');
-    expect(waze?.get('ll')).toBe('6.873,81.049');
+    const [google, waze] = linksOf(openURL);
+    expect(google).toEqual({
+      api: '1',
+      travelmode: 'driving',
+      origin: expect.stringMatching(/^6\.9/),
+      waypoints: '7.291,80.636',
+      destination: '6.873,81.049',
+    });
+    expect(waze?.ll).toBe('6.873,81.049');
+    // Up to five stops fit into every browser.
+    expect(screen.queryByRole('button', { name: /^Stops/ })).toBeNull();
+  });
+
+  test('a trip from the user lets Google Maps find the start', async () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
+    locateUser();
+    addTown('Kandy');
+    await open('/trip');
+    await press('button', 'Start from my location');
+    await press('button', 'Show route');
+    await press('button', 'Open in Google Maps');
+    expect(linksOf(openURL)[0]).toEqual({
+      api: '1',
+      travelmode: 'driving',
+      destination: '7.291,80.636',
+    });
+    // The user is already at the first stop, and there is only one other.
+    expect(screen.getByRole('button', { name: 'Navigate to Kandy' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Skip this stop' })).toBeNull();
+  });
+
+  test('navigates to one stop after the other', async () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
+    for (const town of ['Colombo Fort', 'Kandy', 'Ella']) addTown(town);
+    await open('/trip');
+    await press('button', 'Show route');
+    await press('button', 'Navigate to Colombo Fort');
+    await press('button', 'Skip this stop');
+    await press('button', 'Navigate to Ella');
+    const links = linksOf(openURL);
+    expect(links).toHaveLength(2);
+    expect(links[1]).toEqual({
+      api: '1',
+      travelmode: 'driving',
+      destination: '6.873,81.049',
+      dir_action: 'navigate',
+    });
+    // After the last stop it starts again.
+    expect(screen.getByRole('button', { name: 'Navigate to Colombo Fort' })).toBeOnTheScreen();
+  });
+
+  test('a long trip can be opened in parts', async () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
+    for (let count = 0; count < 5; count += 1) {
+      addTown('Colombo Fort');
+      addTown('Ella');
+    }
+    await open('/trip');
+    await press('button', 'Show route');
+    for (const part of ['Stops 1–5', 'Stops 5–9', 'Stops 9–10']) await press('button', part);
+    const links = linksOf(openURL);
+    expect(links.map(({ waypoints }) => waypoints?.split('|').length ?? 0)).toEqual([3, 3, 0]);
+    expect(links[1]?.origin).toBe(links[0]?.destination);
+    expect(links[2]?.origin).toBe(links[1]?.destination);
   });
 
   test('a refresh asks again, and nothing else does', async () => {
@@ -239,20 +306,6 @@ describe('route', () => {
     expect(await screen.findByText(/at least two stops/)).toBeOnTheScreen();
     expect(screen).toHavePathname('/trip');
   });
-
-  test('the map shows the route in traffic colours and the others in grey', async () => {
-    jest.spyOn(maps, 'hasGoogleMap').mockReturnValue(true);
-    addTown('Colombo Fort');
-    addTown('Ella');
-    await open('/trip');
-    await press('button', 'Show route');
-    const map = within(await screen.findByLabelText('Map of the route'));
-    const colors = map.getAllByTestId('polyline').map((line) => line.props.strokeColor);
-    expect(colors.filter((color) => color === '#6B6B6B')).toHaveLength(2);
-    expect(colors).toEqual(expect.arrayContaining(['#1E8E5A', '#B86E00', '#C62828']));
-    expect(map.getAllByTestId('marker')).toHaveLength(2);
-    expect(screen.getByText('Jam')).toBeOnTheScreen();
-  });
 });
 
 describe('directions to a place', () => {
@@ -262,7 +315,7 @@ describe('directions to a place', () => {
     locateUser();
     await open(url);
     await press('button', 'Directions');
-    expect(await screen.findByRole('radio', { name: /^Fastest/ })).toBeOnTheScreen();
+    expect(await screen.findByText('Estimate without live traffic')).toBeOnTheScreen();
     expect(screen.getByText('My location')).toBeOnTheScreen();
     // The trip that is being planned is not touched.
     expect(names()).toEqual([]);

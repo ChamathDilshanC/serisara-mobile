@@ -4,7 +4,7 @@
  *   comes back.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module scripts/__tests__/i18nReview
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -117,5 +117,7 @@ test('no cell looks like a formula', () => {
   for (const row of parseCsv(csv)) {
     expect(Object.values(row).filter((cell) => /^[=+\-@]/.test(cell))).toEqual([]);
   }
-  expect(parseCsv(csv).find(({ key }) => key === 'route.delay')?.english).toMatch(/^ \+ /);
+  const risky = { route: { google: '+ 10 min' } };
+  const [row] = parseCsv(toCsv(risky, { si: risky, ta: risky }));
+  expect(row).toMatchObject({ english: ' + 10 min', sinhala_current: ' + 10 min' });
 });

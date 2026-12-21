@@ -1,10 +1,9 @@
 /**
  * @file RouteTimeline.tsx
- * @description Departure and arrival time of every stop, as text. Also the alternative to the map
- *   for screen readers.
+ * @description Departure and arrival time of every stop.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/routes/RouteTimeline
  */
 import { Text, View } from 'react-native';

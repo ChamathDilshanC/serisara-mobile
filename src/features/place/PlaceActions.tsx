@@ -3,7 +3,7 @@
  * @description The two buttons below a place: add it to the trip, and get directions.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/place/PlaceActions
  */
 import { useRouter } from 'expo-router';
@@ -36,7 +36,13 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
       await Linking.openURL(googleMapsUrl([stop]));
       return;
     }
-    const here = { name: t('trip.myLocation'), placeId: null, googlePlaceId: null, position: from };
+    const here = {
+      name: t('trip.myLocation'),
+      placeId: null,
+      googlePlaceId: null,
+      position: from,
+      isUserPosition: true,
+    };
     setRequest({
       stops: [
         { label: null, dwellMinutes: 0, ...here, key: 'from' },

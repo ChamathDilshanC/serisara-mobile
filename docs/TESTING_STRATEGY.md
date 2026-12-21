@@ -5,7 +5,7 @@
 | Unit | Mapping, formatting, stores, outbox rules, tokens and contrast | Jest |
 | Component | States and interaction of shared components | React Native Testing Library |
 | Screen | Loading, content, empty, error and offline of each screen | The same, in mock mode |
-| Manual | Look, gestures, map, real device features | Browser, recorded in the pull request. On a phone with the [phone test plan](PHONE_TEST_PLAN.md) |
+| Manual | Look, gestures, links to Google Maps and Waze, real device features | Browser, recorded in the pull request. On a phone with the [phone test plan](PHONE_TEST_PLAN.md) |
 | End to end | Main workflows on a device | Maestro, **Proposed** |
 
 - Tests query by role, label and text, as a user would, not by test ID.

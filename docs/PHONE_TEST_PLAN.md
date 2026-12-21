@@ -26,26 +26,13 @@ npx eas-cli@latest login
 npx eas-cli@latest init
 ```
 
-`init` creates the project and then stops with a message, because it cannot change `app.config.ts` itself. Add the ID that it shows to `extra` in that file. The ID is not a secret; commit it through a pull request.
+`init` creates the project and then stops with a message, because it cannot change `app.config.ts` itself. Add the ID that it shows to that file, below `experiments`. The ID is not a secret; commit it through a pull request.
 
 ```ts
 extra: {
   eas: { projectId: '<ID from eas init>' },
-  googleMaps: { … },
 },
 ```
-
-**Map key, optional.** Without it the route screen shows a list instead of a map, and tests 21 and 22 do not apply.
-
-1. The first build creates the signing key of the app. Build once without a Maps key, then run `npx eas-cli@latest credentials --platform android` and copy the **SHA1 Fingerprint**.
-2. In Google Cloud, enable the Maps SDK for Android and create a key restricted to that API and to Android apps with the package `lk.serisara.app` and this fingerprint.
-3. Store it for the builds, and build again:
-
-   ```powershell
-   npx eas-cli@latest env:set --name GOOGLE_MAPS_ANDROID_KEY --value <key> --environment development --environment preview --visibility sensitive
-   ```
-
-4. For the `development` build, also put it into `.env` on the laptop. **The key must be in both places or in neither:** if only `.env` has it, the app closes when a route opens.
 
 **Build:**
 
@@ -77,7 +64,6 @@ A `development` build must be repeated only after a change of `app.config.ts`, `
 Write **Pass**, **Fail** or **–** (not applicable) into the last columns. "Mock" is the `preview` build, "Live" the `development` build.
 
 - **G** needs a real Google key in the backend when tested live. **These calls count towards your bill**, so set the quotas first.
-- **M** needs the Maps key from section 2.
 
 Phone and Android version: ________  App version (Profile, About): ________  Date: ________
 
@@ -108,10 +94,10 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | 17 | Trips, "Plan a trip": add at least 3 stops | Numbered, first "Start", last "Destination" | | |
 | 18 | Hold the handle of a stop and drag it | It follows the finger and stays at the new position | | |
 | 19 | Tap a stop, set a stay of 1 h, then switch on "Best order" | The stay is shown. Start and destination stay where they are | | |
-| 20 | Tap "Show route" (**G**) | One card with time and distance, and below it the arrival times with the stay added. Google offers no alternatives for a trip with stops in between | | |
-| 21 | Look at the map (**G**, **M**) | Map with numbered stops, the whole route visible | | |
-| 22 | Open a place, tap "Directions" (**G**, and **M** for the lines) | Usually several cards, such as "Fastest". Another card changes the arrival time. On the map, the chosen route is green, orange or red with a legend below, and the others are grey. A tap on a grey line chooses it | | |
-| 23 | Tap "Open in Google Maps" | Google Maps opens with the same stops in the same order | | |
+| 20 | Tap "Show route" (**G**) | Time and distance with "Estimate without live traffic", and below them the arrival times with the stay added. There is no map in the app | | |
+| 21 | Tap "Navigate to …", go back to Serisara, tap it again | Google Maps starts to navigate to one stop at once. The second time it is the following stop. The arrow beside the button skips a stop | | |
+| 22 | Open a place, tap "Directions" (**G**), then "Open in Google Maps" | The route starts at "My location". Google Maps starts where the phone is, and calls it "Your location" | | |
+| 23 | Open the route of a trip with 10 stops in Google Maps, then its parts "Stops 1–5", "Stops 5–9" and "Stops 9–10" | The app of Google Maps has all stops in the same order. Each part starts where the one before ends. Repeat with a motorbike | | |
 | 24 | Save the trip with a name, close the app, open it again | The trip is under Trips with the right number of stops, and its route can be shown again | | |
 | | **Without a connection** | | | |
 | 25 | Saved, "Offline guides": download one | Progress, then "On this device" | | |
@@ -154,5 +140,4 @@ Add a screenshot (power and volume down) or a screen recording. **Cover your ema
 | The browser does not open it either | Other Wi-Fi, firewall, or the laptop has a new address |
 | "There was a problem loading the project" | Metro is not running, or port 8081 is blocked |
 | No places in live mode | The sample places are not published in the local database |
-| The app closes when a route opens | The Maps key is in `.env`, but not in the build |
-| The map stays grey | The fingerprint, package or API of the key does not match |
+| Google Maps opens in the browser and stops are missing | The app of Google Maps is not installed or not allowed to open links. Use the parts |

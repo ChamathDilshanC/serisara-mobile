@@ -17,8 +17,7 @@ flowchart TD
   client -- "Bearer token, /v1" --> api["Serisara API"]
   client -. "mock mode" .-> fixtures["Fixtures"]
   features -- "sign-in, profile, favourites" --> supabase["Supabase under row level security"]
-  screens --> map["Google map"]
-  features -- "deep link" --> nav["Google Maps or Waze"]
+  features -- "link with coordinates" --> nav["Google Maps or Waze"]
 ```
 
 The app never calls the paid map services itself. The API does, so that keys, limits and cost stay on the server.
@@ -57,7 +56,7 @@ Google's terms, read on 2026-12-17, forbid storing its content. The backend's AD
 
 Consequences: routes need a connection, a saved stop at a Google place is stored as its ID and the user's own label, and its name is requested again when it is shown. Google allows positions to be kept for 30 days; the app does not use that, which makes a cleanup on the device unnecessary.
 
-Google content is drawn on a Google map or shown with the text "Google Maps" beside it (`GoogleMapsCredit`). Queries for it have a `gcTime` of 0, so it is forgotten when its screen closes.
+Google content is shown with the text "Google Maps" beside it (`GoogleMapsCredit`). Queries for it have a `gcTime` of 0, so it is forgotten when its screen closes.
 
 ## API client
 
@@ -82,14 +81,29 @@ flowchart LR
   place -- "Directions" --> request
   request --> screen["Route screen"]
   screen -- "POST /v1/routes/compute" --> api["API"]
-  screen -- "stops" --> links["Google Maps, Waze"]
+  screen -- "coordinates" --> links["Google Maps, Waze"]
 ```
 
-- A trip has at most 10 stops including start and destination. Alternatives exist only for a route without stops in between; that is a rule of Google.
+- A trip has at most 10 stops including start and destination. The app asks for one route; other routes are shown by Google Maps.
 - A route is requested when its screen opens and when the user taps "Refresh", because every request costs money. Nothing of the answer is stored.
 - The stops reach the route screen through a store, not through route parameters, because parameters end up in links and histories.
-- The map needs a native build with a key for its platform. Without one the Android map would close the app, so the screen then shows the route as text only. Browsers always get the text.
-- Links hand over the stops only, never the route. Waze accepts one destination.
+- Times are requested without live traffic and labelled "Estimate without live traffic".
+- The app draws no map and contains no map SDK or key. The screen shows the route as text, and Google Maps or Waze shows the map.
+
+### Links to navigation apps
+
+`src/lib/navigation.ts` builds [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started), which need no key, no account and no billing (read on 2026-12-21). They hand over coordinates only, never the route, names or place IDs.
+
+| Button | Link | Why |
+| --- | --- | --- |
+| Open in Google Maps | All stops in order | Shows the map, live traffic and other routes. A trip has at most 8 stops in between, and the app of Google Maps accepts 9 |
+| Stops 1–5, 5–9, 9–10 | One part of a trip with more than 5 stops | Browsers on phones accept only 3 stops in between |
+| Navigate to … | One stop with `dir_action=navigate`, then the button names the following stop | With an origin that is not near the user, Google Maps shows a preview instead of starting |
+| Open destination in Waze | The last stop | Waze accepts one destination |
+
+A trip that begins with "My location" has no origin in its link, so Google Maps uses the position at that moment. The mark for it, `isUserPosition`, is never saved: in a saved trip, the position is an ordinary place, because the user may be somewhere else by then.
+
+The next stop to navigate to is kept in memory only. If the system closes the app during a long drive, the button begins with the first stop again, and the arrow beside it skips stops.
 
 ## Sign-in
 
@@ -239,3 +253,4 @@ Read once in `app.config.ts` and `src/lib/env.ts`. Every variable is described i
 | MMKV for key-value storage, and the query cache persisted in it | `expo-sqlite` key-value store, no persisted query cache | One native dependency less; persisting the cache would store Google content |
 | Error reports in every build | Libraries only in builds with a key | They add half of the bundle's size again |
 | Last route available offline | Routes need a connection | Google's terms |
+| Google map with coloured traffic inside the app | Route as text, map in Google Maps | A map in the app needs a Google Cloud project with billing |

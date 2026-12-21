@@ -4,7 +4,7 @@
  *   route.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app/trip
  */
 import { useRouter } from 'expo-router';
@@ -50,7 +50,13 @@ export default function TripScreen() {
     const found = position ?? (await ask());
     if (!found) return;
     draft.addStop(
-      { name: t('trip.myLocation'), position: found, placeId: null, googlePlaceId: null },
+      {
+        name: t('trip.myLocation'),
+        position: found,
+        placeId: null,
+        googlePlaceId: null,
+        isUserPosition: true,
+      },
       'start',
     );
   };
