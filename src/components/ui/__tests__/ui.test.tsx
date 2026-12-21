@@ -219,9 +219,10 @@ describe('the pulse of a Skeleton', () => {
     expect(pulse.start).toHaveBeenCalledTimes(1);
   });
 
-  test('is not a class, because NativeWind writes those animations while React renders', async () => {
-    await render(<Skeleton />);
-    expect(screen.root?.props.className).not.toMatch(/animate-|transition/);
+  test('leaves the classes to a view inside, because the animated one can ignore them', async () => {
+    await render(<Skeleton className="h-4" />);
+    expect(screen.root?.props.className).toBeUndefined();
+    expect(JSON.stringify(screen.toJSON())).toContain('bg-surface-strong h-4');
   });
 });
 

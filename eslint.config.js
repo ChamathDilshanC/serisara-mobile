@@ -12,6 +12,14 @@ module.exports = defineConfig([
       'no-console': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "JSXOpeningElement[name.object.name='Animated'] > JSXAttribute[name.name='className']",
+          message: 'Classes have no effect here in browsers. Put them on a view inside.',
+        },
+      ],
       // Features may use each other only through their index.ts.
       'no-restricted-imports': ['error', { patterns: ['@/features/*/*'] }],
     },
