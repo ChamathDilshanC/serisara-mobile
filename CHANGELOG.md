@@ -39,5 +39,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Fixed
 
+- The flood of Reanimated warnings "Writing to `value` during component render" in development. The grey loading shapes caused it.
 - Links to Google Maps on an iPhone, where iOS refused the web link. The app of Google Maps is opened first, then the web link, then Apple Maps. If nothing opens, a text says so, also for Waze, the credits and the legal pages.
 - A daily limit is explained instead of counting down thousands of seconds.

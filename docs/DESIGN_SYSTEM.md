@@ -105,7 +105,9 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 
 ## Motion
 
-150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change.
+150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. The only endless movement is the slow pulse of `Skeleton`.
+
+Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render.
 
 ## Accessibility
 

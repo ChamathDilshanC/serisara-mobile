@@ -3,11 +3,11 @@
  * @description Behaviour and accessibility of the shared components.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module components/ui/__tests__/ui
  */
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { AccessibilityInfo, Animated, Text } from 'react-native';
 
 import {
   EmptyState,
@@ -196,6 +196,33 @@ test('TabBar marks the active tab', async () => {
 test('Skeleton is hidden from screen readers', async () => {
   await render(<Skeleton className="h-4 w-4" />);
   expect(screen.root).toHaveProp('aria-hidden', true);
+});
+
+describe('the pulse of a Skeleton', () => {
+  const pulse = { start: jest.fn(), stop: jest.fn(), reset: jest.fn() };
+  beforeEach(() => jest.spyOn(Animated, 'loop').mockReturnValue(pulse));
+  afterEach(() => jest.restoreAllMocks());
+
+  test('starts once, and not again when the screen renders again', async () => {
+    const { rerender, unmount } = await render(<Skeleton className="h-4" />);
+    await rerender(<Skeleton className="h-5" />);
+    expect(pulse.start).toHaveBeenCalledTimes(1);
+    expect(pulse.stop).not.toHaveBeenCalled();
+    await unmount();
+    expect(pulse.stop).toHaveBeenCalledTimes(1);
+  });
+
+  test('stops if the user wants less motion', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    await render(<Skeleton />);
+    expect(pulse.stop).toHaveBeenCalledTimes(1);
+    expect(pulse.start).toHaveBeenCalledTimes(1);
+  });
+
+  test('is not a class, because NativeWind writes those animations while React renders', async () => {
+    await render(<Skeleton />);
+    expect(screen.root?.props.className).not.toMatch(/animate-|transition/);
+  });
 });
 
 describe('messages', () => {
