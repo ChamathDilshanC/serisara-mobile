@@ -1,9 +1,9 @@
 /**
  * @file search.tsx
- * @description Search for our own places and places from Google, with filters.
+ * @description Search for our own places and those of the map provider, with filters.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app/search
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -56,9 +56,7 @@ export default function SearchScreen() {
         center={position ?? (status === 'loading' ? null : FALLBACK_POSITION)}
         isUserPosition={position !== null}
         onOpenPlace={openPlace}
-        onOpenSuggestion={(id, session) =>
-          router.push({ pathname: '/places/google/[id]', params: { id, session } })
-        }
+        onOpenSuggestion={(id) => router.push({ pathname: '/places/found/[id]', params: { id } })}
       />
       <FilterSheet isOpen={isSheetOpen} onClose={() => setIsSheetOpen(false)} />
     </View>

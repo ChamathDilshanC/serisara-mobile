@@ -23,8 +23,6 @@ const colors = {
   scrim: 'rgba(0, 0, 0, 0.45)',
   'on-dark': '#FFFFFF',
   'on-dark-muted': '#E8E8E8',
-  // One of the three colours Google allows for its credit.
-  google: '#5E5E5E',
 };
 
 /** Neutral gradient for places without a photo. */

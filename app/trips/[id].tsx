@@ -3,7 +3,7 @@
  * @description One saved trip: its stops, the way to its route and to the planner.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app/trips/[id]
  */
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GoogleMapsCredit } from '@/components/GoogleMapsCredit';
+import { MapCredit } from '@/components/MapCredit';
 import {
   BackIcon,
   ConfirmSheet,
@@ -22,7 +22,7 @@ import {
   Skeleton,
   TrashIcon,
 } from '@/components/ui';
-import { useDeleteTrip, useSavedTrips, useTripStops } from '@/features/trips';
+import { toNewStop, useDeleteTrip, useSavedTrips } from '@/features/trips';
 import { formatDuration } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 import { useGoBack } from '@/lib/useGoBack';
@@ -39,7 +39,7 @@ export default function SavedTripScreen() {
   const status = useSession((state) => state.status);
   const { data } = useSavedTrips();
   const trip = data?.find((candidate) => candidate.id === id);
-  const { names, stops, hasGoogleNames, isLoading, retry } = useTripStops(trip);
+  const stops = trip?.stops.map(toNewStop) ?? [];
   const setRequest = useRouteRequest((state) => state.setRequest);
   const draft = useTripDraft();
   const [question, setQuestion] = useState<'delete' | 'replace' | null>(null);
@@ -49,7 +49,7 @@ export default function SavedTripScreen() {
   if (status === 'guest' || (data && !trip)) return <Redirect href="/trips" />;
 
   const edit = () => {
-    if (!trip || !stops) return;
+    if (!trip) return;
     draft.load({ tripId: trip.id, title: trip.title, travelMode: trip.travelMode, stops });
     router.push('/trip');
   };
@@ -90,7 +90,7 @@ export default function SavedTripScreen() {
                 </Text>
               </View>
               <View className="gap-2">
-                {trip.stops.map((stop, index) => (
+                {stops.map((stop, index) => (
                   <View
                     // The list does not change while it is shown.
                     key={index}
@@ -99,8 +99,10 @@ export default function SavedTripScreen() {
                   >
                     <Text className="font-label text-label text-muted">{index + 1}</Text>
                     <View className="flex-1">
-                      <Text className="font-label text-label text-ink">{names[index]}</Text>
-                      {stop.dwellMinutes > 0 && index > 0 && index < trip.stops.length - 1 ? (
+                      <Text className="font-label text-label text-ink">
+                        {stop.label ?? stop.name}
+                      </Text>
+                      {stop.dwellMinutes && index > 0 && index < stops.length - 1 ? (
                         <Text className="font-medium text-caption text-muted">
                           {t('trip.stay', { time: formatDuration(stop.dwellMinutes * 60, t) })}
                         </Text>
@@ -108,24 +110,14 @@ export default function SavedTripScreen() {
                     </View>
                   </View>
                 ))}
-                {hasGoogleNames ? <GoogleMapsCredit /> : null}
+                {stops.every(({ placeId }) => placeId) ? null : <MapCredit />}
               </View>
-              {stops || isLoading ? null : (
-                <View className="gap-3">
-                  <Text accessibilityRole="alert" className="font-body text-body text-muted">
-                    {t('trips.needsConnection')}
-                  </Text>
-                  <PrimaryButton variant="secondary" label={t('common.retry')} onPress={retry} />
-                </View>
-              )}
               <View className="gap-3">
                 <PrimaryButton
                   icon={DirectionsIcon}
                   label={t('trip.showRoute')}
-                  isBusy={isLoading}
-                  isDisabled={!stops || stops.length < 2}
+                  isDisabled={stops.length < 2}
                   onPress={() => {
-                    if (!stops) return;
                     setRequest({
                       stops: toDraftStops(stops),
                       travelMode: trip.travelMode,
@@ -138,7 +130,6 @@ export default function SavedTripScreen() {
                 <PrimaryButton
                   variant="secondary"
                   label={t('trips.edit')}
-                  isDisabled={!stops}
                   onPress={() =>
                     draft.stops.length > 0 && draft.tripId !== trip.id
                       ? setQuestion('replace')

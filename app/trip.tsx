@@ -44,7 +44,7 @@ export default function TripScreen() {
   const isMember = useSession((state) => state.status === 'member');
   const [isDragging, setIsDragging] = useState(false);
   const isFull = stops.length >= MAX_STOPS;
-  const startsHere = stops[0]?.placeId === null && stops[0].googlePlaceId === null;
+  const startsHere = stops[0]?.isUserPosition ?? false;
 
   const startFromHere = async () => {
     const found = position ?? (await ask());
@@ -54,7 +54,6 @@ export default function TripScreen() {
         name: t('trip.myLocation'),
         position: found,
         placeId: null,
-        googlePlaceId: null,
         isUserPosition: true,
       },
       'start',

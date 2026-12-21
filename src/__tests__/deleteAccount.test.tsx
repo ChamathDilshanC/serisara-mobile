@@ -4,7 +4,7 @@
  *   can go wrong.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/deleteAccount
  */
 import { onlineManager } from '@tanstack/react-query';
@@ -86,7 +86,6 @@ test('the account, the data on the server and the data on the device are deleted
     name: 'Ella',
     position: { lat: 6.87, lng: 81.05 },
     placeId: null,
-    googlePlaceId: null,
   });
   storage.setItem('mock-profile-name', 'Nimal');
   setLanguage('en');

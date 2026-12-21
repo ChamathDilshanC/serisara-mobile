@@ -4,14 +4,14 @@
  *   errors of the real one.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/api/mock/server
  */
 import { MOCK_CODE } from '@/lib/auth/mock';
 import { selectNearby } from '@/lib/places';
 
 import type { Schemas } from '../client';
-import { PLACES, REGIONS, TOWNS } from './places';
+import { PLACES, REGIONS, SINHALA_NAMES, TOWNS } from './places';
 import { computeRoutes } from './routes';
 import {
   createTrip,
@@ -62,17 +62,29 @@ function nearby({ query }: Call): Reply {
   return ok<Schemas['NearbyResponse']>({ places });
 }
 
+/** Finds our own places by the start of any word, like the real API. */
+function searchOwn(text: string, language: string | null): Schemas['OwnSuggestion'][] {
+  return PLACES.flatMap(({ id, name, category, district, lat, lng }) => {
+    const sinhala = SINHALA_NAMES[id] ?? name;
+    const isMatch = [name, sinhala].some((known) => ` ${known.toLowerCase()}`.includes(` ${text}`));
+    const shown = language === 'si' ? sinhala : name;
+    return isMatch ? [{ id, name: shown, category, district, lat, lng }] : [];
+  }).slice(0, MAX_SUGGESTIONS);
+}
+
 function autocomplete({ query }: Call): Reply {
   const text = (query.get('q') ?? '').toLowerCase();
   const suggestions = TOWNS.filter((town) => town.name.toLowerCase().includes(text))
     .slice(0, MAX_SUGGESTIONS)
-    .map((town) => ({
-      google_place_id: town.google_place_id,
-      main_text: town.name,
-      secondary_text: town.address ?? '',
-      types: town.types,
+    .map(({ name, address, ...town }) => ({
+      ...town,
+      main_text: name,
+      secondary_text: address ?? '',
     }));
-  return ok<Schemas['AutocompleteResponse']>({ suggestions });
+  return ok<Schemas['AutocompleteResponse']>({
+    own_places: searchOwn(text, query.get('language')),
+    suggestions,
+  });
 }
 
 function bundle({ id, headers }: Call): Reply {
@@ -93,13 +105,7 @@ function bundle({ id, headers }: Call): Reply {
 function tripRoute({ id }: Call): Reply {
   const trip = readTrip(id);
   if (!trip) return missing();
-  const points = trip.stops.flatMap((stop) => {
-    const known = TOWNS.find((town) => town.google_place_id === stop.google_place_id);
-    const lat = stop.lat ?? known?.lat;
-    const lng = stop.lng ?? known?.lng;
-    return lat == null || lng == null ? [] : [{ lat, lng, dwell_minutes: stop.dwell_minutes }];
-  });
-  const [origin, ...rest] = points;
+  const [origin, ...rest] = trip.stops;
   const destination = rest.pop();
   if (!origin || !destination) {
     return problem(409, 'trip_not_routable', 'A route needs at least two stops.');
@@ -111,8 +117,6 @@ function tripRoute({ id }: Call): Reply {
       stops: rest,
       travel_mode: trip.travel_mode,
       departure_time: 'now',
-      traffic: true,
-      alternatives: false,
       optimize_order: false,
       include_steps: false,
       language: 'en',
@@ -152,7 +156,7 @@ const HANDLERS: [string, RegExp, Handler][] = [
     'GET',
     /^\/v1\/places\/([^/]+)$/,
     ({ id }) => {
-      const found = TOWNS.find((town) => town.google_place_id === id);
+      const found = TOWNS.find((town) => town.provider_place_id === id);
       return found ? ok(found) : missing('place_not_found');
     },
   ],
@@ -188,7 +192,7 @@ const HANDLERS: [string, RegExp, Handler][] = [
   ['GET', /^\/v1\/offline\/regions\/([^/]+)\/bundle$/, bundle],
 ];
 
-/** Everything else needs an account, because it costs money or belongs to one person. */
+/** Everything else needs an account, because it counts towards a limit or belongs to one person. */
 const OPEN_TO_GUESTS = /^\/v1\/discover\//;
 
 /** Answers a request the way the API would. */

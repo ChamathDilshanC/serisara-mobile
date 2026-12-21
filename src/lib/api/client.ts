@@ -3,7 +3,7 @@
  * @description Typed client of the Serisara API. Adds the bearer token, a time limit and errors.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/api/client
  */
 import createClient, { type Middleware } from 'openapi-fetch';
@@ -16,7 +16,7 @@ import type { components, paths } from './schema';
 
 export type Schemas = components['schemas'];
 
-/** The API itself gives up on Google after a few seconds, so a longer wait is pointless. */
+/** The API itself gives up on the map provider after a few seconds, so a longer wait is pointless. */
 const TIMEOUT_MS = 20_000;
 
 type TokenSource = () => Promise<string | null>;

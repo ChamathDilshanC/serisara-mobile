@@ -53,7 +53,7 @@ Folders appear with the phase that needs them.
 
 | Document | Content |
 | --- | --- |
-| [Architecture](docs/MOBILE_ARCHITECTURE.md) | Layers, state, offline, Google content, links to navigation apps |
+| [Architecture](docs/MOBILE_ARCHITECTURE.md) | Layers, state, offline, places of the map provider, links to navigation apps |
 | [Design system](docs/DESIGN_SYSTEM.md) | Tokens, components, accessibility |
 | [Coding standards](docs/CODING_STANDARDS.md) | Conventions |
 | [Testing strategy](docs/TESTING_STRATEGY.md) | What is tested and how |

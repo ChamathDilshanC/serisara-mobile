@@ -54,30 +54,10 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Compute ranked routes
-         * @description Return up to three routes with traffic, delays and an arrival time per stop.
+         * Compute a route
+         * @description Return one route with an arrival time per stop, estimated without live traffic.
          */
         post: operations["compute_routes_v1_routes_compute_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/routes/matrix": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Compare travel times
-         * @description Return time and distance from every origin to every destination.
-         */
-        post: operations["compute_matrix_v1_routes_matrix_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -94,6 +74,8 @@ export interface paths {
         /**
          * Suggest places
          * @description Complete a typed query with places in Sri Lanka, preferring those near a position.
+         *
+         *     Our own places are found by their English, Sinhala and Tamil names. Show them first.
          */
         get: operations["autocomplete_v1_places_autocomplete_get"];
         put?: never;
@@ -104,7 +86,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/places/{google_place_id}": {
+    "/v1/places/{provider_place_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -115,7 +97,7 @@ export interface paths {
          * Read place details
          * @description Return the name, address and position of a suggestion.
          */
-        get: operations["place_details_v1_places__google_place_id__get"];
+        get: operations["place_details_v1_places__provider_place_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -287,7 +269,7 @@ export interface paths {
         put?: never;
         /**
          * Compute the route
-         * @description Route through the stops in their saved order. The result is not stored.
+         * @description Route through the stops in their saved order. The result is not stored with the trip.
          */
         post: operations["compute_route_v1_trips__trip_id__route_post"];
         delete?: never;
@@ -392,15 +374,19 @@ export interface components {
         };
         /**
          * AutocompleteResponse
-         * @description At most five suggestions, the best first.
+         * @description At most five of each kind, the best first. Show our own places above the others.
          */
         AutocompleteResponse: {
+            /** Own Places */
+            own_places: components["schemas"]["OwnSuggestion"][];
             /** Suggestions */
             suggestions: components["schemas"]["Suggestion"][];
         };
         /**
          * Avoid
-         * @description Road features to avoid where possible. Applies to motorised modes.
+         * @description Road features to avoid where possible.
+         *
+         *     All apply to ``DRIVE``, only ferries to ``TWO_WHEELER``, none to the other modes.
          */
         Avoid: {
             /**
@@ -453,18 +439,6 @@ export interface components {
              */
             departure_time: "now" | string;
             /**
-             * Traffic
-             * @description Use live traffic if the departure is near enough.
-             * @default true
-             */
-            traffic: boolean;
-            /**
-             * Alternatives
-             * @description Ask for alternatives. Ignored if there are stops.
-             * @default true
-             */
-            alternatives: boolean;
-            /**
              * Optimize Order
              * @description Find the fastest stop order. Costs more; needs 2 stops.
              * @default false
@@ -479,7 +453,8 @@ export interface components {
             include_steps: boolean;
             /**
              * Language
-             * @description Language of the instructions.
+             * @deprecated
+             * @description Has no effect: the provider writes its instructions in English only.
              * @default en
              * @enum {string}
              */
@@ -487,21 +462,19 @@ export interface components {
         };
         /**
          * ComputeRoutesResponse
-         * @description Ranked routes, the fastest first.
+         * @description The computed route.
          */
         ComputeRoutesResponse: {
-            /** Routes */
+            /**
+             * Routes
+             * @description Always exactly one.
+             */
             routes: components["schemas"]["Route"][];
             /**
              * Provider
-             * @example google
+             * @example geoapify
              */
             provider: string;
-            /**
-             * Traffic Included
-             * @description False if live traffic was not used.
-             */
-            traffic_included: boolean;
             /**
              * Departure Time
              * Format: date-time
@@ -509,15 +482,13 @@ export interface components {
             departure_time: string;
             /**
              * Cached
-             * @deprecated
-             * @description Always false.
-             * @default false
+             * @description True if the route was computed for an earlier request.
              */
             cached: boolean;
             /**
              * Computed At
              * Format: date-time
-             * @description When the provider calculated the routes.
+             * @description When the provider calculated the route.
              */
             computed_at: string;
         };
@@ -537,12 +508,6 @@ export interface components {
              */
             lng: number;
         };
-        /**
-         * CoordsSource
-         * @description Where the position of a stop came from. Google's may be kept for 30 days only.
-         * @enum {string}
-         */
-        CoordsSource: "user" | "serisara" | "google";
         /**
          * CuratedPlaceDetails
          * @description Everything about one curated place.
@@ -640,8 +605,6 @@ export interface components {
             distance_m: number;
             /** Duration S */
             duration_s: number;
-            /** Static Duration S */
-            static_duration_s: number;
             /**
              * Eta
              * Format: date-time
@@ -650,71 +613,6 @@ export interface components {
             eta: string;
             /** Steps */
             steps?: components["schemas"]["Step"][] | null;
-        };
-        /**
-         * MatrixElement
-         * @description Travel time for one origin and destination. Values are null if unreachable.
-         */
-        MatrixElement: {
-            /** Origin Index */
-            origin_index: number;
-            /** Destination Index */
-            destination_index: number;
-            /** Reachable */
-            reachable: boolean;
-            /** Distance M */
-            distance_m?: number | null;
-            /** Duration S */
-            duration_s?: number | null;
-            /** Static Duration S */
-            static_duration_s?: number | null;
-        };
-        /**
-         * MatrixRequest
-         * @description Points to compare.
-         */
-        MatrixRequest: {
-            /** Origins */
-            origins: components["schemas"]["Coordinate"][];
-            /** Destinations */
-            destinations: components["schemas"]["Coordinate"][];
-            /** @default DRIVE */
-            travel_mode: components["schemas"]["TravelMode"];
-            /**
-             * Departure Time
-             * @default now
-             */
-            departure_time: "now" | string;
-            /**
-             * Traffic
-             * @description Use live traffic. Costs more.
-             * @default false
-             */
-            traffic: boolean;
-        };
-        /**
-         * MatrixResponse
-         * @description One element per pair, ordered by origin and then destination.
-         */
-        MatrixResponse: {
-            /** Elements */
-            elements: components["schemas"]["MatrixElement"][];
-            /** Provider */
-            provider: string;
-            /** Traffic Included */
-            traffic_included: boolean;
-            /**
-             * Cached
-             * @deprecated
-             * @description Always false.
-             * @default false
-             */
-            cached: boolean;
-            /**
-             * Computed At
-             * Format: date-time
-             */
-            computed_at: string;
         };
         /**
          * NearbyPlace
@@ -915,15 +813,42 @@ export interface components {
             upvotes: number;
         };
         /**
+         * OwnSuggestion
+         * @description A curated place whose name matches the typed text.
+         */
+        OwnSuggestion: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Name
+             * @description In the requested language if we have it, else in English.
+             */
+            name: string;
+            /**
+             * Category
+             * @example waterfall
+             */
+            category: string;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /** District */
+            district: string | null;
+        };
+        /**
          * PlaceDetails
          * @description A place from the map provider.
          */
         PlaceDetails: {
             /**
-             * Google Place Id
-             * @description Can differ from the requested ID if it moved.
+             * Provider Place Id
+             * @description Can differ from the requested ID.
              */
-            google_place_id: string;
+            provider_place_id: string;
             /** Name */
             name: string;
             /** Address */
@@ -934,8 +859,6 @@ export interface components {
             lng: number;
             /** Types */
             types: string[];
-            /** Maps Url */
-            maps_url: string | null;
         };
         /**
          * PlacePhoto
@@ -1045,36 +968,21 @@ export interface components {
         };
         /**
          * Route
-         * @description One way to make the trip.
+         * @description The way through all stops.
          */
         Route: {
-            /**
-             * Id
-             * @example r0
-             */
-            id: string;
-            label: components["schemas"]["RouteLabel"];
             /** Distance M */
             distance_m: number;
             /**
              * Duration S
-             * @description With traffic if it was included.
+             * @description Estimate from typical speeds, without live traffic. Tell the user so.
              */
             duration_s: number;
-            /**
-             * Static Duration S
-             * @description Without traffic.
-             */
-            static_duration_s: number;
-            /** Traffic Delay S */
-            traffic_delay_s: number;
             /**
              * Polyline
              * @description Encoded polyline, precision 5.
              */
             polyline: string;
-            /** Traffic Segments */
-            traffic_segments: components["schemas"]["TrafficSegment"][];
             /** Legs */
             legs: components["schemas"]["Leg"][];
             /**
@@ -1087,12 +995,6 @@ export interface components {
              */
             stop_order: number[];
         };
-        /**
-         * RouteLabel
-         * @description Why a route is worth showing.
-         * @enum {string}
-         */
-        RouteLabel: "fastest" | "shortcut" | "less_traffic" | "alternative";
         /**
          * RoutePlace
          * @description A curated place near a route.
@@ -1137,19 +1039,14 @@ export interface components {
         };
         /**
          * Step
-         * @description One written instruction.
+         * @description One written instruction, in English.
          */
         Step: {
             /** Instruction */
             instruction: string;
-            /** Maneuver */
-            maneuver: string | null;
             /** Distance M */
             distance_m: number;
-            /**
-             * Duration S
-             * @description Without traffic.
-             */
+            /** Duration S */
             duration_s: number;
         };
         /**
@@ -1184,11 +1081,11 @@ export interface components {
         };
         /**
          * Suggestion
-         * @description One completion of the typed text.
+         * @description One completion of the typed text by the map provider.
          */
         Suggestion: {
-            /** Google Place Id */
-            google_place_id: string;
+            /** Provider Place Id */
+            provider_place_id: string;
             /**
              * Main Text
              * @example Ella Rock
@@ -1199,33 +1096,21 @@ export interface components {
              * @example Ella, Sri Lanka
              */
             secondary_text: string;
-            /** Types */
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /**
+             * Types
+             * @example [
+             *       "city"
+             *     ]
+             */
             types: string[];
         };
         /**
-         * TrafficSegment
-         * @description Traffic speed on a stretch of the decoded polyline.
-         */
-        TrafficSegment: {
-            /**
-             * Start
-             * @description Index of the first point.
-             */
-            start: number;
-            /**
-             * End
-             * @description Index after the last point.
-             */
-            end: number;
-            /**
-             * Speed
-             * @enum {string}
-             */
-            speed: "NORMAL" | "SLOW" | "TRAFFIC_JAM";
-        };
-        /**
          * TravelMode
-         * @description How the user travels. Live traffic exists only for the two motorised modes.
+         * @description How the user travels.
          * @enum {string}
          */
         TravelMode: "DRIVE" | "TWO_WHEELER" | "BICYCLE" | "WALK";
@@ -1323,7 +1208,7 @@ export interface components {
             position: number;
             /**
              * Label
-             * @description Typed by the user.
+             * @description Name given to the stop.
              */
             label: string | null;
             /**
@@ -1331,16 +1216,10 @@ export interface components {
              * @description Name of the curated place.
              */
             place_name: string | null;
-            /**
-             * Lat
-             * @description Null if it came from Google and expired. Look it up by google_place_id.
-             */
-            lat: number | null;
+            /** Lat */
+            lat: number;
             /** Lng */
-            lng: number | null;
-            coords_source: components["schemas"]["CoordsSource"];
-            /** Google Place Id */
-            google_place_id: string | null;
+            lng: number;
             /** Place Id */
             place_id: string | null;
             /** Dwell Minutes */
@@ -1353,15 +1232,13 @@ export interface components {
         TripStopInput: {
             /**
              * Label
-             * @description Text typed by the user. Never send a name that came from Google.
+             * @description Name of the stop. Required without `place_id`.
              */
             label?: string | null;
             /** Lat */
             lat?: number | null;
             /** Lng */
             lng?: number | null;
-            /** Google Place Id */
-            google_place_id?: string | null;
             /**
              * Place Id
              * @description ID of a curated place. Its own position is then used.
@@ -1555,83 +1432,12 @@ export interface operations {
             };
         };
     };
-    compute_matrix_v1_routes_matrix_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MatrixRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MatrixResponse"];
-                };
-            };
-            /** @description Authentication required */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Invalid input */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Too many requests */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Map provider failed */
-            502: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Service unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     autocomplete_v1_places_autocomplete_get: {
         parameters: {
             query: {
                 q: string;
                 lat?: number | null;
                 lng?: number | null;
-                /** @description A new UUID per search. Send it with every keystroke and the final details call, then discard it. Google bills the search as one session. */
-                session_token?: string | null;
                 language?: "en" | "si" | "ta";
             };
             header?: never;
@@ -1696,16 +1502,14 @@ export interface operations {
             };
         };
     };
-    place_details_v1_places__google_place_id__get: {
+    place_details_v1_places__provider_place_id__get: {
         parameters: {
             query?: {
-                /** @description A new UUID per search. Send it with every keystroke and the final details call, then discard it. Google bills the search as one session. */
-                session_token?: string | null;
                 language?: "en" | "si" | "ta";
             };
             header?: never;
             path: {
-                google_place_id: string;
+                provider_place_id: string;
             };
             cookie?: never;
         };
@@ -2471,9 +2275,7 @@ export interface operations {
     };
     compute_route_v1_trips__trip_id__route_post: {
         parameters: {
-            query?: {
-                language?: "en" | "si" | "ta";
-            };
+            query?: never;
             header?: never;
             path: {
                 trip_id: string;

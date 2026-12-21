@@ -20,7 +20,7 @@ flowchart TD
   features -- "link with coordinates" --> nav["Google Maps or Waze"]
 ```
 
-The app never calls the paid map services itself. The API does, so that keys, limits and cost stay on the server.
+The app never calls the map provider itself. The API does, so that keys, limits and cost stay on the server.
 
 ## Layers
 
@@ -42,21 +42,19 @@ The app never calls the paid map services itself. The API does, so that keys, li
 | Guide packs, stops of saved trips, outbox | SQLite | Yes |
 | Photos of guide packs | App files | Yes |
 
-The query cache is deliberately not persisted, because it can hold Google content.
+The query cache is not persisted. What has to survive a restart is in SQLite.
 
-## Google content
+## Places of the map provider
 
-Google's terms, read on 2026-12-17, forbid storing its content. The backend's ADR 0002 has the sources.
+Places outside our own collection and all routes come from Geoapify, whose data is mostly from OpenStreetMap. Unlike Google, both allow storing them. The backend's ADR 0004 has the sources.
 
-| Content | In memory | On the device |
-| --- | --- | --- |
-| Place IDs from Google | Yes | Yes |
-| Routes, times, suggestions, names, addresses, positions from Google | While a screen needs them | Never |
-| Our places, tips, photos; what the user typed | Yes | Yes |
+| Content | On the device |
+| --- | --- |
+| Name and position of a stop in a saved trip | Yes |
+| Suggestions, details of a found place | In memory, until the app closes |
+| Routes and times | While the route screen is open. Arrival times count from the moment of the request |
 
-Consequences: routes need a connection, a saved stop at a Google place is stored as its ID and the user's own label, and its name is requested again when it is shown. Google allows positions to be kept for 30 days; the app does not use that, which makes a cleanup on the device unnecessary.
-
-Google content is shown with the text "Google Maps" beside it (`GoogleMapsCredit`). Queries for it have a `gcTime` of 0, so it is forgotten when its screen closes.
+`MapCredit` shows "Powered by Geoapify" and "© OpenStreetMap contributors" as links, below suggestions, on the screen of a found place, on a saved trip with such stops, and on the route screen. The free plan and the licence of the data require both.
 
 ## API client
 
@@ -67,9 +65,11 @@ Google content is shown with the text "Google Maps" beside it (`GoogleMapsCredit
 
 ## Search
 
-- Our own places are matched by name among the 50 most popular ones within the chosen distance. The API has no text search for them yet.
-- Suggestions from Google are requested 300 ms after the last letter, from two letters on. All requests of a search and the request for the chosen place share one session token, so Google bills them together.
-- Remembered on the device: our own places that were opened, and the words the user typed. A chosen suggestion is remembered as the typed words, not as Google's text.
+- **Our own places come first.** The app matches the 50 most popular ones within the chosen distance by itself, also for guests. The API adds those of the whole island, by their names in English, Sinhala and Tamil. Each place is listed once. The filters apply to both; 50 km, the largest distance, does not limit the search by name.
+- Suggestions are requested 500 ms after the last letter, from three letters on. This saves requests, which have a daily limit.
+- A suggestion already holds the name, area and position. Choosing one therefore costs no request. Only a link to `/places/found/[id]` asks the API.
+- If a search with Sinhala or Tamil letters finds nothing at all, the screen suggests the English name, because the map provider knows few names in these scripts.
+- Remembered on the device: our own places that were opened, and the words the user typed.
 
 ## Trips and routes
 
@@ -85,9 +85,9 @@ flowchart LR
 ```
 
 - A trip has at most 10 stops including start and destination. The app asks for one route; other routes are shown by Google Maps.
-- A route is requested when its screen opens and when the user taps "Refresh", because every request costs money. Nothing of the answer is stored.
+- A route is requested when its screen opens and when the user taps "Refresh", because every request counts towards the daily limit. Nothing of the answer is stored.
 - The stops reach the route screen through a store, not through route parameters, because parameters end up in links and histories.
-- Times are requested without live traffic and labelled "Estimate without live traffic".
+- The API answers with typical speeds, not live traffic. Times are labelled "Estimate without live traffic".
 - The app draws no map and contains no map SDK or key. The screen shows the route as text, and Google Maps or Waze shows the map.
 
 ### Links to navigation apps
@@ -123,7 +123,7 @@ sequenceDiagram
   A->>B: Bearer token with every request
 ```
 
-- Guests can look around, search our own places and plan a trip. Google search, routes, offline guides and saving need an account, because the API refuses guests there. Mock mode refuses them too.
+- Guests can look around, search our own places and plan a trip. Searching the map provider, routes, offline guides and saving need an account, because the API refuses guests there. Mock mode refuses them too.
 - `src/lib/auth` hides the service behind one interface. Mock mode accepts any address with the code 123456.
 - A session is larger than the 2048 bytes that an entry of SecureStore may safely hold, so it is stored in parts.
 - Supabase reports no session if the access token ran out while there is no connection. The app then shows the user of the stored session, because saved trips must open offline. The token is renewed when the connection is back; only a refusal by the server signs the user out.
@@ -196,8 +196,8 @@ flowchart LR
 | Signing out | Removes trips, saved places and waiting changes, after a question if something would be lost. Guide packs stay |
 | Deleting the account | Removes everything, guide packs too |
 
-- `fromDraft` and `fromServer` in `features/trips/savedTrips.ts` are the only ways for a stop to reach the device. They drop names and positions from Google, and a test looks for both in the whole database.
-- A saved stop at a Google place needs a connection for its name and for routes. Opening such a trip costs one request for place details per stop.
+- A stop is saved with its position. One of our own places keeps its ID, so its name stays up to date; any other stop keeps its name as the label. Saved trips can therefore be read and changed without a connection. Only the route needs one.
+- Test versions stored places from Google without a position. Such stops are left out when a trip is read.
 - Photo files lie in the documents folder, because the system may empty the cache folder. iOS therefore includes them in backups (**Open Question**: exclude them with a native module if packs grow).
 - `OfflineFrame` trusts the device's own state of the connection. NetInfo's test request to a Google server is switched off.
 
@@ -233,7 +233,7 @@ flowchart LR
 
 | Measure | Where |
 | --- | --- |
-| Photos are kept in memory and on disk by `expo-image`. They are ours or the user's, never Google's | `Photo` |
+| Photos are kept in memory and on disk by `expo-image`. They are ours or the user's | `Photo` |
 | Lists of places, trips and search results draw visible rows only | `FlatList` |
 | Cards and rows are memoised. Saving a place draws one card again, which a test checks | `PlaceCard`, `PlaceRow` |
 | Libraries without a key are left out | `metro.config.js` |
@@ -250,7 +250,7 @@ Read once in `app.config.ts` and `src/lib/env.ts`. Every variable is described i
 
 | Plan | Here | Why |
 | --- | --- | --- |
-| MMKV for key-value storage, and the query cache persisted in it | `expo-sqlite` key-value store, no persisted query cache | One native dependency less; persisting the cache would store Google content |
+| MMKV for key-value storage, and the query cache persisted in it | `expo-sqlite` key-value store, no persisted query cache | One native dependency less; what must survive a restart is in SQLite |
 | Error reports in every build | Libraries only in builds with a key | They add half of the bundle's size again |
-| Last route available offline | Routes need a connection | Google's terms |
+| Last route available offline | Routes need a connection | Arrival times would be out of date |
 | Google map with coloured traffic inside the app | Route as text, map in Google Maps | A map in the app needs a Google Cloud project with billing |

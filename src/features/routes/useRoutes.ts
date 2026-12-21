@@ -1,7 +1,7 @@
 /**
  * @file useRoutes.ts
- * @description Computes routes through the API. Always fresh, and forgotten when the screen
- *   closes.
+ * @description Computes routes through the API, starting now, and forgets them when the
+ *   screen closes.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-21
@@ -27,9 +27,6 @@ export function toBody(request: RouteRequest | null): Schemas['ComputeRoutesRequ
     stops: rest.map((stop) => ({ ...stop.position, dwell_minutes: stop.dwellMinutes })),
     travel_mode: request.travelMode,
     departure_time: 'now',
-    // Times are estimates. Google Maps, which the route is handed over to, knows the traffic now.
-    traffic: false,
-    alternatives: false,
     optimize_order: request.isBestOrder && request.stops.length >= MIN_STOPS_FOR_ORDER,
     include_steps: false,
     language: 'en',
@@ -50,9 +47,9 @@ export function useRoutes(request: RouteRequest | null) {
       return answer;
     },
     enabled: body !== null,
-    // Content from Google: not kept after the screen closes, and requested again next time.
+    // Arrival times count from now, so a route that is opened again is requested again.
     gcTime: 0,
-    // Every request costs money, so only the user refreshes a route that is on the screen.
+    // Every request counts towards the daily limit, so only the user refreshes a route that is on the screen.
     staleTime: Infinity,
   });
 }

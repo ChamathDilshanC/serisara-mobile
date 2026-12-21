@@ -3,7 +3,7 @@
  * @description Stops of the planned trip.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module stores/__tests__/tripDraft
  */
 import { MAX_STOPS, nameOf, useTripDraft } from '@/stores/tripDraft';
@@ -12,7 +12,6 @@ const stop = (name: string) => ({
   name,
   position: { lat: 6.857, lng: 81.047 },
   placeId: name,
-  googlePlaceId: null,
 });
 const draft = () => useTripDraft.getState();
 const names = () =>

@@ -3,7 +3,7 @@
  * @description Details of one of our own places.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app/places/[id]
  */
 import { useLocalSearchParams } from 'expo-router';
@@ -64,7 +64,6 @@ export default function PlaceScreen() {
                 name: place.name,
                 position: { lat: place.lat, lng: place.lng },
                 placeId: place.id,
-                googlePlaceId: null,
                 dwellMinutes: place.visit_minutes ?? undefined,
               }}
             />

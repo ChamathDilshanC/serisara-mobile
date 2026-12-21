@@ -33,7 +33,6 @@ function addTown(name: string, dwellMinutes = 0) {
     name,
     position: { lat: town.lat, lng: town.lng },
     placeId: null,
-    googlePlaceId: town.google_place_id,
     dwellMinutes,
   });
 }
@@ -114,6 +113,12 @@ describe('planner', () => {
     expect(screen.queryByRole('button', { name: 'Start from my location' })).toBeNull();
   });
 
+  test('a found place at the start does not hide the button for the user position', async () => {
+    addTown('Kandy');
+    await open('/trip');
+    expect(await screen.findByRole('button', { name: 'Start from my location' })).toBeVisible();
+  });
+
   test('stops can be sorted with a screen reader', async () => {
     for (const town of ['Colombo Fort', 'Kandy', 'Ella']) addTown(town);
     await open('/trip');
@@ -141,7 +146,6 @@ describe('planner', () => {
     for (const town of ['Colombo Fort', 'Kandy', 'Ella']) addTown(town);
     await open('/trip');
     await press('button', /^2\. Kandy/);
-    // The name from Google is not offered as the user's own.
     const field = screen.getByLabelText('Your own name for this stop');
     expect(field).toHaveDisplayValue('');
     await fireEvent.changeText(field, 'Lunch');
@@ -176,13 +180,8 @@ describe('route', () => {
     expect(await screen.findAllByText(/^\d+ h.* · \d+ km$/)).toHaveLength(2);
     expect(screen.getByText('Estimate without live traffic')).toBeOnTheScreen();
     expect(screen.getByText(/^Arrive \d\d:\d\d$/)).toBeOnTheScreen();
-    expect(screen.getByText('Google Maps')).toBeOnTheScreen();
-    expect(post).toHaveBeenCalledWith(
-      '/v1/routes/compute',
-      expect.objectContaining({
-        body: expect.objectContaining({ traffic: false, alternatives: false }),
-      }),
-    );
+    expect(screen.getByRole('link', { name: 'Powered by Geoapify' })).toBeOnTheScreen();
+    expect(post).toHaveBeenCalledTimes(1);
     expect(write).not.toHaveBeenCalled();
   });
 

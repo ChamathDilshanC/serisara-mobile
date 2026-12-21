@@ -1,10 +1,9 @@
 /**
  * @file recents.ts
- * @description Recent searches on this device: our own places and what the user typed. Never
- *   anything from Google.
+ * @description Recent searches on this device: our own places and what the user typed.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/search/recents
  */
 import { create } from 'zustand';

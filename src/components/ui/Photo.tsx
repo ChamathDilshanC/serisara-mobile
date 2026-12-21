@@ -4,7 +4,7 @@
  *   gradient.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module components/ui/Photo
  */
 import { Image } from 'expo-image';
@@ -41,8 +41,7 @@ export function Photo({ url, label }: PhotoProps) {
       source={{ uri: url }}
       style={StyleSheet.absoluteFill}
       contentFit="cover"
-      // Photos are ours or the user's own, so they may stay on the device. Never use this
-      // component for photos from Google.
+      // Photos are ours or the user's own, so they may stay on the device.
       cachePolicy="memory-disk"
       transition={FADE_MS}
       accessible={label !== undefined}

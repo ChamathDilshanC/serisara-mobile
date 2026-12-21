@@ -1,10 +1,9 @@
 /**
  * @file savedTrips.ts
- * @description Saved trips on the device and their way to the API and back. Content from Google
- *   is left out of every stop.
+ * @description Saved trips on the device and their way to the API and back.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/trips/savedTrips
  */
 import { randomUUID } from 'expo-crypto';
@@ -13,18 +12,15 @@ import { api, type Schemas, unwrap } from '@/lib/api';
 import type { Position } from '@/lib/geo';
 import { enqueue, getDatabase, type OutboxHandler, transaction } from '@/lib/offline';
 import { isSignedIn } from '@/stores/session';
-import type { DraftStop, TravelMode } from '@/stores/tripDraft';
+import type { DraftStop, NewStop, TravelMode } from '@/stores/tripDraft';
 
-/** A stop without anything from Google except its ID, which may be kept. */
 export interface SavedStop {
-  /** Typed by the user, or our own word for their position. */
+  /** The user's own name for the stop, or the name of a place that is not ours. */
   label: string | null;
   placeId: string | null;
   /** Name of our own place. */
   placeName: string | null;
-  googlePlaceId: string | null;
-  /** Null for places from Google. */
-  position: Position | null;
+  position: Position;
   dwellMinutes: number;
 }
 
@@ -49,38 +45,39 @@ interface TripBody {
 /** Fewer than any user has, so that a fault cannot fill the device. */
 const MAX_TRIPS = 200;
 const PAGE_SIZE = 50;
+/** The longest label the API accepts. Names of addresses can be longer. */
+const MAX_LABEL_LENGTH = 200;
 
-function fromDraft(stop: DraftStop): SavedStop {
-  const isOwnPlace = stop.placeId !== null;
-  const isGoogle = !isOwnPlace && stop.googlePlaceId !== null;
+function fromDraft({ label, name, placeId, position, dwellMinutes }: DraftStop): SavedStop {
   return {
-    // The name of a position is our own text. The name of a place from Google is not.
-    label: stop.label ?? (isOwnPlace || isGoogle ? null : stop.name),
-    placeId: stop.placeId,
-    placeName: isOwnPlace ? stop.name : null,
-    googlePlaceId: isGoogle ? stop.googlePlaceId : null,
-    position: isGoogle ? null : stop.position,
-    dwellMinutes: stop.dwellMinutes,
+    // Our own places keep their name on the server, where it can still change.
+    label: label ?? (placeId ? null : name.slice(0, MAX_LABEL_LENGTH)),
+    placeId,
+    placeName: placeId ? name : null,
+    position,
+    dwellMinutes,
   };
 }
 
-function fromServer(stop: Schemas['TripStop']): SavedStop {
-  const { lat, lng } = stop;
-  return {
-    label: stop.label,
-    placeId: stop.place_id,
-    placeName: stop.place_name,
-    googlePlaceId: stop.google_place_id,
-    position: stop.coords_source === 'google' || lat === null || lng === null ? null : { lat, lng },
-    dwellMinutes: stop.dwell_minutes,
-  };
-}
+const fromServer = (stop: Schemas['TripStop']): SavedStop => ({
+  label: stop.label,
+  placeId: stop.place_id,
+  placeName: stop.place_name,
+  position: { lat: stop.lat, lng: stop.lng },
+  dwellMinutes: stop.dwell_minutes,
+});
 
-function toInput(stop: SavedStop): Schemas['TripStopInput'] {
-  const common = { label: stop.label, dwell_minutes: stop.dwellMinutes };
-  if (stop.placeId) return { ...common, place_id: stop.placeId };
-  if (stop.googlePlaceId) return { ...common, google_place_id: stop.googlePlaceId };
-  return { ...common, ...stop.position };
+const toInput = (stop: SavedStop): Schemas['TripStopInput'] => ({
+  label: stop.label,
+  dwell_minutes: stop.dwellMinutes,
+  ...(stop.placeId ? { place_id: stop.placeId } : stop.position),
+});
+
+/** Turns a saved stop into one that can be shown, planned and routed. */
+export function toNewStop({ label, placeName, ...stop }: SavedStop): NewStop {
+  const { lat, lng } = stop.position;
+  // Without any name, for example because our place was deleted, the position is the name.
+  return { ...stop, label, name: placeName ?? label ?? `${lat.toFixed(4)}, ${lng.toFixed(4)}` };
 }
 
 const COLUMNS = `id, title, travel_mode, stops, is_refused,
@@ -100,7 +97,8 @@ const toTrip = (row: Row): SavedTrip => ({
   id: row.id,
   title: row.title,
   travelMode: row.travel_mode,
-  stops: JSON.parse(row.stops) as SavedStop[],
+  // Test versions stored places from Google without a position. Nothing can be done with those.
+  stops: (JSON.parse(row.stops) as SavedStop[]).filter(({ position }) => position),
   isPending: row.is_pending === 1,
   isRefused: row.is_refused === 1,
 });

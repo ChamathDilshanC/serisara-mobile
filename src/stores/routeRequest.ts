@@ -1,10 +1,9 @@
 /**
  * @file routeRequest.ts
- * @description What the route screen shows. In memory only, for the same reason as the trip
- *   draft.
+ * @description What the route screen shows. In memory only.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module stores/routeRequest
  */
 import { create } from 'zustand';
