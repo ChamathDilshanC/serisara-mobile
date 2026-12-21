@@ -3,19 +3,19 @@
  * @description Root of the app: fonts, splash screen and the navigation stack.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app/_layout
  */
 import '../global.css';
 
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { Poppins_600SemiBold } from '@expo-google-fonts/poppins';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 
+import companyFont from '../assets/fonts/company.otf';
 import { OfflineFrame } from '@/components/OfflineFrame';
 import { useSync } from '@/features/sync';
 import { startAnalytics, track } from '@/lib/analytics';
@@ -35,7 +35,7 @@ export default function RootLayout() {
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
-    Poppins_600SemiBold,
+    Company_400Regular: companyFont,
   });
   // Without its fonts the app is still usable in the system font.
   const ready = loaded || error !== null;

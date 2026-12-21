@@ -7,7 +7,7 @@
  * @module components/ui/__tests__/ui
  */
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo, Animated, Text } from 'react-native';
+import { AccessibilityInfo, Animated, StyleSheet, Text } from 'react-native';
 
 import {
   EmptyState,
@@ -17,6 +17,7 @@ import {
   HeartIcon,
   HomeIcon,
   IconCircleButton,
+  Logo,
   Photo,
   PlaceCard,
   PrimaryButton,
@@ -30,6 +31,12 @@ import {
 } from '@/components/ui';
 
 const press = (element: Parameters<typeof userEvent.press>[0]) => userEvent.press(element);
+
+test('Logo is read as the name and keeps its shape', async () => {
+  await render(<Logo height={40} />);
+  const { width } = StyleSheet.flatten(screen.getByRole('img', { name: 'Serisara' }).props.style);
+  expect(width / 40).toBeCloseTo(5.8, 0);
+});
 
 describe('PlaceCard', () => {
   const props = {

@@ -10,6 +10,7 @@ export { GlassPanel } from './GlassPanel';
 export { IconCircleButton } from './IconCircleButton';
 export * from './icons';
 export { ListRow } from './ListRow';
+export { Logo } from './Logo';
 export { Photo } from './Photo';
 export { PlaceCard, type PlaceCardProps } from './PlaceCard';
 export { PlaceRow } from './PlaceRow';

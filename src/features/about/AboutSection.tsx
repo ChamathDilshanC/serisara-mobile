@@ -1,6 +1,6 @@
 /**
  * @file AboutSection.tsx
- * @description Terms of use, privacy policy and the version of the app, which a bug report needs.
+ * @description Terms of use, privacy policy, the logo and the version of the app, which a bug report needs.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-21
@@ -10,11 +10,13 @@ import Constants from 'expo-constants';
 import { Text, View } from 'react-native';
 
 import { LinkNotice } from '@/components/LinkNotice';
-import { DocumentIcon, ListRow, PrivacyIcon, SectionHeader } from '@/components/ui';
+import { DocumentIcon, ListRow, Logo, PrivacyIcon, SectionHeader } from '@/components/ui';
 import { env } from '@/lib/env';
 import { useTranslation } from '@/lib/i18n';
 
 import { useLegalPage } from './useLegalPage';
+
+const LOGO_HEIGHT = 32;
 
 export function AboutSection() {
   const { t } = useTranslation();
@@ -31,6 +33,9 @@ export function AboutSection() {
         </Text>
       ) : null}
       {isFailed ? <LinkNotice /> : null}
+      <View className="pt-4">
+        <Logo height={LOGO_HEIGHT} />
+      </View>
       <Text className="font-medium text-caption text-muted">
         {t(env.apiMode === 'mock' ? 'about.demoVersion' : 'about.version', { version })}
       </Text>
