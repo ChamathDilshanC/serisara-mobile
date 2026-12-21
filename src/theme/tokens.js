@@ -45,7 +45,8 @@ const type = {
 };
 
 const fonts = {
-  title: 'Poppins_600SemiBold',
+  // Latin letters only. The system's own font draws Sinhala and Tamil.
+  title: 'Company_400Regular',
   body: 'Inter_400Regular',
   medium: 'Inter_500Medium',
   label: 'Inter_600SemiBold',

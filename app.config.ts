@@ -37,7 +37,12 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'lk.serisara.app',
-    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: '#1B1B1B' },
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      // Android colours this one itself when the user chose themed icons.
+      monochromeImage: './assets/adaptive-icon-monochrome.png',
+      backgroundColor: '#1B1B1B',
+    },
   },
   locales: { si: systemTexts(si), ta: systemTexts(ta) },
   web: { bundler: 'metro', output: 'single', favicon: './assets/favicon.png' },

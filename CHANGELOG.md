@@ -30,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- New logo: app icon, Android adaptive and themed icon, start screen, favicon, sign-in and Profile, About. Headings use the font Company instead of Poppins. The icons and the start screen need a new native build.
 - "Navigate to …" shows a preview in Google Maps, where the user chooses a route and starts, instead of starting at once. The route screen says that Google Maps may show only one route for a trip with stops in between.
 - Places and routes come from Geoapify and OpenStreetMap instead of Google, with both credits as links. The app needs the new API of the backend and does not work with the earlier one.
 - Search shows our own places of the whole island first, by their names in English, Sinhala and Tamil. It asks from three letters on, after half a second without typing. If a Sinhala or Tamil search finds nothing, it suggests the English name.

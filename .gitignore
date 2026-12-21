@@ -27,6 +27,9 @@ GoogleService-Info.plist
 *.tsbuildinfo
 .metro-health-check*
 
+# Inputs of the maintainer, such as original fonts and pictures
+_inputs/
+
 # OS and editors
 .DS_Store
 Thumbs.db

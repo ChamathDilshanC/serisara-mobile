@@ -47,6 +47,12 @@ test('no build contains a map or a key for one', () => {
   expect(schemes).toEqual(['comgooglemaps', 'comgooglemapsurl', 'waze']);
 });
 
+test('every icon and picture of a build exists', () => {
+  const pictures = JSON.stringify(configOf('production')).match(/\.\/assets\/[^"]+/g) ?? [];
+  expect(pictures).toHaveLength(5);
+  for (const path of pictures) expect(() => jest.requireActual(`../../${path}`)).not.toThrow();
+});
+
 test('only the development profile asks for that variant', () => {
   const variants = Object.entries(eas.build).map(([name, profile]) => [
     name,

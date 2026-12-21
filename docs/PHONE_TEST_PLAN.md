@@ -70,7 +70,7 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | # | Test | Expected | Mock | Live |
 | --- | --- | --- | --- | --- |
 | | **Install and first start** | | | |
-| 1 | Install the APK and open the app | Icon and name "Serisara" are right. The development build first asks for a server, then loads. "Welcome 👋", no sign-in needed | | |
+| 1 | Install the APK and open the app | Icon (white S with a red dot on black), start screen and name "Serisara" are right. The development build first asks for a server, then loads. "Welcome 👋", no sign-in needed | | |
 | 2 | Open Profile, About | Version 0.1.0. The mock build adds "demo mode" | | |
 | 3 | Open Terms of Use and Privacy Policy there | Live: both open and are marked as drafts. Mock: a note says that the demo has no server | | |
 | | **Location** | | | |

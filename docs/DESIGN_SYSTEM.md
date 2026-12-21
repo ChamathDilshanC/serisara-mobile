@@ -1,6 +1,6 @@
 # Design system
 
-The visual direction of the app. All values are **Proposed**: they were measured from two reference screenshots, adjusted for contrast, and have not been approved as brand identity.
+The visual direction of the app. All values are **Proposed**: they were measured from two reference screenshots, adjusted for contrast. The maintainer approved the logo and the font of the headings on 2026-12-21; the main repository's [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md) describes both.
 
 The screenshots in [design/reference](design/reference) are **style references only**. Their photos, avatar, names and texts are not Serisara's and must not appear in the app. The app uses its own photos from Supabase Storage and a neutral gradient where none exists.
 
@@ -54,12 +54,12 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 
 ## Type
 
-Poppins for titles, Inter for everything else, both under the SIL Open Font License and bundled through `@expo-google-fonts`. Neither contains Sinhala or Tamil letters; the operating system's own fonts fill them in. Line heights leave room for these taller scripts.
+Company for titles, Inter for everything else. Both are part of the app, and nothing is downloaded. Company is a commercial font in `assets/fonts`, for which the maintainer has a licence; it has one weight, so never add a bold or italic class to it. Inter is under the SIL Open Font License and comes from `@expo-google-fonts`. Neither contains Sinhala or Tamil letters; the operating system's own fonts fill them in, as before. Line heights leave room for these taller scripts.
 
 | Class | Size / line | Font | Use |
 | --- | --- | --- | --- |
-| `text-title` | 28 / 38 | Poppins 600 | Greeting, screen titles |
-| `text-heading` | 20 / 30 | Poppins 600 | Section headers, place name |
+| `text-title` | 28 / 38 | Company | Greeting, screen titles |
+| `text-heading` | 20 / 30 | Company | Section headers, place name |
 | `text-body` | 16 / 26 | Inter 400 | Text, inputs |
 | `text-label` | 16 / 24 | Inter 600 | Buttons, chips |
 | `text-caption` | 14 / 20 | Inter 500 | Secondary facts |
@@ -85,6 +85,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `SectionHeader`, `StatChip` | |
 | `SegmentedControl` | Few short choices side by side. The highlight slides within 200 ms |
 | `FadeIn` | New content rises by 8 points and appears within 220 ms, at once with reduced motion |
+| `Logo` | At sign-in and under Profile, About. Always from the outlines, never typed as text |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
 | `ConfirmSheet` | Before something that cannot be undone. The button names the action. `isDestructive` makes it red |
@@ -156,7 +157,7 @@ Animate with `Animated` from React Native, started in an effect. Do not use the 
 
 ## Screenshots
 
-Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target.
+Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. The pictures `filters`, `stop`, `offline-guides`, `offline`, `delete-account`, `delete-account-confirm` and `trip-tamil` are from before 2026-12-21 and still show the earlier font of the headings.
 
 | Screen | Image |
 | --- | --- |
@@ -174,4 +175,4 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Deleting the account | [delete-account.png](design/screenshots/delete-account.png), [delete-account-confirm.png](design/screenshots/delete-account-confirm.png) |
 | Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
 
-There is no Brand Book. Creating one needs an explicit request.
+There is a short [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md), but no Brand Book. Creating one needs an explicit request.
