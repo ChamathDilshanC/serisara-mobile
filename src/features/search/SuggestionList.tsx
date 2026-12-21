@@ -1,16 +1,16 @@
 /**
  * @file SuggestionList.tsx
- * @description Suggestions from Google with the required credit.
+ * @description Places of the map provider with the required credits.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/search/SuggestionList
  */
 import { useRouter } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import { ApiErrorState } from '@/components/ApiErrorState';
-import { GoogleMapsCredit } from '@/components/GoogleMapsCredit';
+import { MapCredit } from '@/components/MapCredit';
 import { ListRow, PinIcon, ProfileIcon, SectionHeader } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 import { colors } from '@/theme/tokens';
@@ -56,7 +56,7 @@ export function SuggestionList({
       <SectionHeader title={t('search.more')} />
       {suggestions.map((suggestion) => (
         <Pressable
-          key={suggestion.google_place_id}
+          key={suggestion.provider_place_id}
           accessibilityRole="button"
           accessibilityLabel={`${suggestion.main_text}, ${suggestion.secondary_text}`}
           onPress={() => onSelect(suggestion)}
@@ -73,9 +73,7 @@ export function SuggestionList({
           </View>
         </Pressable>
       ))}
-      <View className="pt-2">
-        <GoogleMapsCredit />
-      </View>
+      <MapCredit />
     </View>
   );
 }

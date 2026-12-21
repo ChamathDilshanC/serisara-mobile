@@ -29,14 +29,14 @@ Rules for working in `serisara-mobile`. The canonical policy is the main reposit
 | `src/stores` | Client state | Hold server data |
 | `src/theme` | Design tokens | |
 
-## Google content (absolute)
+## Places and routes of the map provider (absolute)
 
-Google's terms forbid storing its content. See [the architecture](docs/MOBILE_ARCHITECTURE.md#google-content).
+They come from Geoapify and OpenStreetMap through our API. See [the architecture](docs/MOBILE_ARCHITECTURE.md#places-of-the-map-provider).
 
-- Never write routes, suggestions, names, addresses or positions from Google to SQLite, files, key-value storage, logs, analytics or error reports. Memory only.
-- Place IDs may be stored.
-- Never prefill a text field with a name from Google. A stop's label is what the user typed.
-- Show Google content with the text "Google Maps" next to it.
+- Show `MapCredit` wherever a place or a route of the provider is shown. Both credits are links.
+- Show our own places above those of the provider.
+- Storing them is allowed. Still never write names, positions or search text to logs, analytics or error reports.
+- Every request counts towards a daily limit: wait for a pause in typing, and never request in the background.
 
 ## Maps and navigation (absolute)
 

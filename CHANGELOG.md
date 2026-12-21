@@ -13,8 +13,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Typed API client with problem-details errors and time limit, TanStack Query settings, and a mock mode that answers from fixtures.
 - Shared components: search bar, chips, place card, glass panel, buttons, tab bar, loading, empty and error states.
 - Home screen with bottom tabs: places around the user or Kandy, filters, favourites, location permission after a tap, and texts in English, Sinhala and Tamil.
-- Place details with facts, tips and distance, a screen for places from Google with the required credit, and the in-memory trip draft.
-- Search in our own places and through Google, with recent searches on the device and filters for category and distance.
+- Place details with facts, tips and distance, a screen for places of the map provider with the required credits, and the in-memory trip draft.
+- Search in our own places and in those of the map provider, with recent searches on the device and filters for category and distance.
 - Trip planner with up to 10 stops sorted by dragging, best order, routes with estimated arrival times, and links to Google Maps and Waze.
 - Sign-in with a code by email or with Google through Supabase, session in SecureStore that survives a start without a connection, profile with a name, and invitations to sign in on the Trips, Saved and Profile tabs.
 - Saved places and trips that work without a connection and are uploaded later, offline guides with places, tips and photos, and a line that shows a missing connection. Mock mode refuses guests where the API does.
@@ -25,11 +25,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- Places and routes come from Geoapify and OpenStreetMap instead of Google, with both credits as links. The app needs the new API of the backend and does not work with the earlier one.
+- Search shows our own places of the whole island first, by their names in English, Sinhala and Tamil. It asks from three letters on, after half a second without typing. If a Sinhala or Tamil search finds nothing, it suggests the English name.
+- A stop is saved with its name and position, so saved trips can be read and changed without a connection.
 - The map and the navigation are in Google Maps, opened by links that need no key: the whole trip, parts of a long trip, or one stop after the other. The links carry coordinates only, no longer place IDs.
 - Travel times are requested without live traffic and labelled "Estimate without live traffic". The app shows one route; other routes are in Google Maps.
 
 ### Removed
 
+- The link from a found place to its page in Google Maps, and the credit "Google Maps".
 - The Google map inside the app with its traffic colours, the library `react-native-maps`, and the settings `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY`. This needs a new native build.
 
 ### Fixed

@@ -32,4 +32,4 @@
 ## Errors and logging
 
 - Map every API error to a message a user can act on. Show the request ID for unexpected ones.
-- No `console.log`. Never log tokens, positions, search text or Google content.
+- No `console.log`. Never log tokens, positions, search text, or names of places and stops.

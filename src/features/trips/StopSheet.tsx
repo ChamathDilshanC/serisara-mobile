@@ -3,7 +3,7 @@
  * @description Changes one stop: own name, time spent there, position in the list, removal.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/trips/StopSheet
  */
 import { View } from 'react-native';
@@ -44,7 +44,6 @@ export function StopSheet({ stopKey, onClose }: StopSheetProps) {
         <TextField
           label={t('trip.ownName')}
           hint={t('trip.ownNameHint')}
-          // Starts empty on purpose: the place's name can belong to Google.
           value={stop.label ?? ''}
           maxLength={MAX_LABEL_LENGTH}
           onChangeText={(text) => changeStop(stop.key, { label: text.trimStart() || null })}

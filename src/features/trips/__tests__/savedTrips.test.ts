@@ -12,7 +12,7 @@ import { startSession } from '@/stores/session';
 import { type DraftStop, toDraftStops } from '@/stores/tripDraft';
 import { readDevice, resetDevice, signInToEmptyAccount, TEST_USER } from '@/testing';
 
-import { deleteTrip, listTrips, pullTrips, saveTrip, tripHandlers } from '../savedTrips';
+import { deleteTrip, listTrips, pullTrips, saveTrip, toNewStop, tripHandlers } from '../savedTrips';
 
 const favorite = { send: async () => undefined };
 const push = () => pushOutbox(TEST_USER, { ...tripHandlers, favorite });
@@ -23,20 +23,17 @@ const ELLA: DraftStop[] = toDraftStops([
     name: 'Ella Rock',
     position: { lat: 6.857, lng: 81.047 },
     placeId: '00000000-0000-4000-8000-000000000002',
-    googlePlaceId: null,
   },
   {
-    name: 'GOOGLE-NAME',
-    position: { lat: 7.123456, lng: 80.654321 },
+    name: 'Kandy',
+    position: { lat: 7.291, lng: 80.636 },
     placeId: null,
-    googlePlaceId: 'mock-kandy',
     dwellMinutes: 30,
   },
   {
     name: 'My location',
     position: { lat: 6.9, lng: 79.9 },
     placeId: null,
-    googlePlaceId: null,
   },
 ]);
 const trip = (title = 'Hills', stops = ELLA) => ({ title, travelMode: 'DRIVE' as const, stops });
@@ -53,18 +50,44 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-test('no content from Google reaches the device, only the place ID', async () => {
+test('a found place is saved with its name and position', async () => {
   await saveTrip(TEST_USER, null, trip());
-  const before = await readDevice();
+  const expected = [
+    { label: null, placeName: 'Ella Rock', placeId: ELLA[0]?.placeId },
+    { label: 'Kandy', placeName: null, placeId: null, position: { lat: 7.291, lng: 80.636 } },
+    { label: 'My location', position: { lat: 6.9, lng: 79.9 } },
+  ];
+  expect((await listTrips(TEST_USER))[0]?.stops).toMatchObject(expected);
   await push();
   await pullTrips(TEST_USER);
-  for (const stored of [before, await readDevice()]) {
-    expect(stored).not.toContain('GOOGLE-NAME');
-    expect(stored).not.toContain('7.123456');
-    expect(stored).not.toContain('80.654321');
-    expect(stored).toContain('mock-kandy');
-    expect(stored).toContain('My location');
-  }
+  const [pulled] = await listTrips(TEST_USER);
+  expect(pulled?.stops).toMatchObject(expected);
+  expect(pulled?.stops.map((stop) => toNewStop(stop).name)).toEqual(ELLA.map(({ name }) => name));
+});
+
+test('a name that is too long for the API is cut', async () => {
+  const [, found] = ELLA;
+  if (!found) throw new Error('No stop');
+  await saveTrip(TEST_USER, null, trip('Long', [{ ...found, name: 'x'.repeat(300) }]));
+  expect((await listTrips(TEST_USER))[0]?.stops[0]?.label).toHaveLength(200);
+});
+
+test('a stop without any name shows its position', () => {
+  const position = { lat: 6.857, lng: 81.047 };
+  const saved = { label: null, placeName: null, placeId: null, position, dwellMinutes: 0 };
+  expect(toNewStop(saved).name).toBe('6.8570, 81.0470');
+});
+
+test('stops of a test version without a position are left out', async () => {
+  const id = await saveTrip(TEST_USER, null, trip());
+  const old = JSON.stringify([
+    { label: null, placeId: null, placeName: null, googlePlaceId: 'x', position: null },
+    { label: 'Home', placeId: null, placeName: null, position: { lat: 6.9, lng: 79.9 } },
+  ]);
+  await transaction((database) =>
+    database.runAsync('update trips set stops = ? where id = ?', [old, id]),
+  );
+  expect((await listTrips(TEST_USER))[0]?.stops).toMatchObject([{ label: 'Home' }]);
 });
 
 test('a saved position is not taken for the current one', async () => {
@@ -78,23 +101,6 @@ test('a saved position is not taken for the current one', async () => {
     position: { lat: 6.9, lng: 79.9 },
   });
   expect(await readDevice()).not.toContain('isUserPosition');
-});
-
-test('positions from Google that the server returns are not stored either', async () => {
-  const created = await api.POST('/v1/trips', {
-    body: {
-      title: 'Elsewhere',
-      travel_mode: 'DRIVE',
-      is_public: false,
-      stops: [{ google_place_id: 'mock-kandy', lat: 7.123456, lng: 80.6, dwell_minutes: 0 }],
-    },
-  });
-  expect(created.data?.stops[0]?.lat).toBe(7.123456);
-  await pullTrips(TEST_USER);
-  expect(await listTrips(TEST_USER)).toMatchObject([
-    { title: 'Elsewhere', stops: [{ position: null, googlePlaceId: 'mock-kandy' }] },
-  ]);
-  expect(await readDevice()).not.toContain('7.123456');
 });
 
 test('a trip is waiting until it is sent', async () => {

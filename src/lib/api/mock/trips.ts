@@ -3,7 +3,7 @@
  * @description Trips of mock mode. They live in memory and are gone after a restart.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/api/mock/trips
  */
 import { storage } from '@/lib/storage';
@@ -54,10 +54,8 @@ function toStops(inputs: Schemas['TripStopInput'][]): Schemas['TripStop'][] {
       position,
       label: input.label ?? null,
       place_name: curated?.name ?? null,
-      lat: curated?.lat ?? input.lat ?? null,
-      lng: curated?.lng ?? input.lng ?? null,
-      coords_source: curated ? 'serisara' : input.google_place_id ? 'google' : 'user',
-      google_place_id: input.google_place_id ?? null,
+      lat: curated?.lat ?? input.lat ?? 0,
+      lng: curated?.lng ?? input.lng ?? 0,
       place_id: input.place_id ?? null,
       dwell_minutes: input.dwell_minutes,
     };

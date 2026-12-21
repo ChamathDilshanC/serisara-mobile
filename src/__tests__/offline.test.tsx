@@ -3,7 +3,7 @@
  * @description Saving and the time without a connection, through the screens.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/offline
  */
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -35,13 +35,11 @@ const ELLA_ROCK = {
   name: 'Ella Rock',
   position: { lat: 6.857, lng: 81.047 },
   placeId: '00000000-0000-4000-8000-000000000002',
-  googlePlaceId: null,
 };
 const KANDY = {
   name: 'Kandy',
   position: { lat: 7.2906, lng: 80.6337 },
   placeId: null,
-  googlePlaceId: 'mock-kandy',
 };
 const plan = () => {
   const { addStop } = useTripDraft.getState();
@@ -73,9 +71,8 @@ test('a trip is saved, opened, changed and deleted', async () => {
   expect(useTripDraft.getState().stops).toEqual([]);
 
   await press(/^Hills/);
-  // Google's name is requested again, with the credit.
   expect(await screen.findByText('Kandy')).toBeOnTheScreen();
-  expect(screen.getByText('Google Maps')).toBeOnTheScreen();
+  expect(screen.getByRole('link', { name: '© OpenStreetMap contributors' })).toBeOnTheScreen();
   expect(screen.getByText(/Saved in your account/)).toBeOnTheScreen();
 
   await press('Change trip');
@@ -120,15 +117,13 @@ test('a trip made without a connection waits and is uploaded later', async () =>
   expect(await screen.findByText(/^No connection\. Saved trips/)).toBeOnTheScreen();
   await saveTrip('Offline');
   await press(/^Offline, .*Waiting to be uploaded$/);
-  expect(await screen.findByText('Place from Google Maps')).toBeOnTheScreen();
-  expect(await screen.findByText(/need a connection/)).toBeOnTheScreen();
-  expect(screen.getByRole('button', { name: 'Show route' })).toBeDisabled();
+  // Everything about the stops is on the device.
+  expect(await screen.findByText('Kandy')).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Change trip' })).toBeEnabled();
 
   await goOnline();
   expect(await screen.findByText(/Saved in your account/)).toBeOnTheScreen();
   expect(screen.queryByText(/^No connection\./)).toBeNull();
-  await press('Try again');
-  expect(await screen.findByText('Kandy')).toBeOnTheScreen();
 });
 
 test('signing out with waiting changes asks first', async () => {
@@ -201,7 +196,7 @@ describe('guests', () => {
     expect(screen).toHavePathname('/route');
   });
 
-  test('find our places and an invitation instead of suggestions from Google', async () => {
+  test('find our places and an invitation instead of other suggestions', async () => {
     const get = jest.spyOn(api, 'GET');
     await open('/search');
     await userEvent.type(await screen.findByLabelText('Search places'), 'kan');

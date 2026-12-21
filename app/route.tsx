@@ -13,7 +13,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ApiErrorState } from '@/components/ApiErrorState';
-import { GoogleMapsCredit } from '@/components/GoogleMapsCredit';
+import { MapCredit } from '@/components/MapCredit';
 import {
   BackIcon,
   IconCircleButton,
@@ -79,7 +79,7 @@ export default function RouteScreen() {
               <SectionHeader title={t('route.stops')} />
               <RouteTimeline route={route} departure={data.departure_time} stops={stops} />
             </View>
-            <GoogleMapsCredit />
+            <MapCredit />
             {request.isDraft && isReordered ? (
               <PrimaryButton
                 variant="secondary"

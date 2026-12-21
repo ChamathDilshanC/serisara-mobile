@@ -1,10 +1,10 @@
 /**
  * @file database.ts
- * @description The SQLite database of the app. It holds our own content and what the user wrote,
- *   never content from Google.
+ * @description The SQLite database of the app. It holds our own content, and the trips and
+ *   places that the user saved.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/offline/database
  */
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';

@@ -1,7 +1,6 @@
 /**
  * @file tripDraft.ts
- * @description The trip that is being planned. In memory only, because it can hold names and
- *   positions from Google, which must not be stored.
+ * @description The trip that is being planned. In memory only until the user saves it.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-21
@@ -22,20 +21,19 @@ export const MIN_STOPS_FOR_ORDER = 4;
 export interface DraftStop {
   /** Identifies the stop in the list. The same place can be visited twice. */
   key: string;
-  /** Shown to the user. Can come from Google, so it is never sent or stored as a label. */
+  /** Name of the place, or our own word for the user's position. */
   name: string;
   /** The user's own name for the stop, if they typed one. */
   label: string | null;
   position: Position;
-  /** Our own place. */
+  /** Null unless it is one of our own places. */
   placeId: string | null;
-  googlePlaceId: string | null;
   /** True for the user's position, taken just now. Never saved, because people move on. */
   isUserPosition?: boolean;
   dwellMinutes: number;
 }
 
-export type NewStop = Pick<DraftStop, 'name' | 'position' | 'placeId' | 'googlePlaceId'> &
+export type NewStop = Pick<DraftStop, 'name' | 'position' | 'placeId'> &
   Partial<Pick<DraftStop, 'label' | 'dwellMinutes' | 'isUserPosition'>>;
 
 interface LoadedTrip {
@@ -113,6 +111,14 @@ export const useTripDraft = create<TripDraft>()((set) => ({
   unlink: () => set({ tripId: null }),
   clear: () => set({ ...EMPTY, stops: [] }),
 }));
+
+type Spot = Pick<DraftStop, 'placeId' | 'position'>;
+
+/** True if both are the same place of ours, or lie at the same point. */
+export const isSamePlace = (a: Spot, b: Spot) =>
+  a.placeId || b.placeId
+    ? a.placeId === b.placeId
+    : a.position.lat === b.position.lat && a.position.lng === b.position.lng;
 
 /** What the user calls the stop, or its own name. */
 export const nameOf = (stop: Pick<DraftStop, 'label' | 'name'>) => stop.label ?? stop.name;

@@ -6,7 +6,7 @@
  * @lastModified 2026-12-21
  * @module __tests__/place
  */
-import { screen, userEvent, waitFor } from '@testing-library/react-native';
+import { screen, userEvent } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { renderRouter } from 'expo-router/testing-library';
 import { Linking } from 'react-native';
@@ -72,14 +72,14 @@ test('can be added to the trip once', async () => {
   await open(`/places/${ID}`);
   await press('button', 'Add to trip');
   expect(useTripDraft.getState().stops).toMatchObject([
-    { name: 'Diyaluma Falls', placeId: ID, googlePlaceId: null, dwellMinutes: 180 },
+    { name: 'Diyaluma Falls', placeId: ID, dwellMinutes: 180 },
   ]);
   await press('button', 'Open trip');
   expect(screen).toHavePathname('/trip');
 });
 
 test('a full trip says so', async () => {
-  const stop = { name: 'x', position: { lat: 7, lng: 80 }, placeId: 'x', googlePlaceId: null };
+  const stop = { name: 'x', position: { lat: 7, lng: 80 }, placeId: 'x' };
   for (let index = 0; index < MAX_STOPS; index += 1) useTripDraft.getState().addStop(stop);
   await open(`/places/${ID}`);
   expect(await screen.findByText(/which is the maximum/)).toBeOnTheScreen();
@@ -93,39 +93,36 @@ test('an unknown place explains itself and leads back', async () => {
   expect(screen).toHavePathname('/');
 });
 
-describe('a place from Google', () => {
-  test('is credited, and carries the session of the search', async () => {
+describe('a place of the map provider', () => {
+  test('opened by a link it is requested, and shown with the credits', async () => {
     const get = jest.spyOn(api, 'GET');
-    await open('/places/google/mock-kandy?session=s1');
+    await open('/places/found/mock-kandy');
     expect(await screen.findByRole('header', { name: 'Kandy' })).toBeOnTheScreen();
-    expect(screen.getByText('Google Maps')).toBeOnTheScreen();
+    expect(screen.getByRole('link', { name: 'Powered by Geoapify' })).toBeOnTheScreen();
+    expect(screen.getByRole('link', { name: '© OpenStreetMap contributors' })).toBeOnTheScreen();
     expect(get).toHaveBeenCalledWith(
-      '/v1/places/{google_place_id}',
+      '/v1/places/{provider_place_id}',
       expect.objectContaining({
-        params: {
-          path: { google_place_id: 'mock-kandy' },
-          query: { language: 'en', session_token: 's1' },
-        },
+        params: { path: { provider_place_id: 'mock-kandy' }, query: { language: 'en' } },
       }),
     );
   });
 
   test('opens directions with the position and not the place ID', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
-    await open('/places/google/mock-kandy');
+    await open('/places/found/mock-kandy');
     await press('button', 'Directions');
     const url = new URL(openURL.mock.calls[0]?.[0] ?? '');
     expect(url.searchParams.get('destination')).toBe('7.291,80.636');
     expect(url.href).not.toContain('mock-kandy');
   });
 
-  test('is added with its ID', async () => {
-    await open('/places/google/mock-kandy');
+  test('is added once, with its name and position', async () => {
+    await open('/places/found/mock-kandy');
     await press('button', 'Add to trip');
-    await waitFor(() =>
-      expect(useTripDraft.getState().stops).toMatchObject([
-        { placeId: null, googlePlaceId: 'mock-kandy' },
-      ]),
-    );
+    expect(await screen.findByRole('button', { name: 'Open trip' })).toBeOnTheScreen();
+    expect(useTripDraft.getState().stops).toMatchObject([
+      { name: 'Kandy', placeId: null, position: { lat: 7.291, lng: 80.636 } },
+    ]);
   });
 });

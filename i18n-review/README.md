@@ -41,7 +41,7 @@ Please change only the columns `..._suggested` and `reviewer_notes`. Do not move
    | Wrong | `{{ඊමේල්}} වෙත යවන ලදී` |
 
    In the second file, the same is true for `<LEGAL_NAME>` and other words in `< >`, for addresses such as `(https://...)`, and for `**`.
-2. **Keep names:** Serisara, Google, Google Maps, Waze.
+2. **Keep names:** Serisara, Google, Google Maps, Waze, Geoapify, OpenStreetMap.
 3. **Write as you speak to a polite stranger.** Short and clear is better than formal. Use words that people know from other apps, even if they come from English.
 
 Please use the same word for the same thing everywhere. These words come up often:

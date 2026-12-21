@@ -4,7 +4,7 @@
  *   tips and texts are made up.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/api/mock/places
  */
 import type { Schemas } from '../client';
@@ -150,7 +150,16 @@ export const REGIONS: Schemas['OfflineRegion'][] = [
   },
 ];
 
-/** Stand-ins for Google's answers. The texts are our own; nothing was copied from Google. */
+/** Sinhala names of some places, by ID. The real API searches them too. */
+export const SINHALA_NAMES: Partial<Record<string, string>> = {
+  '00000000-0000-4000-8000-000000000001': 'දියලුම ඇල්ල',
+  '00000000-0000-4000-8000-000000000002': 'ඇල්ල ගල',
+  '00000000-0000-4000-8000-000000000003': 'උණවටුන වෙරළ',
+  '00000000-0000-4000-8000-000000000004': 'ශ්‍රී දළදා මාළිගාව',
+  '00000000-0000-4000-8000-000000000005': 'පිදුරංගල',
+};
+
+/** Stand-ins for the answers of the map provider. */
 export const TOWNS: Schemas['PlaceDetails'][] = (
   [
     ['colombo', 'Colombo Fort', 'Colombo', 6.934, 79.85],
@@ -165,11 +174,10 @@ export const TOWNS: Schemas['PlaceDetails'][] = (
     ['trincomalee', 'Trincomalee', 'Eastern Province', 8.587, 81.215],
   ] as const
 ).map(([id, name, address, lat, lng]) => ({
-  google_place_id: `mock-${id}`,
+  provider_place_id: `mock-${id}`,
   name,
   address,
   lat,
   lng,
   types: ['locality'],
-  maps_url: null,
 }));

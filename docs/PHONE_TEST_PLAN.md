@@ -63,7 +63,7 @@ A `development` build must be repeated only after a change of `app.config.ts`, `
 
 Write **Pass**, **Fail** or **–** (not applicable) into the last columns. "Mock" is the `preview` build, "Live" the `development` build.
 
-- **G** needs a real Google key in the backend when tested live. **These calls count towards your bill**, so set the quotas first.
+- **G** needs a Geoapify key in the backend when tested live. The free plan has 3,000 credits a day and no bill; a search costs 1 and a route about 1 per stop.
 
 Phone and Android version: ________  App version (Profile, About): ________  Date: ________
 
@@ -88,7 +88,9 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | 13 | Tap the heart on two places, open Saved | Both are listed. A second tap on a heart removes the place | | |
 | 14 | Open a place, tap Overview, Details and Tips | Texts and facts are there, or a sentence says that there are none. The back button and the back gesture work | | |
 | | **Search** | | | |
-| 15 | Search for "Ella" | Places of Serisara. With **G** also "More places" from Google, with the Google Maps credit | | |
+| 15 | Search for "Ella" | Places of Serisara. Below them "More places" (**G**), with the links "Powered by Geoapify" and "© OpenStreetMap contributors" | | |
+| 15a | Search for "ඇල්ල" and for "மகாநுவர" | The first finds places of Serisara. If nothing at all is found, the text suggests the English name | | |
+| 15b | Tap one of "More places" (**G**), add it to the trip, save the trip and open it in flight mode | Its name is there. "Show route" explains that there is no connection | | |
 | 16 | Open the filters, choose a category and a distance, "Show places" | Only matching places. Reset shows all again | | |
 | | **Trip and route** | | | |
 | 17 | Trips, "Plan a trip": add at least 3 stops | Numbered, first "Start", last "Destination" | | |

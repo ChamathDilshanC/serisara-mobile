@@ -46,9 +46,11 @@ TAKE IT WITH YOU
 • Saved trips and places on all your devices
 • English, Sinhala and Tamil
 
-Serisara is free. It has no advertisements and no purchases. You can look around without an account. Google search, routes, offline guides and saving need a free account with your email address.
+Serisara is free. It has no advertisements and no purchases. You can look around without an account. Searching all of Sri Lanka, routes, offline guides and saving need a free account with your email address.
 
 Routes need an internet connection. Travel times are estimates without live traffic. Please follow road signs and local rules, and do not use the app while driving.
+
+Places and routes: Geoapify, © OpenStreetMap contributors.
 ```
 
 The Sinhala and Tamil versions are written after the native review of the app's own texts, so that both use the same words.
@@ -69,14 +71,14 @@ Draft from the [privacy policy](https://github.com/ChamathDilshanC/serisara-back
 | Name | Yes | Optional | App functionality | Typed by the user, or from Google sign-in, which also sends a profile picture |
 | User IDs | Yes | Optional | Account management, app functionality | Account number |
 | Precise location | Yes | Optional | App functionality | The position is rounded to about 100 metres. Google Play calls every area below 3 square kilometres precise |
-| Approximate location | Yes | Optional | App functionality | About 1 kilometre for search suggestions |
-| In-app search history | Yes, processed for the moment only | Optional | App functionality | Words go to Google through our server and are not stored there. Recent searches stay on the phone |
+| Approximate location | Yes | Optional | App functionality | About 11 kilometres for search suggestions |
+| In-app search history | Yes, processed for the moment only | Optional | App functionality | Words go to Geoapify through our server. The answers are kept for up to 7 days, without the account. Recent searches stay on the phone |
 | App interactions | Yes | Optional | App functionality, fraud prevention and security | Number, kind and time of map requests, for the daily limits |
 | Other user-generated content | Yes | Optional | App functionality | Names of trips and stops |
 | Other actions | Yes | Optional | App functionality | Saved places |
 | Crash logs, diagnostics, device or other IDs | No | – | – | The app contains no map and no other library that sends them. This changes once the keys of Sentry or PostHog are set |
 
-- **Shared data:** Supabase, Vercel and Upstash process data for us, which the form does not call sharing. Whether the data that goes to Google Maps counts as sharing is an **Open Question** for the owner; the careful answer is yes for location and search words. Links open Google Maps or Waze only after a tap and carry the coordinates of the stops.
+- **Shared data:** Supabase, Vercel, Upstash and Geoapify process data for us, which the form does not call sharing. Geoapify gets search words, a rough area and the stops of a route, but not who asks. Whether it counts as such a service is an **Open Question** for the owner; the careful answer is to declare location and search words as shared. Links open Google Maps or Waze only after a tap and carry the coordinates of the stops.
 - **Change the answers** before a key for Sentry or PostHog is set, before push notifications, and before reviews or photos can be added in the app.
 
 ## App Store: privacy labels

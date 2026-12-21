@@ -3,5 +3,5 @@ export { StopSheet } from './StopSheet';
 export { TravelModeChips } from './TravelModeChips';
 export { SavedTripList } from './SavedTripList';
 export { SaveTripSheet } from './SaveTripSheet';
-export { pullTrips, tripHandlers } from './savedTrips';
-export { useDeleteTrip, useSavedTrips, useTripStops } from './useSavedTrips';
+export { pullTrips, toNewStop, tripHandlers } from './savedTrips';
+export { useDeleteTrip, useSavedTrips } from './useSavedTrips';

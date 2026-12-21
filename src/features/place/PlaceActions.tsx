@@ -14,7 +14,7 @@ import { useTranslation } from '@/lib/i18n';
 import { useUserPosition } from '@/lib/location';
 import { googleMapsUrl } from '@/lib/navigation';
 import { useRouteRequest } from '@/stores/routeRequest';
-import { MAX_STOPS, type NewStop, useTripDraft } from '@/stores/tripDraft';
+import { isSamePlace, MAX_STOPS, type NewStop, useTripDraft } from '@/stores/tripDraft';
 
 export function PlaceActions({ stop }: { stop: NewStop }) {
   const { t } = useTranslation();
@@ -23,11 +23,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
   const setRequest = useRouteRequest((state) => state.setRequest);
   const isFull = useTripDraft(({ stops }) => stops.length >= MAX_STOPS);
   const addStop = useTripDraft((state) => state.addStop);
-  const isInTrip = useTripDraft(({ stops }) =>
-    stops.some(
-      (other) => other.placeId === stop.placeId && other.googlePlaceId === stop.googlePlaceId,
-    ),
-  );
+  const isInTrip = useTripDraft(({ stops }) => stops.some((other) => isSamePlace(other, stop)));
 
   const showDirections = async () => {
     const from = position ?? (await ask());
@@ -39,7 +35,6 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
     const here = {
       name: t('trip.myLocation'),
       placeId: null,
-      googlePlaceId: null,
       position: from,
       isUserPosition: true,
     };

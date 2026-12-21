@@ -76,8 +76,6 @@ const SCREENS: Record<string, Rule[]> = {
     ['trips.pending', 'State of a trip: it is on the phone, but not on the server yet'],
     ['trips.refused', 'State of a trip: the server did not accept it'],
     ['trips.synced', 'State of a trip: it is on the server'],
-    ['trips.googleStop', 'Shown for a stop whose name we may not store'],
-    ['trips.needsConnection', 'Note on a saved trip without a connection'],
     ['trips.deleteTitle', 'Question before deleting'],
     ['trips.deleteText', 'Below the question'],
     ['trips.replaceTitle', 'Question before another trip replaces the one that is being planned'],
@@ -116,13 +114,13 @@ const SCREENS: Record<string, Rule[]> = {
     ['place.addToTrip', BUTTON],
     ['place.openTrip', BUTTON],
     ['place.directions', 'Button that shows the way to the place'],
-    ['place.openInGoogleMaps', 'Button. Keep the name "Google Maps"'],
   ],
   'Search (search.png)': [
     ['search.', 'Heading above a list'],
     ['search.clearRecent', 'Link that empties the list of recent searches', 20],
     ['search.ours', 'Heading above our own places. Keep the name "Serisara"'],
     ['search.nothing', 'Shown if nothing was found'],
+    ['search.nothing.tryEnglish', 'Shown if a search in Sinhala or Tamil found nothing'],
     ['search.guest.', 'Shown to people who are not signed in'],
   ],
   'Filters (filters.png)': [

@@ -39,7 +39,6 @@ test.each([
   ['ink on white', rgb(colors.ink), WHITE],
   ['muted on white', rgb(colors.muted), WHITE],
   ['muted on a soft surface', rgb(colors.muted), rgb(colors['surface-soft'])],
-  ['credit of Google on white', rgb(colors.google), WHITE],
   ['white on the main button', WHITE, rgb(colors['ink-strong'])],
   ['errors on white', rgb(colors.danger), WHITE],
   ['white on the button that deletes', WHITE, rgb(colors.danger)],

@@ -93,8 +93,6 @@
     "pending": "Waiting to be uploaded",
     "refused": "Only on this device. Please save it again.",
     "synced": "Saved in your account",
-    "googleStop": "Place from Google Maps",
-    "needsConnection": "Some stops come from Google Maps. Their names and positions need a connection.",
     "edit": "Change trip",
     "delete": "Delete trip",
     "deleteTitle": "Delete this trip?",
@@ -193,8 +191,7 @@
     "addToTrip": "Add to trip",
     "openTrip": "Open trip",
     "tripFull": "The trip has 10 stops, which is the maximum.",
-    "directions": "Directions",
-    "openInGoogleMaps": "Open in Google Maps"
+    "directions": "Directions"
   },
   "search": {
     "recent": "Recent searches",
@@ -204,7 +201,8 @@
     "allPlaces": "Places to explore",
     "nothing": {
       "title": "Nothing found",
-      "text": "Check the spelling or try a nearby town."
+      "text": "Check the spelling or try a nearby town.",
+      "tryEnglish": "Try the English name, for example \"Kandy\"."
     },
     "nothingFiltered": {
       "text": "Try another category or a larger distance."

@@ -1,10 +1,10 @@
 /**
  * @file query.ts
- * @description TanStack Query settings. The cache lives in memory only, because it can hold
- *   Google content, which must not be stored.
+ * @description TanStack Query settings. The cache lives in memory only; what has to
+ *   survive a restart is in the database.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/query
  */
 import {

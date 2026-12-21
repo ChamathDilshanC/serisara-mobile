@@ -38,7 +38,6 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 | `danger` | `#C62828` | Error texts, button that deletes the account | 5.6 on white, and white on it |
 | `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
-| `google` | `#5E5E5E` | The credit "Google Maps", fixed by Google | 6.5 on white |
 
 **Changed from the reference on purpose:** its grey text (`#888888` on white, 3.5) and inactive chips (`#C4C4C4` on `#FBFBFB`, 1.7) are too faint to read for many people. The accent red (`#FF4A4A`) is darker here for the same reason.
 
@@ -114,6 +113,7 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 - Colour is never the only signal.
 - Drag to reorder always has "move up" and "move down" as an alternative.
 - A route is text: stops, times and distances. The map is in Google Maps or Waze.
+- Places and routes of the map provider carry `MapCredit`: two underlined links in `muted`, each at least 44 high, not translated.
 - Travel times always carry the label "Estimate without live traffic".
 - Names wrap instead of being cut off, and a section's action moves to its own line if both do not fit. Tamil words are up to twice as long as English ones.
 - Errors and a lost connection are read aloud when they appear.

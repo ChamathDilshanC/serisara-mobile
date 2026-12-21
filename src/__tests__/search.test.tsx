@@ -3,14 +3,14 @@
  * @description The search screen inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/search
  */
 import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
+import { Linking } from 'react-native';
 
 import { api, ApiError } from '@/lib/api';
-import { storage } from '@/lib/storage';
 import { useRecents } from '@/features/search';
 import { useFilters } from '@/stores/filters';
 import { signInForTest } from '@/testing';
@@ -43,35 +43,99 @@ test('an empty search lists our places', async () => {
   expect(screen.queryByText(/km/)).toBeNull();
 });
 
-test('typing finds our places and places from Google, with the credit', async () => {
+test('typing finds our places and others, with the credits', async () => {
+  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
   await open();
   await type('kan');
   expect(await screen.findByRole('button', { name: 'Kandy, Central Province' })).toBeOnTheScreen();
-  expect(screen.getByText('Google Maps')).toBeOnTheScreen();
+  await press('link', 'Powered by Geoapify');
+  await press('link', '© OpenStreetMap contributors');
+  expect(openURL.mock.calls).toEqual([
+    ['https://www.geoapify.com/'],
+    ['https://www.openstreetmap.org/copyright'],
+  ]);
   await type('hant');
   expect(await screen.findByRole('button', { name: /^Hanthana Range/ })).toBeOnTheScreen();
   expect(screen.queryByRole('button', { name: /^Temple/ })).toBeNull();
 });
 
-test('waits for a pause in typing and uses one session until a place is chosen', async () => {
+test('our places from the whole island come first, each once', async () => {
+  await open();
+  await type('gal');
+  await screen.findByRole('button', { name: 'Galle, Southern Province' });
+  // Galle Fort is more than 50 km from Kandy, so only the search by name knows it.
+  const labels = screen.getAllByRole('button').map((button) => button.props.accessibilityLabel);
+  expect(labels.filter((label) => /^Galle/.test(label))).toEqual([
+    'Galle Fort, Galle',
+    'Galle, Southern Province',
+  ]);
+  await press('button', 'Galle Fort, Galle');
+  expect(useRecents.getState().items).toMatchObject([{ type: 'place', name: 'Galle Fort' }]);
+
+  await press('button', 'Back');
+  await type('hanthana');
+  await waitFor(() => expect(screen.queryByText('Galle, Southern Province')).toBeNull());
+  expect(await screen.findAllByRole('button', { name: /^Hanthana Range/ })).toHaveLength(1);
+});
+
+test('filters also apply to our places that are further away', async () => {
+  useFilters.getState().change({ distance: 25 });
+  await open();
+  await type('gal');
+  expect(await screen.findByRole('button', { name: 'Galle, Southern Province' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Galle Fort, Galle' })).toBeNull();
+  await act(async () => useFilters.getState().change({ distance: 50, category: 'viewpoint' }));
+  expect(await screen.findByRole('button', { name: 'Galle Fort, Galle' })).toBeOnTheScreen();
+  await act(async () => useFilters.getState().change({ category: 'beach' }));
+  expect(screen.queryByRole('button', { name: 'Galle Fort, Galle' })).toBeNull();
+});
+
+test('a Sinhala name finds our place', async () => {
+  await open();
+  await type('දළදා මාළිගාව');
+  expect(await screen.findByRole('button', { name: /^Temple of the Tooth/ })).toBeOnTheScreen();
+  expect(screen.queryByText(/English name/)).toBeNull();
+});
+
+test.each([
+  ['මහනුවර', /^Try the English name/],
+  ['கண்டி', /^Try the English name/],
+  ['zzzz', /^Check the spelling/],
+])('nothing found for %s gives the right advice', async (text, advice) => {
+  const get = jest.spyOn(api, 'GET');
+  await open();
+  await type(text);
+  // Not before the answer is there.
+  expect(screen.queryByText('Nothing found')).toBeNull();
+  expect(await screen.findByText(advice)).toBeOnTheScreen();
+  expect(suggestionCalls(get)).toHaveLength(1);
+});
+
+test('asks once after a pause in typing, from three letters on', async () => {
   const get = jest.spyOn(api, 'GET');
   await open();
   for (const text of ['k', 'ka', 'kan']) await type(text);
   await press('button', 'Kandy, Central Province');
-  expect(suggestionCalls(get)).toHaveLength(1);
-  const [first] = suggestionCalls(get);
-  expect(first).toMatchObject({ q: 'kan', language: 'en', lat: 7.291, lng: 80.636 });
-  expect(screen).toHavePathname('/places/google/mock-kandy');
-  expect(screen).toHaveSearchParams({ id: 'mock-kandy', session: first.session_token });
+  expect(suggestionCalls(get)).toEqual([{ q: 'kan', language: 'en', lat: 7.291, lng: 80.636 }]);
 
-  await press('button', 'Back');
-  await type('gal');
-  await screen.findByRole('button', { name: 'Galle, Southern Province' });
-  expect(suggestionCalls(get).at(-1).session_token).not.toBe(first.session_token);
+  // The suggestion holds everything the next screen shows.
+  expect(screen).toHavePathname('/places/found/mock-kandy');
+  expect(await screen.findByRole('header', { name: 'Kandy' })).toBeOnTheScreen();
+  expect(screen.getByText('Central Province')).toBeOnTheScreen();
+  expect(get.mock.calls.map((call: unknown[]) => call[0])).not.toContain(
+    '/v1/places/{provider_place_id}',
+  );
 });
 
-test('remembers our places and the typed words, but nothing from Google', async () => {
-  const write = jest.spyOn(storage, 'setItem');
+test('two letters are not enough for a request', async () => {
+  const get = jest.spyOn(api, 'GET');
+  await open();
+  await type('ka');
+  await act(async () => jest.advanceTimersByTime(1000));
+  expect(suggestionCalls(get)).toEqual([]);
+});
+
+test('remembers our places and the typed words', async () => {
   await open();
   await type('kan');
   await press('button', 'Kandy, Central Province');
@@ -85,10 +149,6 @@ test('remembers our places and the typed words, but nothing from Google', async 
     { type: 'place', id: expect.any(String), name: 'Hanthana Range' },
     { type: 'query', text: 'kan' },
   ]);
-  const written = JSON.stringify(write.mock.calls);
-  expect(written).toContain('Hanthana Range');
-  expect(written).not.toMatch(/mock-kandy|Central Province|"Kandy"/);
-
   await press('button', 'kan');
   expect(screen.getByDisplayValue('kan')).toBeOnTheScreen();
 });

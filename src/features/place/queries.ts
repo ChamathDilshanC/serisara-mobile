@@ -1,12 +1,12 @@
 /**
  * @file queries.ts
- * @description Queries for one place, our own or one from Google.
+ * @description Queries for one place, our own or one that search found elsewhere.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/place/queries
  */
-import { queryOptions, useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { api, ApiError, type Schemas, unwrap } from '@/lib/api';
 import { type Language, useLanguage } from '@/lib/i18n';
@@ -34,30 +34,38 @@ export function usePlace(id: string) {
   });
 }
 
-/**
- * A place from Google. Forgotten as soon as no screen shows it, because Google does not allow
- * its content to be kept.
- *
- * @param sessionToken - Of the search that led here. Google bills both together then.
- */
-export function googlePlaceQuery(id: string, language: Language, sessionToken?: string) {
+type FoundPlace = Schemas['PlaceDetails'];
+
+/** A place that search found outside our own ones. */
+function foundPlaceQuery(id: string, language: Language) {
   return queryOptions({
-    queryKey: ['google-place', id, language],
-    queryFn: ({ signal }) =>
+    queryKey: ['found-place', id, language],
+    queryFn: ({ signal }): Promise<FoundPlace> =>
       unwrap(
-        api.GET('/v1/places/{google_place_id}', {
-          params: {
-            path: { google_place_id: id },
-            query: { language, session_token: sessionToken },
-          },
+        api.GET('/v1/places/{provider_place_id}', {
+          params: { path: { provider_place_id: id }, query: { language } },
           signal,
         }),
       ),
-    gcTime: 0,
+    // Names and positions hardly change, and every request counts towards the daily limit.
+    staleTime: Infinity,
   });
 }
 
-/** See googlePlaceQuery. */
-export function useGooglePlace(id: string, sessionToken?: string) {
-  return useQuery(googlePlaceQuery(id, useLanguage(), sessionToken));
+export function useFoundPlace(id: string) {
+  return useQuery(foundPlaceQuery(id, useLanguage()));
+}
+
+/** Keeps a chosen suggestion, so that its screen needs no request of its own. */
+export function useRememberSuggestion() {
+  const client = useQueryClient();
+  const language = useLanguage();
+  return (suggestion: Schemas['Suggestion']) => {
+    const { main_text: name, secondary_text: address, ...place } = suggestion;
+    client.setQueryData(foundPlaceQuery(place.provider_place_id, language).queryKey, {
+      ...place,
+      name,
+      address,
+    });
+  };
 }
