@@ -131,7 +131,7 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 
 150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists move once or not at all.
 
-Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render.
+Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render. An `Animated.View` takes styles only: in browsers its classes have no effect, so they go on a view inside. ESLint checks this.
 
 ## Accessibility
 

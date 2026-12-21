@@ -8,7 +8,7 @@
  * @module components/ui/Skeleton
  */
 import { useEffect, useState } from 'react';
-import { Animated, Easing, type ViewStyle } from 'react-native';
+import { Animated, Easing, View, type ViewStyle } from 'react-native';
 
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
@@ -43,10 +43,9 @@ export function Skeleton({ className = 'rounded-tile', style }: SkeletonProps) {
     };
   }, [isReduced, opacity]);
   return (
-    <Animated.View
-      aria-hidden
-      style={[style, { opacity }]}
-      className={`bg-surface-strong ${className}`}
-    />
+    <Animated.View aria-hidden style={{ opacity }}>
+      {/* In browsers, classes on the animated view itself have no effect. */}
+      <View className={`bg-surface-strong ${className}`} style={style} />
+    </Animated.View>
   );
 }
