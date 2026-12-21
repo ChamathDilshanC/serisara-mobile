@@ -3,7 +3,7 @@
  * @description The saved trips of the user.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/trips/SavedTripList
  */
 import { useRouter } from 'expo-router';
@@ -11,7 +11,9 @@ import { useCallback } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { EmptyState, ListRow, Skeleton, TripsIcon } from '@/components/ui';
+import { formatMoment } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
+import { isUpcoming } from '@/stores/tripDraft';
 
 import type { SavedTrip } from './savedTrips';
 import { useSavedTrips } from './useSavedTrips';
@@ -29,6 +31,9 @@ export function SavedTripList() {
       const details = [
         t('trips.stops', { stops: item.stops.length }),
         t(`trip.modes.${item.travelMode}`),
+        isUpcoming(item.departAt)
+          ? t('trip.when.starts', { time: formatMoment(item.departAt, t) })
+          : null,
         item.isRefused ? t('trips.refused') : item.isPending ? t('trips.pending') : null,
       ];
       return (

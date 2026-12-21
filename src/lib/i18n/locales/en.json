@@ -355,7 +355,16 @@
     "remove": "Remove stop",
     "ownName": "Your own name for this stop",
     "ownNameHint": "Optional, for example \"Lunch\"",
-    "stayHere": "How long do you stay?"
+    "stayHere": "How long do you stay?",
+    "when": {
+      "title": "Start time",
+      "now": "Now",
+      "day": "Day",
+      "hour": "Hour",
+      "minute": "Minutes",
+      "starts": "Start: {{time}}",
+      "passed": "{{time}} has passed, so the trip starts now."
+    }
   },
   "route": {
     "title": "Route",
@@ -375,7 +384,8 @@
     "navigate": "Navigate to {{name}}",
     "navigateHint": "Google Maps shows the routes to this stop. Choose one and tap Start there.",
     "skip": "Skip this stop",
-    "waze": "Open destination in Waze"
+    "waze": "Open destination in Waze",
+    "noForecast": "There is no forecast for some stops at their arrival time."
   },
   "auth": {
     "signIn": "Sign in",

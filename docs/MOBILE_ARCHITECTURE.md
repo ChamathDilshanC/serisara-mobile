@@ -109,16 +109,19 @@ flowchart LR
 ```mermaid
 flowchart LR
   place["Place screens"] -- "Add to trip" --> draft["Trip draft, in memory"]
-  draft --> planner["Planner: order, stays, vehicle"]
+  draft --> planner["Planner: order, stays, vehicle, start time"]
   planner --> request["Route request, in memory"]
   place -- "Directions" --> request
   request --> screen["Route screen"]
   screen -- "POST /v1/routes/compute" --> api["API"]
+  screen -- "stops with arrival times" --> weather["POST /v1/weather/summaries"]
   screen -- "coordinates" --> links["Google Maps, Waze"]
 ```
 
 - A trip has at most 10 stops including start and destination. The app asks for one route; other routes are shown by Google Maps.
 - A route is requested when its screen opens and when the user taps "Refresh", because every request counts towards the daily limit. Nothing of the answer is stored.
+- **Start time.** A trip starts now, or at a quarter of an hour today or within the next nine days, which is about as far as the forecast goes. All times are those of Sri Lanka, whatever the device says. A chosen time that has passed counts as "now", and the planner says so. It is saved with the trip as `depart_at`, on the device in the column that the third version of the local database adds.
+- **Weather at the stops.** One request asks for the weather at the time each stop is reached, rounded down to a quarter of an hour. A stop without a forecast gets none and a sentence below the list says so. If the request fails, the route is shown without weather. Rain is given in millimetres only where the forecast has single hours, for about two days; later it covers six hours, which would look like too much.
 - The stops reach the route screen through a store, not through route parameters, because parameters end up in links and histories.
 - The API answers with typical speeds, not live traffic. Times are labelled "Estimate without live traffic".
 - The app draws no map and contains no map SDK or key. The screen shows the route as text, and Google Maps or Waze shows the map.

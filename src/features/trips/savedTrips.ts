@@ -29,6 +29,8 @@ export interface SavedTrip {
   id: string;
   title: string;
   travelMode: TravelMode;
+  /** When the trip starts, or null if that is open. It can be in the past. */
+  departAt: string | null;
   stops: SavedStop[];
   /** True while a change waits to be sent. */
   isPending: boolean;
@@ -39,6 +41,8 @@ export interface SavedTrip {
 interface TripBody {
   title: string;
   travel_mode: TravelMode;
+  /** Missing in changes that waited since before trips had a start time. */
+  depart_at?: string | null;
   stops: Schemas['TripStopInput'][];
 }
 
@@ -80,7 +84,7 @@ export function toNewStop({ label, placeName, ...stop }: SavedStop): NewStop {
   return { ...stop, label, name: placeName ?? label ?? `${lat.toFixed(4)}, ${lng.toFixed(4)}` };
 }
 
-const COLUMNS = `id, title, travel_mode, stops, is_refused,
+const COLUMNS = `id, title, travel_mode, depart_at, stops, is_refused,
   exists (select 1 from outbox where outbox.user_id = trips.user_id and target = trips.id)
     as is_pending`;
 
@@ -88,6 +92,7 @@ interface Row {
   id: string;
   title: string;
   travel_mode: TravelMode;
+  depart_at: string | null;
   stops: string;
   is_refused: number;
   is_pending: number;
@@ -97,6 +102,7 @@ const toTrip = (row: Row): SavedTrip => ({
   id: row.id,
   title: row.title,
   travelMode: row.travel_mode,
+  departAt: row.depart_at,
   // Test versions stored places from Google without a position. Nothing can be done with those.
   stops: (JSON.parse(row.stops) as SavedStop[]).filter(({ position }) => position),
   isPending: row.is_pending === 1,
@@ -122,12 +128,13 @@ export async function listTrips(userId: string): Promise<SavedTrip[]> {
 export async function saveTrip(
   userId: string,
   id: string | null,
-  trip: { title: string; travelMode: TravelMode; stops: DraftStop[] },
+  trip: { title: string; travelMode: TravelMode; departAt: string | null; stops: DraftStop[] },
 ): Promise<string> {
   const stops = trip.stops.map(fromDraft);
   const body: TripBody = {
     title: trip.title,
     travel_mode: trip.travelMode,
+    depart_at: trip.departAt,
     stops: stops.map(toInput),
   };
   const target = id ?? randomUUID();
@@ -140,15 +147,17 @@ export async function saveTrip(
       [target],
     );
     await database.runAsync(
-      `insert into trips (id, user_id, title, travel_mode, stops, changed_at)
-       values (?, ?, ?, ?, ?, ?)
+      `insert into trips (id, user_id, title, travel_mode, depart_at, stops, changed_at)
+       values (?, ?, ?, ?, ?, ?, ?)
        on conflict (id) do update set title = excluded.title, travel_mode = excluded.travel_mode,
-         stops = excluded.stops, changed_at = excluded.changed_at, is_refused = 0`,
+         depart_at = excluded.depart_at, stops = excluded.stops, changed_at = excluded.changed_at,
+         is_refused = 0`,
       [
         target,
         userId,
         trip.title,
         trip.travelMode,
+        trip.departAt,
         JSON.stringify(stops),
         new Date().toISOString(),
       ],
@@ -242,10 +251,12 @@ async function store(userId: string, trip: Schemas['Trip']) {
     if (!isSignedIn(userId)) return;
     await database.runAsync(
       `insert into trips
-         (id, user_id, server_id, title, travel_mode, stops, changed_at, server_changed_at)
-       values (?, ?, ?, ?, ?, ?, ?, ?)
+         (id, user_id, server_id, title, travel_mode, depart_at, stops, changed_at,
+          server_changed_at)
+       values (?, ?, ?, ?, ?, ?, ?, ?, ?)
        on conflict (server_id) do update set title = excluded.title,
-         travel_mode = excluded.travel_mode, stops = excluded.stops,
+         travel_mode = excluded.travel_mode, depart_at = excluded.depart_at,
+         stops = excluded.stops,
          changed_at = excluded.changed_at, server_changed_at = excluded.server_changed_at
        -- A change that was made meanwhile wins.
        where not exists (select 1 from outbox where target = trips.id)`,
@@ -255,6 +266,7 @@ async function store(userId: string, trip: Schemas['Trip']) {
         trip.id,
         trip.title,
         trip.travel_mode,
+        trip.depart_at,
         JSON.stringify(trip.stops.map(fromServer)),
         trip.updated_at,
         trip.updated_at,

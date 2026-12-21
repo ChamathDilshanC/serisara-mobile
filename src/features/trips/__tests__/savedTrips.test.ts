@@ -36,7 +36,12 @@ const ELLA: DraftStop[] = toDraftStops([
     placeId: null,
   },
 ]);
-const trip = (title = 'Hills', stops = ELLA) => ({ title, travelMode: 'DRIVE' as const, stops });
+const trip = (title = 'Hills', stops = ELLA, departAt: string | null = null) => ({
+  title,
+  travelMode: 'DRIVE' as const,
+  departAt,
+  stops,
+});
 
 let stop: () => void;
 beforeEach(async () => {
@@ -109,6 +114,27 @@ test('a trip is waiting until it is sent', async () => {
   await push();
   expect(await listTrips(TEST_USER)).toMatchObject([{ isPending: false, isRefused: false }]);
   expect(await serverTrips()).toMatchObject([{ title: 'Hills', stop_count: 3 }]);
+});
+
+test('the start time is saved, sent and taken away again', async () => {
+  const start = '2026-12-24T02:30:00.000Z';
+  const id = await saveTrip(TEST_USER, null, trip('Early', ELLA, start));
+  expect(await listTrips(TEST_USER)).toMatchObject([{ departAt: start }]);
+  await push();
+  expect(await serverTrips()).toMatchObject([{ depart_at: start }]);
+
+  const [saved] = await serverTrips();
+  const later = '2026-12-25T02:30:00.000Z';
+  await api.PATCH('/v1/trips/{trip_id}', {
+    params: { path: { trip_id: saved?.id ?? '' } },
+    body: { depart_at: later },
+  });
+  await pullTrips(TEST_USER);
+  expect(await listTrips(TEST_USER)).toMatchObject([{ departAt: later }]);
+
+  await saveTrip(TEST_USER, id, trip('Early'));
+  await push();
+  expect(await serverTrips()).toMatchObject([{ depart_at: null }]);
 });
 
 test('a lost answer does not create the trip twice', async () => {

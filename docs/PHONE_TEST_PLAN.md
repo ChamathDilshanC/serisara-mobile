@@ -110,13 +110,17 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | 18 | Hold the handle of a stop and drag it | It follows the finger and stays at the new position | | |
 | 19 | Tap a stop, set a stay of 1 h, then switch on "Best order" | The stay is shown. Start and destination stay where they are | | |
 | 20 | Tap "Show route" (**G**) | Time and distance with "Estimate without live traffic", and below them the arrival times with the stay added. There is no map in the app | | |
+| 20a | Look at the stops of that route (**G**) | Each shows the weather at its arrival time. Below them "MET Norway" and "CC BY 4.0" | | |
+| 20b | Go back, tap "Start time", choose a day, an hour and minutes, then "Show route" (**G**) | The first stop has the chosen day and time, the others follow. The weather is that of this day | | |
+| 20c | Tap "Start time" and "Today" | Hours that have passed are pale and cannot be tapped | | |
+| 20d | Choose the last day of the list and 23:45, then "Show route" (**G**) | Every stop has its weather, or a sentence says that some have no forecast. Write down which | | |
 | 21 | Tap "Navigate to …" | Google Maps shows a preview from where you are, with more than one route if there are any. Tap a grey route, then Start | | |
 | 21a | Go back to Serisara and tap the button again | It names the following stop. The arrow beside it skips a stop | | |
 | 21b | Trip with 3 stops: "Open in Google Maps" | All stops are there. Write down how many routes it offers. One is expected | | |
 | 21c | iPhone: delete the app of Google Maps and tap "Open in Google Maps" | The browser shows the trip. Without a browser, Apple Maps does (iOS 18.4 or later). If nothing opens, a text says so | | |
 | 22 | Open a place, tap "Directions" (**G**), then "Open in Google Maps" | The route starts at "My location". Google Maps starts where the phone is, and calls it "Your location" | | |
 | 23 | Open the route of a trip with 10 stops in Google Maps, then its parts "Stops 1–5", "Stops 5–9" and "Stops 9–10" | The app of Google Maps has all stops in the same order. Each part starts where the one before ends. Repeat with a motorbike | | |
-| 24 | Save the trip with a name, close the app, open it again | The trip is under Trips with the right number of stops, and its route can be shown again | | |
+| 24 | Save the trip with a name and a start time, close the app, open it again | The trip is under Trips with the right number of stops and its start time, and its route can be shown again | | |
 | | **Without a connection** | | | |
 | 25 | Saved, "Offline guides": download one | Progress, then "On this device" | | |
 | 26 | Switch on airplane mode, close the app and open it again | A line says that there is no connection. The guide, its places and saved trips open | | |

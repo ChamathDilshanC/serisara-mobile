@@ -117,6 +117,13 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 | Fewer than 5 places | Offers a larger distance. The app never enlarges it by itself |
 | `AddToTripSheet` | The planned trip, a new one or a saved one. A planned trip is replaced only after a question |
 
+### Start time and route
+
+| Part | Notes |
+| --- | --- |
+| `StartTimeSheet` | "Now" and the next days as chips, then hours and quarters of an hour as buttons. No wheel and no typing, so it works the same with a finger, a keyboard and a screen reader. Times that have passed cannot be chosen, and the button names the choice |
+| `RouteTimeline` | For each stop the time, the stay and the weather at that time. The day is written only where it changes |
+
 ## States
 
 | State | Rule |
@@ -158,7 +165,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Explore, adding a place to a trip | [explore.png](design/screenshots/explore.png), [add-to-trip.png](design/screenshots/add-to-trip.png) |
 | Weather. The browser shows still icons, the app animated ones | [weather.png](design/screenshots/weather.png) |
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
-| Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |
+| Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png), [start-time.png](design/screenshots/start-time.png) |
 | Route | [route.png](design/screenshots/route.png) |
 | Saved places, trips | [saved.png](design/screenshots/saved.png), [trips.png](design/screenshots/trips.png), [saved-trip.png](design/screenshots/saved-trip.png) |
 | Offline guides, without a connection | [offline-guides.png](design/screenshots/offline-guides.png), [offline.png](design/screenshots/offline.png) |

@@ -25,6 +25,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - The weather on the screen of a place, from MET Norway through our API: now, 24 hours, up to 7 days, rain, wind, humidity, UV index, sunrise and sunset, with animated icons from Meteocons. Needs a new native build because of `lottie-react-native`.
 - The tab Explore: places around the user or a chosen town, within 5 to 50 km, by kind, sorted by distance, best known or hidden gems, with the weather at each place. The last answer stays without a connection.
 - Adding a place from Explore to the planned trip, a new one or a saved one.
+- A start time for trips: now, or a day and time within the next nine days. Arrival times count from it, and it is saved with the trip.
+- The weather at each stop of a route at the time of arrival.
 
 ### Changed
 

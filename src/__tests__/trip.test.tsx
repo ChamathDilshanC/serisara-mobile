@@ -13,7 +13,10 @@ import { Linking } from 'react-native';
 
 import { api, ApiError } from '@/lib/api';
 import { PLACES, TOWNS } from '@/lib/api/mock/places';
+import * as weatherMock from '@/lib/api/mock/weather';
 import { storage } from '@/lib/storage';
+import { formatDate, formatDay, formatMoment } from '@/lib/format';
+import { i18n } from '@/lib/i18n';
 import { useRouteRequest } from '@/stores/routeRequest';
 import { useTripDraft } from '@/stores/tripDraft';
 import { signInForTest } from '@/testing';
@@ -25,6 +28,9 @@ const press = async (role: string, name: string | RegExp) =>
 const CANNOT_OPEN = /^This could not be opened/;
 const linksOf = (openURL: jest.SpyInstance<Promise<void>, [string]>) =>
   openURL.mock.calls.map(([url]) => Object.fromEntries(new URL(url).searchParams));
+/** The bodies that were sent to a path. */
+const sentTo = (post: jest.SpyInstance, path: string) =>
+  post.mock.calls.filter(([url]) => url === path).map(([, { body }]) => body);
 const names = () => useTripDraft.getState().stops.map(({ name }) => name);
 
 function addTown(name: string, dwellMinutes = 0) {
@@ -180,9 +186,9 @@ describe('route', () => {
     // The whole trip, and its only leg.
     expect(await screen.findAllByText(/^\d+ h.* · \d+ km$/)).toHaveLength(2);
     expect(screen.getByText('Estimate without live traffic')).toBeOnTheScreen();
-    expect(screen.getByText(/^Arrive \d\d:\d\d$/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Arrive .*\d\d:\d\d$/)).toBeOnTheScreen();
     expect(screen.getByRole('link', { name: 'Powered by Geoapify' })).toBeOnTheScreen();
-    expect(post).toHaveBeenCalledTimes(1);
+    expect(sentTo(post, '/v1/routes/compute')).toHaveLength(1);
     expect(write).not.toHaveBeenCalled();
   });
 
@@ -326,7 +332,8 @@ describe('route', () => {
     await open('/trip');
     await press('button', 'Show route');
     await press('button', 'Refresh');
-    expect(post).toHaveBeenCalledTimes(2);
+    // Each of these counts towards the daily limit.
+    expect(sentTo(post, '/v1/routes/compute')).toHaveLength(2);
   });
 
   test('explains that no road connects the stops', async () => {
@@ -344,6 +351,109 @@ describe('route', () => {
     await open('/route');
     expect(await screen.findByText(/at least two stops/)).toBeOnTheScreen();
     expect(screen).toHavePathname('/trip');
+  });
+});
+
+describe('start time', () => {
+  const DAY_MS = 24 * 3_600_000;
+  const tomorrow = () => formatDate(Date.now() + DAY_MS);
+  const planTowns = () => ['Colombo Fort', 'Ella'].forEach((town) => addTown(town));
+
+  test('a trip starts now unless somebody chooses a time', async () => {
+    const post = jest.spyOn(api, 'POST');
+    planTowns();
+    await open('/trip');
+    expect(await screen.findByRole('button', { name: 'Start time, Now' })).toBeOnTheScreen();
+    await press('button', 'Show route');
+    await screen.findByText('Estimate without live traffic');
+    expect(sentTo(post, '/v1/routes/compute')).toMatchObject([{ departure_time: 'now' }]);
+  });
+
+  test('the route and the weather count from the chosen time', async () => {
+    const post = jest.spyOn(api, 'POST');
+    planTowns();
+    const date = tomorrow();
+    const start = new Date(`${date}T06:30:00+05:30`).toISOString();
+    await open('/trip');
+    await press('button', 'Start time, Now');
+    await press('radio', formatDay(date, i18n.t));
+    await press('radio', 'Hour 06');
+    await press('radio', 'Minutes 30');
+    await press('button', `Start: ${formatMoment(start, i18n.t)}`);
+    expect(useTripDraft.getState().departAt).toBe(start);
+
+    await press('button', 'Show route');
+    const [first] = await screen.findAllByLabelText(/Colombo Fort, Depart .* 06:30, \d+°, /);
+    expect(first).toBeOnTheScreen();
+    expect(sentTo(post, '/v1/routes/compute')).toMatchObject([{ departure_time: start }]);
+    const [weather] = sentTo(post, '/v1/weather/summaries');
+    const times = weather.points.map(({ time }: { time: string }) => time);
+    expect(times).toContain(start);
+    expect(times).toHaveLength(2);
+    // Sorted by place: Ella lies south of Colombo.
+    expect(Date.parse(times[0])).toBeGreaterThan(Date.parse(start));
+    expect(screen.getByRole('link', { name: 'MET Norway' })).toBeOnTheScreen();
+  });
+
+  test('can go back to now', async () => {
+    planTowns();
+    useTripDraft.getState().setDepartAt(new Date(Date.now() + DAY_MS).toISOString());
+    await open('/trip');
+    await press('button', /^Start time, /);
+    expect(screen.getByRole('radio', { name: /^Hour 08/ })).toBeOnTheScreen();
+    await press('radio', 'Now');
+    expect(screen.queryByRole('radio', { name: /^Hour/ })).toBeNull();
+    await press('button', 'Start: Now');
+    expect(useTripDraft.getState().departAt).toBeNull();
+  });
+
+  test('a time that has passed means now, and the planner says so', async () => {
+    const post = jest.spyOn(api, 'POST');
+    planTowns();
+    useTripDraft.getState().setDepartAt('2026-01-02T02:30:00.000Z');
+    await open('/trip');
+    expect(await screen.findByRole('button', { name: 'Start time, Now' })).toBeOnTheScreen();
+    expect(screen.getByText(/^2026-01-02, 08:00 has passed/)).toBeOnTheScreen();
+    await press('button', 'Show route');
+    await screen.findByText('Estimate without live traffic');
+    expect(sentTo(post, '/v1/routes/compute')).toMatchObject([{ departure_time: 'now' }]);
+  });
+
+  test('says so if a stop has no forecast', async () => {
+    jest.spyOn(weatherMock, 'summariesAt').mockImplementation(({ points }) => ({
+      summaries: points.map(() => null),
+    }));
+    planTowns();
+    await open('/trip');
+    await press('button', 'Show route');
+    expect(await screen.findByText(/^There is no forecast for some stops/)).toBeOnTheScreen();
+    expect(screen.queryByRole('link', { name: 'MET Norway' })).toBeNull();
+  });
+
+  test('the route stays without the weather if that fails', async () => {
+    jest.spyOn(weatherMock, 'summariesAt').mockImplementation(() => {
+      throw new Error('down');
+    });
+    planTowns();
+    await open('/trip');
+    await press('button', 'Show route');
+    expect(await screen.findByText(/^Arrive /)).toBeOnTheScreen();
+    expect(screen.queryByText(/^There is no forecast/)).toBeNull();
+  });
+
+  test('a saved trip keeps its start time', async () => {
+    const start = new Date(`${tomorrow()}T07:15:00+05:30`).toISOString();
+    planTowns();
+    useTripDraft.getState().setDepartAt(start);
+    await open('/trip');
+    await press('button', 'Save trip');
+    await fireEvent.changeText(screen.getByLabelText('Name of the trip'), 'Early start');
+    await press('button', 'Save');
+    const text = `Start: ${formatMoment(start, i18n.t)}`;
+    await press('button', new RegExp(`^Early start, .*${text}`));
+    expect(await screen.findByText(text)).toBeOnTheScreen();
+    await press('button', 'Change trip');
+    expect(useTripDraft.getState().departAt).toBe(start);
   });
 });
 

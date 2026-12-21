@@ -8,7 +8,7 @@
  */
 import { i18n } from '@/lib/i18n';
 
-import { describeRain, describeUv, formatTemperature, formatWeekday } from '../format';
+import { describeRain, describeUv, formatTemperature } from '../format';
 
 const { t } = i18n;
 
@@ -23,11 +23,6 @@ test('rain has an amount and a plain word', () => {
   expect(describeRain({ rain_mm: 0, rain_level: 'none' }, t)).toBe('No rain');
   expect(describeRain({ rain_mm: 0.84, rain_level: 'light' }, t)).toBe('0.8 mm, Light rain');
   expect(describeRain({ rain_mm: 12, rain_level: 'heavy' }, t)).toBe('12 mm, Heavy rain');
-});
-
-test('a date has the same weekday in every time zone', () => {
-  expect(formatWeekday('2026-12-21', t)).toBe('Monday');
-  expect(formatWeekday('2026-12-27', t)).toBe('Sunday');
 });
 
 test.each([

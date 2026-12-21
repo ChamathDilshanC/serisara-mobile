@@ -12,7 +12,7 @@ import { useQuery } from '@tanstack/react-query';
 import { track } from '@/lib/analytics';
 import { api, unwrap, type Schemas } from '@/lib/api';
 import type { RouteRequest } from '@/stores/routeRequest';
-import { MIN_STOPS_FOR_ORDER } from '@/stores/tripDraft';
+import { isUpcoming, MIN_STOPS_FOR_ORDER } from '@/stores/tripDraft';
 
 export type Route = Schemas['Route'];
 
@@ -26,7 +26,7 @@ export function toBody(request: RouteRequest | null): Schemas['ComputeRoutesRequ
     destination: destination.position,
     stops: rest.map((stop) => ({ ...stop.position, dwell_minutes: stop.dwellMinutes })),
     travel_mode: request.travelMode,
-    departure_time: 'now',
+    departure_time: isUpcoming(request.departAt) ? request.departAt : 'now',
     optimize_order: request.isBestOrder && request.stops.length >= MIN_STOPS_FOR_ORDER,
     include_steps: false,
     language: 'en',
@@ -34,10 +34,11 @@ export function toBody(request: RouteRequest | null): Schemas['ComputeRoutesRequ
 }
 
 export function useRoutes(request: RouteRequest | null) {
-  const body = toBody(request);
   return useQuery({
-    queryKey: ['routes', body],
+    queryKey: ['routes', request],
     queryFn: async ({ signal }) => {
+      // Made here, because the start time can pass while the route is on the screen.
+      const body = toBody(request);
       if (!body) throw new Error('A route needs two stops.');
       const answer = await unwrap(api.POST('/v1/routes/compute', { body, signal }));
       track('route_computed', {
@@ -46,7 +47,7 @@ export function useRoutes(request: RouteRequest | null) {
       });
       return answer;
     },
-    enabled: body !== null,
+    enabled: request !== null,
     // Arrival times count from now, so a route that is opened again is requested again.
     gcTime: 0,
     // Every request counts towards the daily limit, so only the user refreshes a route that is on the screen.

@@ -177,7 +177,7 @@ const SCREENS: Record<string, Rule[]> = {
     ['filters.reset', BUTTON],
     ['filters.show', BUTTON],
   ],
-  'Trip planner (trip.png, stop.png)': [
+  'Trip planner (trip.png, stop.png, start-time.png)': [
     ['trip.', BUTTON],
     ['trip.title', TITLE],
     ['trip.empty', 'Shown while there are no stops'],
@@ -198,6 +198,22 @@ const SCREENS: Record<string, Rule[]> = {
     ['trip.ownName', 'Label of a field'],
     ['trip.ownNameHint', 'Small text below the field'],
     ['trip.stayHere', 'Heading above lengths of time'],
+    [
+      'trip.when.title',
+      'Row that opens the panel for the start of the trip, and title of the panel',
+    ],
+    ['trip.when.now', 'Round button and value of that row: the trip starts at once', 20],
+    ['trip.when.day', 'Read aloud: what the row with days is for'],
+    ['trip.when.hour', 'Above the hours 00 to 23, also read aloud before each number', 20],
+    ['trip.when.minute', 'Above 00, 15, 30 and 45, also read aloud before each number', 20],
+    [
+      'trip.when.starts',
+      'Button, and below a saved trip. {{time}} is "Tuesday 22, 08:00", for example',
+    ],
+    [
+      'trip.when.passed',
+      'Below the row if the chosen time is over. {{time}} is "Today, 08:00", for example',
+    ],
   ],
   'Route (route.png)': [
     ['route.', 'Fact about the route'],
@@ -220,6 +236,7 @@ const SCREENS: Record<string, Rule[]> = {
     ['route.navigateHint', 'Below that button. The start button is in Google Maps'],
     ['route.skip', 'Arrow beside that button that chooses the following stop, read aloud'],
     ['route.waze', 'Button. Keep the name "Waze"'],
+    ['route.noForecast', 'Below the stops if the weather is unknown for one of them'],
   ],
   'Sign-in (sign-in.png, code.png)': [
     ['auth.', 'Text on the screen'],
@@ -298,6 +315,8 @@ const UNREVIEWED = [
   'categories.heritage',
   'explore.',
   'addToTrip.',
+  'trip.when.',
+  'route.noForecast',
 ];
 
 /** For the column with the notes. Empty if the translations are reviewed. */

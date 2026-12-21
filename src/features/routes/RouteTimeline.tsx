@@ -6,9 +6,14 @@
  * @lastModified 2026-12-21
  * @module features/routes/RouteTimeline
  */
+import type { TFunction } from 'i18next';
+import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { formatDistance, formatDuration, formatTime } from '@/lib/format';
+import { FadeIn } from '@/components/ui';
+import { describeSummary, formatRain, WeatherBadge } from '@/features/weather';
+import type { Schemas } from '@/lib/api';
+import { formatDistance, formatDuration, formatNextTime } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 import { type DraftStop, nameOf } from '@/stores/tripDraft';
 
@@ -19,17 +24,24 @@ interface RouteTimelineProps {
   departure: string;
   /** In the order of the route. */
   stops: DraftStop[];
+  /** At the time of each stop. Undefined while it loads, null without a forecast. */
+  weather: (Schemas['WeatherSummary'] | null | undefined)[];
 }
 
-export function RouteTimeline({ route, departure, stops }: RouteTimelineProps) {
+/** "0.8 mm". Far ahead the forecast only has the rain of six hours, which would look like too much. */
+const describeStopRain = (summary: Schemas['WeatherSummary'], t: TFunction) =>
+  summary.hours === 1 && summary.rain_mm > 0 ? formatRain(summary.rain_mm, t) : null;
+
+export function RouteTimeline({ route, departure, stops, weather }: RouteTimelineProps) {
   const { t } = useTranslation();
+  const [today] = useState(() => new Date().toISOString());
+  const times = [departure, ...route.legs.map(({ eta }) => eta)];
   return (
     <View>
       {stops.map((stop, index) => {
         const leg = route.legs[index - 1];
-        const time = leg
-          ? t('route.arrive', { time: formatTime(leg.eta) })
-          : t('route.depart', { time: formatTime(departure) });
+        const clock = formatNextTime(times[index] ?? departure, times[index - 1] ?? today, t);
+        const time = t(leg ? 'route.arrive' : 'route.depart', { time: clock });
         const way = leg
           ? `${formatDuration(leg.duration_s, t)} · ${formatDistance(leg.distance_m, t)}`
           : null;
@@ -38,8 +50,23 @@ export function RouteTimeline({ route, departure, stops }: RouteTimelineProps) {
           isBetween && stop.dwellMinutes > 0
             ? t('trip.stay', { time: formatDuration(stop.dwellMinutes * 60, t) })
             : null;
+        const summary = weather[index];
+        const rain = summary && describeStopRain(summary, t);
+        const details = [time, stay].filter(Boolean).join(' · ');
         return (
-          <View key={stop.key} accessible>
+          <View
+            key={stop.key}
+            accessible
+            accessibilityLabel={[
+              way,
+              nameOf(stop),
+              details,
+              summary ? describeSummary(summary, t) : null,
+              rain,
+            ]
+              .filter(Boolean)
+              .join(', ')}
+          >
             {way ? (
               <View className="flex-row items-center gap-4">
                 <View className="w-8 items-center">
@@ -56,10 +83,20 @@ export function RouteTimeline({ route, departure, stops }: RouteTimelineProps) {
               </View>
               <View className="flex-1 py-1">
                 <Text className="font-label text-label text-ink">{nameOf(stop)}</Text>
-                <Text className="font-medium text-caption text-muted">
-                  {[time, stay].filter(Boolean).join(' · ')}
-                </Text>
+                <Text className="font-medium text-caption text-muted">{details}</Text>
+                {summary ? (
+                  <Text className="font-medium text-caption text-muted">
+                    {[t(`weather.conditions.${summary.condition}`), rain]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+                ) : null}
               </View>
+              {summary ? (
+                <FadeIn>
+                  <WeatherBadge summary={summary} />
+                </FadeIn>
+              ) : null}
             </View>
           </View>
         );

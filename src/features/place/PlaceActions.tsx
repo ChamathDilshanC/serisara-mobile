@@ -47,6 +47,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
         { label: null, ...stop, dwellMinutes: 0, key: 'to' },
       ],
       travelMode: 'DRIVE',
+      departAt: null,
       isBestOrder: false,
       isDraft: false,
     });

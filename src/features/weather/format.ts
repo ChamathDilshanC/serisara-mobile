@@ -25,12 +25,6 @@ export function describeRain(rain: { rain_mm: number; rain_level: RainLevel }, t
   return rain.rain_level === 'none' ? level : `${formatRain(rain.rain_mm, t)}, ${level}`;
 }
 
-const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
-
-/** Name of the weekday of a date like "2026-12-21". */
-export const formatWeekday = (date: string, t: TFunction) =>
-  t(`weekdays.${WEEKDAYS[new Date(date).getUTCDay()] ?? 'sun'}`);
-
 /** The levels of the World Health Organization. */
 const UV_LEVELS = [
   [3, 'low'],
