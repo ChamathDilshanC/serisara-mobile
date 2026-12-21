@@ -3,7 +3,7 @@
  * @description Saved trips on the device and their way to the API.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/trips/__tests__/savedTrips
  */
 import { api, ApiError } from '@/lib/api';
@@ -65,6 +65,19 @@ test('no content from Google reaches the device, only the place ID', async () =>
     expect(stored).toContain('mock-kandy');
     expect(stored).toContain('My location');
   }
+});
+
+test('a saved position is not taken for the current one', async () => {
+  const stops = [...ELLA]
+    .reverse()
+    .map((stop, index) => ({ ...stop, isUserPosition: index === 0 }));
+  await saveTrip(TEST_USER, null, trip('Home', stops));
+  const [saved] = await listTrips(TEST_USER);
+  expect(saved?.stops[0]).toMatchObject({
+    label: 'My location',
+    position: { lat: 6.9, lng: 79.9 },
+  });
+  expect(await readDevice()).not.toContain('isUserPosition');
 });
 
 test('positions from Google that the server returns are not stored either', async () => {

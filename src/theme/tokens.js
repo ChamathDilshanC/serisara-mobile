@@ -4,7 +4,7 @@
  *   configuration reads this file too.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module theme/tokens
  */
 
@@ -25,9 +25,6 @@ const colors = {
   'on-dark-muted': '#E8E8E8',
   // One of the three colours Google allows for its credit.
   google: '#5E5E5E',
-  'traffic-normal': '#1E8E5A',
-  'traffic-slow': '#B86E00',
-  'traffic-jam': '#C62828',
 };
 
 /** Neutral gradient for places without a photo. */

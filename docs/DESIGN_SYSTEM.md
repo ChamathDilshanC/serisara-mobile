@@ -39,7 +39,6 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 | `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
 | `google` | `#5E5E5E` | The credit "Google Maps", fixed by Google | 6.5 on white |
-| `traffic-normal`, `traffic-slow`, `traffic-jam` | `#1E8E5A`, `#B86E00`, `#C62828` | Route line | Always paired with text |
 
 **Changed from the reference on purpose:** its grey text (`#888888` on white, 3.5) and inactive chips (`#C4C4C4` on `#FBFBFB`, 1.7) are too faint to read for many people. The accent red (`#FF4A4A`) is darker here for the same reason.
 
@@ -114,12 +113,13 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 - Every icon button has a label, and a toggle announces its state.
 - Colour is never the only signal.
 - Drag to reorder always has "move up" and "move down" as an alternative.
-- A route is available as text as well as a line on the map.
+- A route is text: stops, times and distances. The map is in Google Maps or Waze.
+- Travel times always carry the label "Estimate without live traffic".
 - Names wrap instead of being cut off, and a section's action moves to its own line if both do not fit. Tamil words are up to twice as long as English ones.
 - Errors and a lost connection are read aloud when they appear.
 - States are written as `aria-checked`, `aria-selected`, `aria-busy` and so on. React Native understands them on all platforms, browsers do not understand `accessibilityState`.
 
-**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large, later also on the six views of deleting the account: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. **Not run:** TalkBack and VoiceOver.
+**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large, later also on the six views of deleting the account: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. The route screen was checked again on 2026-12-21 in Chromium at 360 points in Tamil with nine stops, by measuring its controls and by eye, without axe-core. **Not run:** TalkBack and VoiceOver.
 
 ## Screenshots
 
@@ -131,7 +131,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Place details | [place-details.png](design/screenshots/place-details.png) |
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
 | Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |
-| Route, without a map | [route.png](design/screenshots/route.png) |
+| Route | [route.png](design/screenshots/route.png) |
 | Saved places, trips | [saved.png](design/screenshots/saved.png), [trips.png](design/screenshots/trips.png), [saved-trip.png](design/screenshots/saved-trip.png) |
 | Offline guides, without a connection | [offline-guides.png](design/screenshots/offline-guides.png), [offline.png](design/screenshots/offline.png) |
 | Sign-in, with the links to the terms and the privacy policy | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |

@@ -4,7 +4,7 @@
  *   positions from Google, which must not be stored.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module stores/tripDraft
  */
 import { create } from 'zustand';
@@ -30,11 +30,13 @@ export interface DraftStop {
   /** Our own place. */
   placeId: string | null;
   googlePlaceId: string | null;
+  /** True for the user's position, taken just now. Never saved, because people move on. */
+  isUserPosition?: boolean;
   dwellMinutes: number;
 }
 
 export type NewStop = Pick<DraftStop, 'name' | 'position' | 'placeId' | 'googlePlaceId'> &
-  Partial<Pick<DraftStop, 'label' | 'dwellMinutes'>>;
+  Partial<Pick<DraftStop, 'label' | 'dwellMinutes' | 'isUserPosition'>>;
 
 interface LoadedTrip {
   tripId: string;

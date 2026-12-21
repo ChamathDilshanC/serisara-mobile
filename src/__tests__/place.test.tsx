@@ -3,7 +3,7 @@
  * @description The details screens inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/place
  */
 import { screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -110,13 +110,13 @@ describe('a place from Google', () => {
     );
   });
 
-  test('opens directions with the place ID', async () => {
+  test('opens directions with the position and not the place ID', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
     await open('/places/google/mock-kandy');
     await press('button', 'Directions');
     const url = new URL(openURL.mock.calls[0]?.[0] ?? '');
     expect(url.searchParams.get('destination')).toBe('7.291,80.636');
-    expect(url.searchParams.get('destination_place_id')).toBe('mock-kandy');
+    expect(url.href).not.toContain('mock-kandy');
   });
 
   test('is added with its ID', async () => {

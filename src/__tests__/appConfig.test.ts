@@ -1,9 +1,9 @@
 /**
  * @file appConfig.test.ts
- * @description Only the development build may use connections without encryption.
+ * @description What a build contains: plain HTTP for development only, and no map.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module __tests__/appConfig
  */
 import type { ExpoConfig } from 'expo/config';
@@ -37,6 +37,10 @@ test.each([
   expect(buildProperties(configOf(variant))).toEqual({
     android: { usesCleartextTraffic: isAllowed },
   });
+});
+
+test('no build contains a map or a key for one', () => {
+  expect(JSON.stringify(configOf('production'))).not.toMatch(/maps/i);
 });
 
 test('only the development profile asks for that variant', () => {

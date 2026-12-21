@@ -4,7 +4,7 @@
  *   closes.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module features/routes/useRoutes
  */
 import { useQuery } from '@tanstack/react-query';
@@ -27,8 +27,9 @@ export function toBody(request: RouteRequest | null): Schemas['ComputeRoutesRequ
     stops: rest.map((stop) => ({ ...stop.position, dwell_minutes: stop.dwellMinutes })),
     travel_mode: request.travelMode,
     departure_time: 'now',
-    traffic: true,
-    alternatives: true,
+    // Times are estimates. Google Maps, which the route is handed over to, knows the traffic now.
+    traffic: false,
+    alternatives: false,
     optimize_order: request.isBestOrder && request.stops.length >= MIN_STOPS_FOR_ORDER,
     include_steps: false,
     language: 'en',
@@ -45,7 +46,6 @@ export function useRoutes(request: RouteRequest | null) {
       track('route_computed', {
         stops: (body.stops?.length ?? 0) + 2,
         travel_mode: body.travel_mode,
-        alternatives: answer.routes.length - 1,
       });
       return answer;
     },

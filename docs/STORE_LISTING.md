@@ -20,10 +20,10 @@ Draft for Google Play and the App Store. **Proposed:** nothing has been submitte
 
 ## English text
 
-**Short description** (80 characters at most, this has 68):
+**Short description** (80 characters at most, this has 69):
 
 ```text
-Plan trips through Sri Lanka with many stops, live traffic and tips.
+Plan trips through Sri Lanka with many stops, arrival times and tips.
 ```
 
 **Full description** (4,000 characters at most):
@@ -37,9 +37,9 @@ DISCOVER
 
 PLAN
 • Up to 10 stops, sorted by hand or in the best order
-• Routes with live traffic, travel times and arrival times
+• Distances and estimated travel and arrival times
 • For cars, two-wheelers, bicycles and walking
-• Continue in Google Maps or Waze
+• Continue in Google Maps or Waze, with map and live traffic
 
 TAKE IT WITH YOU
 • Guides for whole regions that work without a connection
@@ -48,7 +48,7 @@ TAKE IT WITH YOU
 
 Serisara is free. It has no advertisements and no purchases. You can look around without an account. Google search, routes, offline guides and saving need a free account with your email address.
 
-Routes and maps need an internet connection. Travel times are estimates. Please follow road signs and local rules, and do not use the app while driving.
+Routes need an internet connection. Travel times are estimates without live traffic. Please follow road signs and local rules, and do not use the app while driving.
 ```
 
 The Sinhala and Tamil versions are written after the native review of the app's own texts, so that both use the same words.
@@ -74,15 +74,14 @@ Draft from the [privacy policy](https://github.com/ChamathDilshanC/serisara-back
 | App interactions | Yes | Optional | App functionality, fraud prevention and security | Number, kind and time of map requests, for the daily limits |
 | Other user-generated content | Yes | Optional | App functionality | Names of trips and stops |
 | Other actions | Yes | Optional | App functionality | Saved places |
-| Crash logs, diagnostics, device or other IDs | Yes | Required | App functionality, analytics | The Google map inside the app does this, see below. Sentry and PostHog would add to it once their keys are set |
+| Crash logs, diagnostics, device or other IDs | No | – | – | The app contains no map and no other library that sends them. This changes once the keys of Sentry or PostHog are set |
 
-- **Map inside the app:** Google's [disclosure for the Maps SDK for Android](https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure) (read on 2026-12-17) lists device metadata, crash traces, the IP address, an identifier of its own and, depending on use, movements of the map. Read it again before every submission.
-- **Shared data:** Supabase, Vercel and Upstash process data for us, which the form does not call sharing. Whether the data that goes to Google Maps counts as sharing is an **Open Question** for the owner; the careful answer is yes for location, search words and the data of the map.
+- **Shared data:** Supabase, Vercel and Upstash process data for us, which the form does not call sharing. Whether the data that goes to Google Maps counts as sharing is an **Open Question** for the owner; the careful answer is yes for location and search words. Links open Google Maps or Waze only after a tap and carry the coordinates of the stops.
 - **Change the answers** before a key for Sentry or PostHog is set, before push notifications, and before reviews or photos can be added in the app.
 
 ## App Store: privacy labels
 
-The same facts: email address, name, user ID, precise location, search history, product interaction, other user content, and crash and other diagnostic data. All are linked to the account except the last two. None is used for tracking.
+The same facts: email address, name, user ID, precise location, search history, product interaction and other user content. All are linked to the account. None is used for tracking.
 
 ## Still needed
 

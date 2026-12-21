@@ -3,7 +3,7 @@
  * @description Expo configuration. Values that differ per environment come from environment variables.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module app.config
  */
 import type { ExpoConfig } from 'expo/config';
@@ -16,11 +16,6 @@ import ta from './src/lib/i18n/locales/ta.json';
 const systemTexts = ({ location }: typeof en) => ({
   ios: { NSLocationWhenInUseUsageDescription: location.reason },
 });
-
-// Restricted by package name and fingerprint, or bundle identifier. Empty values build an app
-// that shows routes as text only.
-const androidMapsKey = process.env.GOOGLE_MAPS_ANDROID_KEY || undefined;
-const iosMapsKey = process.env.GOOGLE_MAPS_IOS_KEY || undefined;
 
 // Set by the "development" profile in eas.json. That build talks to a laptop in the same network,
 // which has no certificate. Every other build refuses plain HTTP.
@@ -50,10 +45,6 @@ const config: ExpoConfig = {
     // Nothing is locked with the face, so the permission text is left out.
     ['expo-secure-store', { faceIDPermission: false }],
     [
-      'react-native-maps',
-      { androidGoogleMapsApiKey: androidMapsKey, iosGoogleMapsApiKey: iosMapsKey },
-    ],
-    [
       'expo-location',
       {
         locationWhenInUsePermission: en.location.reason,
@@ -67,7 +58,6 @@ const config: ExpoConfig = {
       { image: './assets/splash-icon.png', imageWidth: 120, backgroundColor: '#FFFFFF' },
     ],
   ],
-  extra: { googleMaps: { android: Boolean(androidMapsKey), ios: Boolean(iosMapsKey) } },
   experiments: { typedRoutes: true },
 };
 

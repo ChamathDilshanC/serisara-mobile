@@ -36,7 +36,13 @@ Google's terms forbid storing its content. See [the architecture](docs/MOBILE_AR
 - Never write routes, suggestions, names, addresses or positions from Google to SQLite, files, key-value storage, logs, analytics or error reports. Memory only.
 - Place IDs may be stored.
 - Never prefill a text field with a name from Google. A stop's label is what the user typed.
-- Show Google content on a Google map or with the text "Google Maps" next to it.
+- Show Google content with the text "Google Maps" next to it.
+
+## Maps and navigation (absolute)
+
+- No Google Maps SDK, Google Maps Platform API or Google Cloud key in the app. It draws no map.
+- Google Maps and Waze are opened through links from `src/lib/navigation.ts`. A link carries coordinates only, never a place ID or a name.
+- Travel times are always labelled as an estimate without live traffic.
 
 ## Other rules
 

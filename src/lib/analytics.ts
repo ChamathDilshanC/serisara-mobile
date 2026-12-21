@@ -4,7 +4,7 @@
  *   key. Only the events listed here can be sent.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/analytics
  */
 import { env } from './env';
@@ -13,7 +13,7 @@ import { storage } from './storage';
 /** Counts and choices only. Never names, places, positions, texts or IDs. */
 interface Events {
   app_opened: { language: string };
-  route_computed: { stops: number; travel_mode: string; alternatives: number };
+  route_computed: { stops: number; travel_mode: string };
   trip_saved: { stops: number; travel_mode: string };
   guide_downloaded: { places: number };
 }

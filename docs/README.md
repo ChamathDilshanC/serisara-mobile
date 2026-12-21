@@ -2,7 +2,7 @@
 
 | Document | Read it for |
 | --- | --- |
-| [Architecture](MOBILE_ARCHITECTURE.md) | Layers, state, offline, rules for Google content |
+| [Architecture](MOBILE_ARCHITECTURE.md) | Layers, state, offline, rules for Google content, links to navigation apps |
 | [Design system](DESIGN_SYSTEM.md) | Tokens, components, accessibility |
 | [Coding standards](CODING_STANDARDS.md) | Conventions for TypeScript, React and styling |
 | [Testing strategy](TESTING_STRATEGY.md) | What is tested and how |
