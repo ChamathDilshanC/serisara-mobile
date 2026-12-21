@@ -20,6 +20,8 @@ const colors = {
   danger: '#C62828',
   glass: 'rgba(16, 24, 32, 0.66)',
   'glass-button': 'rgba(47, 47, 47, 0.56)',
+  'sky-day': '#A9CBEA',
+  'sky-night': '#3D5277',
   scrim: 'rgba(0, 0, 0, 0.45)',
   'on-dark': '#FFFFFF',
   'on-dark-muted': '#E8E8E8',

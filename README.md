@@ -2,7 +2,7 @@
 
 Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop trip planner.
 
-**Stack:** Expo, TypeScript, Expo Router, NativeWind, TanStack Query, Zustand, Supabase Auth, SQLite.
+**Stack:** Expo, TypeScript, Expo Router, NativeWind, Lottie, TanStack Query, Zustand, Supabase Auth, SQLite.
 
 ## Status
 
@@ -18,6 +18,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M8 | Sign-in | Implemented |
 | M9 | Saved places and offline packs | Implemented |
 | M10 | Languages, accessibility, performance | Implemented |
+| M11 | Weather of a place | Implemented |
 
 The Sinhala and Tamil texts **need a review by native speakers**; the [review kit](i18n-review/README.md) is ready. There is no store build, and the app has never talked to a hosted backend.
 
@@ -40,6 +41,7 @@ To try the app on an Android phone, with or without a laptop, follow the [phone 
 | Path | Content |
 | --- | --- |
 | `app/` | Routes |
+| `assets/weather/` | Animated weather icons of Meteocons, MIT licence |
 | `src/features/` | Hooks, logic and components per area |
 | `src/components/ui/` | Shared components |
 | `src/lib/` | API client, configuration, storage, translations |

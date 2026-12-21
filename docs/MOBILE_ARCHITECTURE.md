@@ -56,6 +56,17 @@ Places outside our own collection and all routes come from Geoapify, whose data 
 
 `MapCredit` shows "Powered by Geoapify" and "© OpenStreetMap contributors" as links, below suggestions, on the screen of a found place, on a saved trip with such stops, and on the route screen. The free plan and the licence of the data require both.
 
+## Weather
+
+The forecast is from MET Norway and comes from our own API, also for guests. The backend's ADR 0005 has the reasons and limits.
+
+- The position is rounded to about 1 kilometre before it is sent. The forecast covers areas of about 5.
+- An answer is kept in memory and asked for again after 15 minutes. "Now" is the forecast for the current hour, not a measurement, so the panel says when it was made.
+- Without a forecast, a place shows one line instead of the card. That is expected and not reported as an error.
+- `WeatherIcon.tsx` uses `lottie-react-native`, a native library, so an older development build cannot show it. `WeatherIcon.web.tsx` is the still version for the browser, where Lottie would need another library. The large icon pauses while another screen covers its own.
+
+**Verified** in Chromium in mock mode at 360 points in Sinhala and Tamil, and at 430 in English. **Not run:** the animations on a device.
+
 ## API client
 
 - Types are generated from the backend's OpenAPI document into `src/lib/api/schema.d.ts`. The main repository's contract workflow fails if they are out of date.

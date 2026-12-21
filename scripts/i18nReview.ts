@@ -4,10 +4,10 @@
  *   comes back.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module scripts/i18nReview
  */
-import { contextOf } from './i18nContext.ts';
+import { contextOf, reviewNote } from './i18nContext.ts';
 
 export type Tree = { [key: string]: string | Tree };
 type Row = Record<string, string>;
@@ -50,7 +50,7 @@ const asCell = (text: string) => (/^[=+\-@]/.test(text) ? ` ${text}` : text);
 
 const quote = (cell: string) => (/[",\n\r]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
 
-/** The table for the reviewer, with empty columns for suggestions and notes. */
+/** The table for the reviewer, with empty columns for suggestions. */
 export function toCsv(english: Tree, translated: Record<Reviewed, Tree>): string {
   const current = {
     si: new Map(flatten(translated.si)),
@@ -68,7 +68,7 @@ export function toCsv(english: Tree, translated: Record<Reviewed, Tree>): string
       '',
       asCell(current.ta.get(key) ?? ''),
       '',
-      '',
+      reviewNote(key),
     ];
   });
   const lines = [COLUMNS, ...rows].map((cells) => cells.map(quote).join(','));

@@ -4,7 +4,7 @@
  *   carry no account, position, search text or address with parameters.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module lib/monitoring
  */
 import type { Breadcrumb, ErrorEvent, ReactNativeOptions } from '@sentry/react-native';
@@ -83,6 +83,9 @@ export function reportFailure(error: Error) {
   if (!onlineManager.isOnline()) return;
   const isExpected =
     error instanceof ApiError &&
-    (error.isPassing || (error.status < 500 && error.type !== 'unexpected_answer'));
+    (error.isPassing ||
+      // MET Norway did not answer. The API reports that itself.
+      error.type === 'weather_unavailable' ||
+      (error.status < 500 && error.type !== 'unexpected_answer'));
   if (!isExpected) reportError(error);
 }

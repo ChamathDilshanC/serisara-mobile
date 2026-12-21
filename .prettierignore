@@ -8,3 +8,5 @@ package-lock.json
 expo-env.d.ts
 src/lib/api/schema.d.ts
 *.md
+# Kept as published by Meteocons.
+assets/weather

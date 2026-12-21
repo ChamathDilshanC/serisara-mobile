@@ -4,6 +4,7 @@ export { ConfirmSheet } from './ConfirmSheet';
 export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { ExpandableText } from './ExpandableText';
+export { FadeIn } from './FadeIn';
 export { FilterChip } from './FilterChip';
 export { GlassPanel } from './GlassPanel';
 export { IconCircleButton } from './IconCircleButton';

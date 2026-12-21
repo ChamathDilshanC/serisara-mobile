@@ -4,7 +4,7 @@
  *   would add every icon to the bundle.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-21
  * @module components/ui/icons
  */
 export type { LucideIcon as Icon } from 'lucide-react-native';
@@ -43,4 +43,19 @@ export { default as PrivacyIcon } from 'lucide-react-native/icons/shield-check';
 export { default as DownloadIcon } from 'lucide-react-native/icons/download';
 export { default as ForwardIcon } from 'lucide-react-native/icons/chevron-right';
 export { default as RefreshIcon } from 'lucide-react-native/icons/refresh-cw';
+export { default as CloudIcon } from 'lucide-react-native/icons/cloud';
+export { default as CloudMoonIcon } from 'lucide-react-native/icons/cloud-moon';
+export { default as CloudSunIcon } from 'lucide-react-native/icons/cloud-sun';
+export { default as DrizzleIcon } from 'lucide-react-native/icons/cloud-drizzle';
+export { default as FogIcon } from 'lucide-react-native/icons/cloud-fog';
+export { default as HeavyRainIcon } from 'lucide-react-native/icons/cloud-rain-wind';
+export { default as HumidityIcon } from 'lucide-react-native/icons/droplet';
+export { default as MoonIcon } from 'lucide-react-native/icons/moon';
+export { default as RainIcon } from 'lucide-react-native/icons/cloud-rain';
+export { default as SunIcon } from 'lucide-react-native/icons/sun';
+export { default as SunriseIcon } from 'lucide-react-native/icons/sunrise';
+export { default as SunsetIcon } from 'lucide-react-native/icons/sunset';
+export { default as TemperatureIcon } from 'lucide-react-native/icons/thermometer';
+export { default as ThunderstormIcon } from 'lucide-react-native/icons/cloud-lightning';
+export { default as WindIcon } from 'lucide-react-native/icons/wind';
 export { default as StarIcon } from 'lucide-react-native/icons/star';

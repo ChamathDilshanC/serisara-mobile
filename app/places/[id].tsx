@@ -14,6 +14,7 @@ import { ApiErrorState } from '@/components/ApiErrorState';
 import { BackIcon, BookmarkIcon, IconCircleButton, Skeleton } from '@/components/ui';
 import { useFavorites, useToggleFavorite } from '@/features/favorites';
 import { PlaceActions, PlaceHero, PlaceTabs, usePlace } from '@/features/place';
+import { WeatherCard } from '@/features/weather';
 import { useTranslation } from '@/lib/i18n';
 import { useUserPosition } from '@/lib/location';
 import { useGoBack } from '@/lib/useGoBack';
@@ -55,6 +56,9 @@ export default function PlaceScreen() {
       {place ? (
         <View className="gap-8">
           <PlaceHero place={place} from={position} />
+          <View className="px-screen">
+            <WeatherCard title={place.name} position={place} />
+          </View>
           <View className="px-screen">
             <PlaceTabs place={place} />
           </View>
