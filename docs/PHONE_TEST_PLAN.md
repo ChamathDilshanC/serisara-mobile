@@ -43,7 +43,7 @@ npx eas-cli@latest build --platform android --profile development
 
 Answer yes when it offers to create a keystore. At the end you get a QR code and a link. Open it on the phone, download the APK and allow the browser to install unknown apps. Play Protect may warn, because the app does not come from the store.
 
-A `development` build must be repeated only after a change of `app.config.ts`, `eas.json` or a package with native code. Changes of the app's own code load from the laptop.
+A `development` build must be repeated only after a change of `app.config.ts`, `eas.json` or a package with native code. Changes of the app's own code load from the laptop. Builds from before the weather do not contain the library of its animations: make a new one.
 
 ## 3. Start the development build
 
@@ -87,6 +87,9 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | 12 | Tap Popular, Nearby, Hidden gems and Latest | The title and the places change | | |
 | 13 | Tap the heart on two places, open Saved | Both are listed. A second tap on a heart removes the place | | |
 | 14 | Open a place, tap Overview, Details and Tips | Texts and facts are there, or a sentence says that there are none. The back button and the back gesture work | | |
+| 14a | Open a place and look at the weather | An icon that moves, temperature, sky, high and low, and the links "MET Norway" and "CC BY 4.0" | | |
+| 14b | Tap the weather and scroll through the panel | Now, 24 hours, facts, up to 7 days. The times are those of Sri Lanka | | |
+| 14c | Switch on Reduce Motion (iPhone: Settings, Accessibility, Motion. Android: Accessibility, remove animations), open the place again | The weather icon is a still picture | | |
 | | **Search** | | | |
 | 15 | Search for "Ella" | Places of Serisara. Below them "More places" (**G**), with the links "Powered by Geoapify" and "© OpenStreetMap contributors" | | |
 | 15a | Search for "ඇල්ල" and for "மகாநுவர" | The first finds places of Serisara. If nothing at all is found, the text suggests the English name | | |

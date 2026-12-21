@@ -21,7 +21,21 @@
     "kilometres": "{{value}} கி.மீ.",
     "minutes": "{{minutes}} நிமி.",
     "hours": "{{hours}} மணி.",
-    "hoursMinutes": "{{hours}} மணி. {{minutes}} நிமி."
+    "hoursMinutes": "{{hours}} மணி. {{minutes}} நிமி.",
+    "degrees": "{{value}}°",
+    "millimetres": "{{value}} மி.மீ.",
+    "kilometresPerHour": "மணிக்கு {{value}} கி.மீ.",
+    "percent": "{{value}}%"
+  },
+  "weekdays": {
+    "today": "இன்று",
+    "sun": "ஞாயிறு",
+    "mon": "திங்கள்",
+    "tue": "செவ்வாய்",
+    "wed": "புதன்",
+    "thu": "வியாழன்",
+    "fri": "வெள்ளி",
+    "sat": "சனி"
   },
   "home": {
     "hello": "வணக்கம், {{name}} 👋",
@@ -193,6 +207,49 @@
     "openTrip": "பயணத்தைத் திற",
     "tripFull": "பயணத்தில் அதிகபட்சமான 10 நிறுத்தங்கள் உள்ளன.",
     "directions": "வழிகள்"
+  },
+  "weather": {
+    "title": "வானிலை",
+    "open": "முழு முன்னறிவிப்பைக் காட்டும்",
+    "now": "இப்போது",
+    "unavailable": "வானிலைத் தகவல் இப்போது கிடைக்கவில்லை.",
+    "highLow": "அதிகபட்சம் {{high}}, குறைந்தபட்சம் {{low}}",
+    "updated": "{{time}} நிலவரப்படி முன்னறிவிப்பு",
+    "hours": "அடுத்த 24 மணிநேரம்",
+    "days": "அடுத்த நாட்கள்",
+    "details": "இந்த நேரத்தில்",
+    "feelsLike": "உணரும் வெப்பநிலை",
+    "rainfall": "மழையளவு",
+    "wind": "காற்று",
+    "humidity": "ஈரப்பதம்",
+    "uvIndex": "UV குறியீடு",
+    "sunrise": "சூரிய உதயம்",
+    "sunset": "சூரிய அஸ்தமனம்",
+    "credit": "முன்னறிவிப்பின் மூலம் (மாற்றியமைக்கப்பட்டது):",
+    "conditions": {
+      "clear": "தெளிவான வானம்",
+      "mostly_clear": "பெரும்பாலும் தெளிவு",
+      "partly_cloudy": "ஓரளவு மேகமூட்டம்",
+      "cloudy": "மேகமூட்டம்",
+      "fog": "மூடுபனி",
+      "light_rain": "லேசான மழை",
+      "rain": "மழை",
+      "heavy_rain": "கனமழை",
+      "thunderstorm": "இடியுடன் கூடிய மழை"
+    },
+    "rain": {
+      "none": "மழை இல்லை",
+      "light": "லேசான மழை",
+      "moderate": "மிதமான மழை",
+      "heavy": "கனமழை"
+    },
+    "uv": {
+      "low": "குறைவு",
+      "moderate": "மிதமானது",
+      "high": "அதிகம்",
+      "veryHigh": "மிக அதிகம்",
+      "extreme": "அபாயகரம்"
+    }
   },
   "search": {
     "recent": "சமீபத்திய தேடல்கள்",

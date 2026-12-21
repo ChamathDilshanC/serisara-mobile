@@ -186,6 +186,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/explore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find places to visit around a point
+         * @description Return our own places, and those of the map provider that we do not have ourselves.
+         *
+         *     ``provider_status`` tells why the second list is empty if it is not ``ok``.
+         */
+        get: operations["explore_v1_explore_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/weather": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the weather at a point
+         * @description Return the weather now, for the next 24 hours and for 7 days.
+         *
+         *     If there is no forecast, the answer is 503 ``weather_unavailable``. Show the rest of the
+         *     screen without it.
+         */
+        get: operations["weather_v1_weather_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/weather/summaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read the weather at several points
+         * @description Return a short forecast for up to 20 points, each now or at its own time.
+         *
+         *     Changes nothing. It is a POST so that the points are in the body and not in an address.
+         */
+        post: operations["weather_summaries_v1_weather_summaries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/trips": {
         parameters: {
             query?: never;
@@ -493,6 +560,12 @@ export interface components {
             computed_at: string;
         };
         /**
+         * Condition
+         * @description What the sky looks like. Apps choose the icon and the text.
+         * @enum {string}
+         */
+        Condition: "clear" | "mostly_clear" | "partly_cloudy" | "cloudy" | "fog" | "light_rain" | "rain" | "heavy_rain" | "thunderstorm";
+        /**
          * Coordinate
          * @description A point in Sri Lanka in WGS 84 degrees.
          */
@@ -561,6 +634,40 @@ export interface components {
             tips: components["schemas"]["PlaceTip"][];
         };
         /**
+         * CurrentWeather
+         * @description The forecast for the current hour. It is not a measurement.
+         */
+        CurrentWeather: {
+            condition: components["schemas"]["Condition"];
+            /**
+             * Rain Mm
+             * @description Rain in the whole period.
+             */
+            rain_mm: number;
+            rain_level: components["schemas"]["RainLevel"];
+            /**
+             * Time
+             * Format: date-time
+             * @description Start, Asia/Colombo time.
+             */
+            time: string;
+            /** Is Day */
+            is_day: boolean;
+            /** Temperature C */
+            temperature_c: number;
+            /** Feels Like C */
+            feels_like_c: number;
+            /** Wind Kmh */
+            wind_kmh: number;
+            /** Humidity Percent */
+            humidity_percent: number;
+            /**
+             * Uv Index
+             * @description For a clear sky.
+             */
+            uv_index: number | null;
+        };
+        /**
          * DeleteAccount
          * @description Proof that the caller can read the account's email.
          */
@@ -570,6 +677,63 @@ export interface components {
              * @example 123456
              */
             code: string;
+        };
+        /**
+         * ExploreCategory
+         * @description Kinds of places to explore. The same slugs as in our own categories.
+         * @enum {string}
+         */
+        ExploreCategory: "attraction" | "nature" | "waterfall" | "beach" | "temple" | "heritage" | "viewpoint" | "hike";
+        /**
+         * ExplorePlace
+         * @description A place from the map provider.
+         */
+        ExplorePlace: {
+            /** Provider Place Id */
+            provider_place_id: string;
+            /**
+             * Name
+             * @description In the requested language if known.
+             */
+            name: string;
+            category: components["schemas"]["ExploreCategory"];
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
+            /**
+             * Distance M
+             * @description Straight-line distance.
+             */
+            distance_m: number;
+            /**
+             * Is Known
+             * @description Has an entry in Wikipedia, Wikidata or a heritage list.
+             */
+            is_known: boolean;
+        };
+        /**
+         * ExploreRadius
+         * @description Distances to choose from, in kilometres. Few values, so that answers can be shared.
+         * @enum {integer}
+         */
+        ExploreRadius: 5 | 10 | 25 | 50;
+        /**
+         * ExploreResponse
+         * @description Places around a point, each list sorted by distance. Show our own places first.
+         */
+        ExploreResponse: {
+            /**
+             * Own Places
+             * @description At most 50.
+             */
+            own_places: components["schemas"]["NearbyPlace"][];
+            /**
+             * Places
+             * @description At most 100, without those we have ourselves.
+             */
+            places: components["schemas"]["ExplorePlace"][];
+            provider_status: components["schemas"]["ProviderStatus"];
         };
         /**
          * FieldError
@@ -919,6 +1083,18 @@ export interface components {
              */
             errors?: components["schemas"]["FieldError"][] | null;
         };
+        /**
+         * ProviderStatus
+         * @description Why there are places of the map provider, or none.
+         * @enum {string}
+         */
+        ProviderStatus: "ok" | "sign_in_required" | "limit_reached" | "unavailable";
+        /**
+         * RainLevel
+         * @description Plain words for the amount of rain.
+         * @enum {string}
+         */
+        RainLevel: "none" | "light" | "moderate" | "heavy";
         /**
          * Readiness
          * @description Readiness result.
@@ -1295,6 +1471,157 @@ export interface components {
             options?: components["schemas"]["TripOptions"] | null;
             /** Is Public */
             is_public?: boolean | null;
+        };
+        /**
+         * Weather
+         * @description The weather of an area of about 5 km.
+         */
+        Weather: {
+            /**
+             * Updated At
+             * Format: date-time
+             * @description When MET Norway calculated the forecast.
+             */
+            updated_at: string;
+            current: components["schemas"]["CurrentWeather"];
+            /**
+             * Hours
+             * @description The next 24 hours, the current one first.
+             */
+            hours: components["schemas"]["WeatherHour"][];
+            /**
+             * Days
+             * @description Up to 7 days, today first.
+             */
+            days: components["schemas"]["WeatherDay"][];
+        };
+        /**
+         * WeatherDay
+         * @description One day in Asia/Colombo time. The first one covers only the rest of today.
+         */
+        WeatherDay: {
+            condition: components["schemas"]["Condition"];
+            /**
+             * Rain Mm
+             * @description Rain in the whole period.
+             */
+            rain_mm: number;
+            rain_level: components["schemas"]["RainLevel"];
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Temperature Min C */
+            temperature_min_c: number;
+            /** Temperature Max C */
+            temperature_max_c: number;
+            /**
+             * Uv Index Max
+             * @description For a clear sky. Null after about 3 days.
+             */
+            uv_index_max: number | null;
+            /**
+             * Sunrise
+             * Format: date-time
+             */
+            sunrise: string;
+            /**
+             * Sunset
+             * Format: date-time
+             */
+            sunset: string;
+        };
+        /**
+         * WeatherHour
+         * @description One hour, or the hour that begins now.
+         */
+        WeatherHour: {
+            condition: components["schemas"]["Condition"];
+            /**
+             * Rain Mm
+             * @description Rain in the whole period.
+             */
+            rain_mm: number;
+            rain_level: components["schemas"]["RainLevel"];
+            /**
+             * Time
+             * Format: date-time
+             * @description Start, Asia/Colombo time.
+             */
+            time: string;
+            /** Is Day */
+            is_day: boolean;
+            /** Temperature C */
+            temperature_c: number;
+        };
+        /**
+         * WeatherPoint
+         * @description A point, and the time somebody will be there.
+         */
+        WeatherPoint: {
+            /**
+             * Lat
+             * @example 6.9271
+             */
+            lat: number;
+            /**
+             * Lng
+             * @example 79.8612
+             */
+            lng: number;
+            /**
+             * Time
+             * @description Null means now.
+             */
+            time?: string | null;
+        };
+        /**
+         * WeatherSummariesRequest
+         * @description The points to show a small weather badge for.
+         */
+        WeatherSummariesRequest: {
+            /** Points */
+            points: components["schemas"]["WeatherPoint"][];
+        };
+        /**
+         * WeatherSummariesResponse
+         * @description One entry per point, in the order of the request.
+         */
+        WeatherSummariesResponse: {
+            /**
+             * Summaries
+             * @description Null if there is no forecast for that point and time.
+             */
+            summaries: (components["schemas"]["WeatherSummary"] | null)[];
+        };
+        /**
+         * WeatherSummary
+         * @description The weather at one point and time.
+         */
+        WeatherSummary: {
+            condition: components["schemas"]["Condition"];
+            /**
+             * Rain Mm
+             * @description Rain in the whole period.
+             */
+            rain_mm: number;
+            rain_level: components["schemas"]["RainLevel"];
+            /**
+             * Time
+             * Format: date-time
+             * @description Start, Asia/Colombo time.
+             */
+            time: string;
+            /** Is Day */
+            is_day: boolean;
+            /** Temperature C */
+            temperature_c: number;
+            /**
+             * Hours
+             * @description Length of the period: 1, or 6 from about the third day on.
+             */
+            hours: number;
         };
     };
     responses: never;
@@ -1814,6 +2141,151 @@ export interface operations {
             };
             /** @description Service unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    explore_v1_explore_get: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+                radius_km?: components["schemas"]["ExploreRadius"];
+                category?: components["schemas"]["ExploreCategory"] | null;
+                language?: "en" | "si" | "ta";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExploreResponse"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    weather_v1_weather_get: {
+        parameters: {
+            query: {
+                lat: number;
+                lng: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Weather"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    weather_summaries_v1_weather_summaries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WeatherSummariesRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeatherSummariesResponse"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

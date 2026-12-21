@@ -14,6 +14,7 @@ import { ApiErrorState } from '@/components/ApiErrorState';
 import { MapCredit } from '@/components/MapCredit';
 import { BackIcon, IconCircleButton, PinIcon, Skeleton, StatChip } from '@/components/ui';
 import { PlaceActions, useFoundPlace } from '@/features/place';
+import { WeatherCard } from '@/features/weather';
 import { formatDistance } from '@/lib/format';
 import { distanceBetween } from '@/lib/geo';
 import { useTranslation } from '@/lib/i18n';
@@ -53,6 +54,7 @@ export default function FoundPlaceScreen() {
               label={t('place.distanceLabel', { distance })}
             />
           ) : null}
+          <WeatherCard title={place.name} position={place} />
           <PlaceActions
             stop={{
               name: place.name,

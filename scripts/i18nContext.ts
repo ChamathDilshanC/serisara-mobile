@@ -31,6 +31,7 @@ const SCREENS: Record<string, Rule[]> = {
     ['common.readLess', 'Hides it again', 24],
     ['tabs.', 'Symbol at the bottom of the screen, read aloud'],
     ['units.', 'Distance or length of time beside other facts, so keep it short', 34],
+    ['weekdays.', 'Day of the week in a list', 16],
     ['errors.', 'Message when something went wrong'],
     [
       'errors.request',
@@ -115,6 +116,25 @@ const SCREENS: Record<string, Rule[]> = {
     ['place.addToTrip', BUTTON],
     ['place.openTrip', BUTTON],
     ['place.directions', 'Button that shows the way to the place'],
+  ],
+  'Weather (weather.png)': [
+    ['weather.', 'Label of a fact about the weather'],
+    ['weather.title', 'Read aloud before the weather of a place'],
+    ['weather.open', 'What a tap on the weather does, read aloud'],
+    ['weather.now', 'Instead of the time above the first hour', 12],
+    ['weather.unavailable', 'Message when there is no forecast'],
+    ['weather.highLow', 'Highest and lowest temperature of a day, for example "High 31°, low 24°"'],
+    ['weather.updated', 'When the forecast was made. {{time}} is "14:05", for example'],
+    ['weather.hours', 'Heading above a list of hours'],
+    ['weather.days', 'Heading above a list of days'],
+    ['weather.details', 'Heading above facts like wind and humidity'],
+    [
+      'weather.credit',
+      'Before the name of the weather service. "Adapted" means that we changed the data',
+    ],
+    ['weather.conditions.', 'What the weather is like', 30],
+    ['weather.rain.', 'How much it rains', 24],
+    ['weather.uv.', 'How strong the UV radiation is, after a number', 20],
   ],
   'Search (search.png)': [
     ['search.', 'Heading above a list'],
@@ -238,6 +258,22 @@ const RULES = Object.entries(SCREENS)
     rules.map(([prefix, context, maxLength = null]) => ({ prefix, screen, context, maxLength })),
   )
   .sort((a, b) => b.prefix.length - a.prefix.length);
+
+/** Texts whose translations no native speaker has read yet. Remove a line after its review. */
+const UNREVIEWED = [
+  'units.degrees',
+  'units.millimetres',
+  'units.kilometresPerHour',
+  'units.percent',
+  'weekdays.',
+  'weather.',
+];
+
+/** For the column with the notes. Empty if the translations are reviewed. */
+export const reviewNote = (key: string) =>
+  UNREVIEWED.some((prefix) => key.startsWith(prefix))
+    ? 'needs Sinhala review, needs Tamil review'
+    : '';
 
 /** @throws Error if no rule fits, so that a new group of texts cannot be forgotten. */
 export function contextOf(key: string): TextContext {

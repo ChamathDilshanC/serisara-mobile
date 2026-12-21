@@ -22,6 +22,7 @@ import {
   replaceStops,
   updateTrip,
 } from './trips';
+import { weatherAt } from './weather';
 
 /** Long enough to see loading states. Tests do not wait. */
 const DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 400;
@@ -160,6 +161,11 @@ const HANDLERS: [string, RegExp, Handler][] = [
       return found ? ok(found) : missing('place_not_found');
     },
   ],
+  [
+    'GET',
+    /^\/v1\/weather$/,
+    ({ query }) => ok(weatherAt(Number(query.get('lat')), Number(query.get('lng')))),
+  ],
   ['POST', /^\/v1\/routes\/compute$/, ({ body }) => ok(computeRoutes(body))],
   ['GET', /^\/v1\/trips$/, () => ok(listTrips())],
   [
@@ -193,7 +199,7 @@ const HANDLERS: [string, RegExp, Handler][] = [
 ];
 
 /** Everything else needs an account, because it counts towards a limit or belongs to one person. */
-const OPEN_TO_GUESTS = /^\/v1\/discover\//;
+const OPEN_TO_GUESTS = /^\/v1\/(discover\/|weather)/;
 
 /** Answers a request the way the API would. */
 export async function answer(request: Request): Promise<Response> {

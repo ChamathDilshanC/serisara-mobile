@@ -21,7 +21,21 @@
     "kilometres": "{{value}} km",
     "minutes": "{{minutes}} min",
     "hours": "{{hours}} h",
-    "hoursMinutes": "{{hours}} h {{minutes}} min"
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "degrees": "{{value}}°",
+    "millimetres": "{{value}} mm",
+    "kilometresPerHour": "{{value}} km/h",
+    "percent": "{{value}}%"
+  },
+  "weekdays": {
+    "today": "Today",
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "sat": "Saturday"
   },
   "home": {
     "hello": "Hi, {{name}} 👋",
@@ -193,6 +207,49 @@
     "openTrip": "Open trip",
     "tripFull": "The trip has 10 stops, which is the maximum.",
     "directions": "Directions"
+  },
+  "weather": {
+    "title": "Weather",
+    "open": "Shows the whole forecast",
+    "now": "Now",
+    "unavailable": "The weather is not available right now.",
+    "highLow": "High {{high}}, low {{low}}",
+    "updated": "Forecast as of {{time}}",
+    "hours": "Next 24 hours",
+    "days": "Next days",
+    "details": "Right now",
+    "feelsLike": "Feels like",
+    "rainfall": "Rainfall",
+    "wind": "Wind",
+    "humidity": "Humidity",
+    "uvIndex": "UV index",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "credit": "Forecast, adapted from",
+    "conditions": {
+      "clear": "Clear sky",
+      "mostly_clear": "Mostly clear",
+      "partly_cloudy": "Partly cloudy",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "light_rain": "Light rain",
+      "rain": "Rain",
+      "heavy_rain": "Heavy rain",
+      "thunderstorm": "Thunderstorm"
+    },
+    "rain": {
+      "none": "No rain",
+      "light": "Light rain",
+      "moderate": "Moderate rain",
+      "heavy": "Heavy rain"
+    },
+    "uv": {
+      "low": "Low",
+      "moderate": "Moderate",
+      "high": "High",
+      "veryHigh": "Very high",
+      "extreme": "Extreme"
+    }
   },
   "search": {
     "recent": "Recent searches",

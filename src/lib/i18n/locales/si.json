@@ -21,7 +21,21 @@
     "kilometres": "කි.මී. {{value}}",
     "minutes": "මිනි. {{minutes}}",
     "hours": "පැය {{hours}}",
-    "hoursMinutes": "පැය {{hours}} මිනි. {{minutes}}"
+    "hoursMinutes": "පැය {{hours}} මිනි. {{minutes}}",
+    "degrees": "{{value}}°",
+    "millimetres": "මි.මී. {{value}}",
+    "kilometresPerHour": "පැයට කි.මී. {{value}}",
+    "percent": "{{value}}%"
+  },
+  "weekdays": {
+    "today": "අද",
+    "sun": "ඉරිදා",
+    "mon": "සඳුදා",
+    "tue": "අඟහරුවාදා",
+    "wed": "බදාදා",
+    "thu": "බ්‍රහස්පතින්දා",
+    "fri": "සිකුරාදා",
+    "sat": "සෙනසුරාදා"
   },
   "home": {
     "hello": "ආයුබෝවන්, {{name}} 👋",
@@ -193,6 +207,49 @@
     "openTrip": "ගමන විවෘත කරන්න",
     "tripFull": "ගමනේ උපරිමය වන නැවතුම් 10ක් ඇත.",
     "directions": "මාර්ගය පෙන්වන්න"
+  },
+  "weather": {
+    "title": "කාලගුණය",
+    "open": "සම්පූර්ණ අනාවැකිය පෙන්වයි",
+    "now": "දැන්",
+    "unavailable": "කාලගුණ තොරතුරු දැන් ලබා ගත නොහැක.",
+    "highLow": "උපරිම {{high}}, අවම {{low}}",
+    "updated": "{{time}} වන විට අනාවැකිය",
+    "hours": "ඉදිරි පැය 24",
+    "days": "ඉදිරි දින",
+    "details": "මේ මොහොතේ",
+    "feelsLike": "දැනෙන උෂ්ණත්වය",
+    "rainfall": "වර්ෂාපතනය",
+    "wind": "සුළඟ",
+    "humidity": "ආර්ද්‍රතාව",
+    "uvIndex": "UV දර්ශකය",
+    "sunrise": "හිරු උදාව",
+    "sunset": "හිරු බැසීම",
+    "credit": "අනාවැකියේ මූලාශ්‍රය (සකස් කර ඇත):",
+    "conditions": {
+      "clear": "පැහැදිලි අහස",
+      "mostly_clear": "බොහෝ දුරට පැහැදිලියි",
+      "partly_cloudy": "තරමක් වලාකුළු සහිතයි",
+      "cloudy": "වලාකුළු සහිතයි",
+      "fog": "මීදුම",
+      "light_rain": "සුළු වැසි",
+      "rain": "වැසි",
+      "heavy_rain": "තද වැසි",
+      "thunderstorm": "ගිගුරුම් සහිත වැසි"
+    },
+    "rain": {
+      "none": "වැසි නැත",
+      "light": "සුළු වැසි",
+      "moderate": "මධ්‍යම වැසි",
+      "heavy": "තද වැසි"
+    },
+    "uv": {
+      "low": "අඩුයි",
+      "moderate": "මධ්‍යමයි",
+      "high": "ඉහළයි",
+      "veryHigh": "ඉතා ඉහළයි",
+      "extreme": "අන්තරායකාරීයි"
+    }
   },
   "search": {
     "recent": "මෑත සෙවීම්",

@@ -17,7 +17,7 @@ The screenshots in [design/reference](design/reference) are **style references o
 | Tab bar | Outlined icons; the active one is filled, with a red dot below | Home, Trips, Saved, Profile |
 | Details hero | Large rounded photo, two circle buttons, glass panel with a fact on the right | The fact is the distance from you. Serisara sells nothing, so no screen shows an amount of money |
 | Tabs | Bold active, grey inactive | Overview, Details, Tips |
-| Stat chips | Duration, weather, rating | Visit time, category, rating. Weather is an extension point, see below |
+| Stat chips | Duration, weather, rating | Visit time, category, rating. The weather has its own card above the tabs |
 | Body text | Grey, fading out at the bottom | The same, with "Read more" |
 | Main button | Full-width near-black pill with a paper plane | "Add to trip". A secondary button opens directions. No booking |
 
@@ -36,6 +36,7 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 | `surface-strong` | `#E6E6E6` | Loading shapes | Decorative |
 | `accent` | `#E5383B` | Active tab dot, saved heart on white, border of a field with an error | 4.2 on white, for icons and large text |
 | `danger` | `#C62828` | Error texts, button that deletes the account | 5.6 on white, and white on it |
+| `sky-day`, `sky-night` | `#A9CBEA`, `#3D5277` | Behind the animated weather icons, whose white clouds cannot be seen on white | Decorative, the weather is always written beside the icon |
 | `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
 
@@ -82,6 +83,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `PlaceRow` | Compact line of a place for lists |
 | `TextField`, `ToggleRow` | Input with label, hint and error; switch whose whole row can be tapped |
 | `SectionHeader`, `StatChip` | |
+| `FadeIn` | New content rises by 8 points and appears within 220 ms, at once with reduced motion |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
 | `ConfirmSheet` | Before something that cannot be undone. The button names the action. `isDestructive` makes it red |
@@ -92,6 +94,16 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
 
 Icons come from Lucide (ISC licence), one import each in `icons.ts`.
+
+### Weather
+
+The weather feature has its own icons, 12 animations of [Meteocons](https://github.com/basmilius/meteocons) (MIT licence, notice in `assets/weather`), drawn by Lottie. In a browser, still Lucide icons take their place.
+
+| Part | Notes |
+| --- | --- |
+| `WeatherCard` | Icon, temperature, sky, high and low. A tap opens the panel. Without a forecast it is one line that asks again after a tap, because the rest of the screen works without it |
+| `WeatherSheet` | Now, 24 hours, facts, up to 7 days. A bar compares the temperatures of the days |
+| `WeatherCredit` | Wherever a forecast is shown: "MET Norway" and "CC BY 4.0" as links, and the word "adapted". The licence requires all three |
 
 ## States
 
@@ -105,7 +117,7 @@ Icons come from Lucide (ISC licence), one import each in `icons.ts`.
 
 ## Motion
 
-150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. The only endless movement is the slow pulse of `Skeleton`.
+150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists are still.
 
 Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render.
 
@@ -131,6 +143,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | --- | --- |
 | Home | [home.png](design/screenshots/home.png) |
 | Place details | [place-details.png](design/screenshots/place-details.png) |
+| Weather. The browser shows still icons, the app animated ones | [weather.png](design/screenshots/weather.png) |
 | Search | [search.png](design/screenshots/search.png), [filters.png](design/screenshots/filters.png) |
 | Trip planner | [trip.png](design/screenshots/trip.png), [stop.png](design/screenshots/stop.png) |
 | Route | [route.png](design/screenshots/route.png) |
@@ -140,9 +153,5 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Profile | [profile.png](design/screenshots/profile.png) |
 | Deleting the account | [delete-account.png](design/screenshots/delete-account.png), [delete-account-confirm.png](design/screenshots/delete-account-confirm.png) |
 | Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
-
-## Extension points
-
-**Weather** is not in version 1, because no weather service was chosen. `StatChip` takes any icon and text, and the stat row of the details screen takes a list of chips, so adding one needs no change to either.
 
 There is no Brand Book. Creating one needs an explicit request.

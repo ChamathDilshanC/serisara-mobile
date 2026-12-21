@@ -17,6 +17,18 @@ units.kilometres,All screens,"Distance or length of time beside other facts, so 
 units.minutes,All screens,"Distance or length of time beside other facts, so keep it short",34,{{minutes}} min,මිනි. {{minutes}},,{{minutes}} நிமி.,,
 units.hours,All screens,"Distance or length of time beside other facts, so keep it short",34,{{hours}} h,පැය {{hours}},,{{hours}} மணி.,,
 units.hoursMinutes,All screens,"Distance or length of time beside other facts, so keep it short",34,{{hours}} h {{minutes}} min,පැය {{hours}} මිනි. {{minutes}},,{{hours}} மணி. {{minutes}} நிமி.,,
+units.degrees,All screens,"Distance or length of time beside other facts, so keep it short",34,{{value}}°,{{value}}°,,{{value}}°,,"needs Sinhala review, needs Tamil review"
+units.millimetres,All screens,"Distance or length of time beside other facts, so keep it short",34,{{value}} mm,මි.මී. {{value}},,{{value}} மி.மீ.,,"needs Sinhala review, needs Tamil review"
+units.kilometresPerHour,All screens,"Distance or length of time beside other facts, so keep it short",34,{{value}} km/h,පැයට කි.මී. {{value}},,மணிக்கு {{value}} கி.மீ.,,"needs Sinhala review, needs Tamil review"
+units.percent,All screens,"Distance or length of time beside other facts, so keep it short",34,{{value}}%,{{value}}%,,{{value}}%,,"needs Sinhala review, needs Tamil review"
+weekdays.today,All screens,Day of the week in a list,16,Today,අද,,இன்று,,"needs Sinhala review, needs Tamil review"
+weekdays.sun,All screens,Day of the week in a list,16,Sunday,ඉරිදා,,ஞாயிறு,,"needs Sinhala review, needs Tamil review"
+weekdays.mon,All screens,Day of the week in a list,16,Monday,සඳුදා,,திங்கள்,,"needs Sinhala review, needs Tamil review"
+weekdays.tue,All screens,Day of the week in a list,16,Tuesday,අඟහරුවාදා,,செவ்வாய்,,"needs Sinhala review, needs Tamil review"
+weekdays.wed,All screens,Day of the week in a list,16,Wednesday,බදාදා,,புதன்,,"needs Sinhala review, needs Tamil review"
+weekdays.thu,All screens,Day of the week in a list,16,Thursday,බ්‍රහස්පතින්දා,,வியாழன்,,"needs Sinhala review, needs Tamil review"
+weekdays.fri,All screens,Day of the week in a list,16,Friday,සිකුරාදා,,வெள்ளி,,"needs Sinhala review, needs Tamil review"
+weekdays.sat,All screens,Day of the week in a list,16,Saturday,සෙනසුරාදා,,சனி,,"needs Sinhala review, needs Tamil review"
 home.hello,Home (home.png),Greeting at the top,,"Hi, {{name}} 👋","ආයුබෝවන්, {{name}} 👋",,"வணக்கம், {{name}} 👋",,
 home.helloGuest,Home (home.png),Greeting at the top,,Welcome 👋,ආයුබෝවන් 👋,,வணக்கம் 👋,,
 home.subline,Home (home.png),Below the greeting,,Explore Sri Lanka,ශ්‍රී ලංකාව ගවේෂණය කරන්න,,இலங்கையை ஆராயுங்கள்,,
@@ -132,6 +144,41 @@ place.addToTrip,Place details (place-details.png),Button,,Add to trip,ගමන�
 place.openTrip,Place details (place-details.png),Button,,Open trip,ගමන විවෘත කරන්න,,பயணத்தைத் திற,,
 place.tripFull,Place details (place-details.png),Message,,"The trip has 10 stops, which is the maximum.",ගමනේ උපරිමය වන නැවතුම් 10ක් ඇත.,,பயணத்தில் அதிகபட்சமான 10 நிறுத்தங்கள் உள்ளன.,,
 place.directions,Place details (place-details.png),Button that shows the way to the place,,Directions,මාර්ගය පෙන්වන්න,,வழிகள்,,
+weather.title,Weather (weather.png),Read aloud before the weather of a place,,Weather,කාලගුණය,,வானிலை,,"needs Sinhala review, needs Tamil review"
+weather.open,Weather (weather.png),"What a tap on the weather does, read aloud",,Shows the whole forecast,සම්පූර්ණ අනාවැකිය පෙන්වයි,,முழு முன்னறிவிப்பைக் காட்டும்,,"needs Sinhala review, needs Tamil review"
+weather.now,Weather (weather.png),Instead of the time above the first hour,12,Now,දැන්,,இப்போது,,"needs Sinhala review, needs Tamil review"
+weather.unavailable,Weather (weather.png),Message when there is no forecast,,The weather is not available right now.,කාලගුණ තොරතුරු දැන් ලබා ගත නොහැක.,,வானிலைத் தகவல் இப்போது கிடைக்கவில்லை.,,"needs Sinhala review, needs Tamil review"
+weather.highLow,Weather (weather.png),"Highest and lowest temperature of a day, for example ""High 31°, low 24°""",,"High {{high}}, low {{low}}","උපරිම {{high}}, අවම {{low}}",,"அதிகபட்சம் {{high}}, குறைந்தபட்சம் {{low}}",,"needs Sinhala review, needs Tamil review"
+weather.updated,Weather (weather.png),"When the forecast was made. {{time}} is ""14:05"", for example",,Forecast as of {{time}},{{time}} වන විට අනාවැකිය,,{{time}} நிலவரப்படி முன்னறிவிப்பு,,"needs Sinhala review, needs Tamil review"
+weather.hours,Weather (weather.png),Heading above a list of hours,,Next 24 hours,ඉදිරි පැය 24,,அடுத்த 24 மணிநேரம்,,"needs Sinhala review, needs Tamil review"
+weather.days,Weather (weather.png),Heading above a list of days,,Next days,ඉදිරි දින,,அடுத்த நாட்கள்,,"needs Sinhala review, needs Tamil review"
+weather.details,Weather (weather.png),Heading above facts like wind and humidity,,Right now,මේ මොහොතේ,,இந்த நேரத்தில்,,"needs Sinhala review, needs Tamil review"
+weather.feelsLike,Weather (weather.png),Label of a fact about the weather,,Feels like,දැනෙන උෂ්ණත්වය,,உணரும் வெப்பநிலை,,"needs Sinhala review, needs Tamil review"
+weather.rainfall,Weather (weather.png),Label of a fact about the weather,,Rainfall,වර්ෂාපතනය,,மழையளவு,,"needs Sinhala review, needs Tamil review"
+weather.wind,Weather (weather.png),Label of a fact about the weather,,Wind,සුළඟ,,காற்று,,"needs Sinhala review, needs Tamil review"
+weather.humidity,Weather (weather.png),Label of a fact about the weather,,Humidity,ආර්ද්‍රතාව,,ஈரப்பதம்,,"needs Sinhala review, needs Tamil review"
+weather.uvIndex,Weather (weather.png),Label of a fact about the weather,,UV index,UV දර්ශකය,,UV குறியீடு,,"needs Sinhala review, needs Tamil review"
+weather.sunrise,Weather (weather.png),Label of a fact about the weather,,Sunrise,හිරු උදාව,,சூரிய உதயம்,,"needs Sinhala review, needs Tamil review"
+weather.sunset,Weather (weather.png),Label of a fact about the weather,,Sunset,හිරු බැසීම,,சூரிய அஸ்தமனம்,,"needs Sinhala review, needs Tamil review"
+weather.credit,Weather (weather.png),"Before the name of the weather service. ""Adapted"" means that we changed the data",,"Forecast, adapted from",අනාවැකියේ මූලාශ්‍රය (සකස් කර ඇත):,,முன்னறிவிப்பின் மூலம் (மாற்றியமைக்கப்பட்டது):,,"needs Sinhala review, needs Tamil review"
+weather.conditions.clear,Weather (weather.png),What the weather is like,30,Clear sky,පැහැදිලි අහස,,தெளிவான வானம்,,"needs Sinhala review, needs Tamil review"
+weather.conditions.mostly_clear,Weather (weather.png),What the weather is like,30,Mostly clear,බොහෝ දුරට පැහැදිලියි,,பெரும்பாலும் தெளிவு,,"needs Sinhala review, needs Tamil review"
+weather.conditions.partly_cloudy,Weather (weather.png),What the weather is like,30,Partly cloudy,තරමක් වලාකුළු සහිතයි,,ஓரளவு மேகமூட்டம்,,"needs Sinhala review, needs Tamil review"
+weather.conditions.cloudy,Weather (weather.png),What the weather is like,30,Cloudy,වලාකුළු සහිතයි,,மேகமூட்டம்,,"needs Sinhala review, needs Tamil review"
+weather.conditions.fog,Weather (weather.png),What the weather is like,30,Fog,මීදුම,,மூடுபனி,,"needs Sinhala review, needs Tamil review"
+weather.conditions.light_rain,Weather (weather.png),What the weather is like,30,Light rain,සුළු වැසි,,லேசான மழை,,"needs Sinhala review, needs Tamil review"
+weather.conditions.rain,Weather (weather.png),What the weather is like,30,Rain,වැසි,,மழை,,"needs Sinhala review, needs Tamil review"
+weather.conditions.heavy_rain,Weather (weather.png),What the weather is like,30,Heavy rain,තද වැසි,,கனமழை,,"needs Sinhala review, needs Tamil review"
+weather.conditions.thunderstorm,Weather (weather.png),What the weather is like,30,Thunderstorm,ගිගුරුම් සහිත වැසි,,இடியுடன் கூடிய மழை,,"needs Sinhala review, needs Tamil review"
+weather.rain.none,Weather (weather.png),How much it rains,24,No rain,වැසි නැත,,மழை இல்லை,,"needs Sinhala review, needs Tamil review"
+weather.rain.light,Weather (weather.png),How much it rains,24,Light rain,සුළු වැසි,,லேசான மழை,,"needs Sinhala review, needs Tamil review"
+weather.rain.moderate,Weather (weather.png),How much it rains,24,Moderate rain,මධ්‍යම වැසි,,மிதமான மழை,,"needs Sinhala review, needs Tamil review"
+weather.rain.heavy,Weather (weather.png),How much it rains,24,Heavy rain,තද වැසි,,கனமழை,,"needs Sinhala review, needs Tamil review"
+weather.uv.low,Weather (weather.png),"How strong the UV radiation is, after a number",20,Low,අඩුයි,,குறைவு,,"needs Sinhala review, needs Tamil review"
+weather.uv.moderate,Weather (weather.png),"How strong the UV radiation is, after a number",20,Moderate,මධ්‍යමයි,,மிதமானது,,"needs Sinhala review, needs Tamil review"
+weather.uv.high,Weather (weather.png),"How strong the UV radiation is, after a number",20,High,ඉහළයි,,அதிகம்,,"needs Sinhala review, needs Tamil review"
+weather.uv.veryHigh,Weather (weather.png),"How strong the UV radiation is, after a number",20,Very high,ඉතා ඉහළයි,,மிக அதிகம்,,"needs Sinhala review, needs Tamil review"
+weather.uv.extreme,Weather (weather.png),"How strong the UV radiation is, after a number",20,Extreme,අන්තරායකාරීයි,,அபாயகரம்,,"needs Sinhala review, needs Tamil review"
 search.recent,Search (search.png),Heading above a list,,Recent searches,මෑත සෙවීම්,,சமீபத்திய தேடல்கள்,,
 search.clearRecent,Search (search.png),Link that empties the list of recent searches,20,Clear,මකන්න,,அழி,,
 search.ours,Search (search.png),"Heading above our own places. Keep the name ""Serisara""",,On Serisara,Serisara හි,,Serisara இல்,,
