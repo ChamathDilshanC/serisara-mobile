@@ -62,6 +62,7 @@ Gradients, also in the tokens:
 | Radius | `tile` 8, `chip` 12, `panel` 16, `card` 20, `sheet` 28, `pill` 999 for buttons |
 | Spacing | 4-point grid: 4, 8, 12, 16, 24, 32, 48. Screen margin 24 |
 | Elevation | One soft shadow, `0 12px 30px` in a blue-grey at 12 % |
+| Rings | `rings.action`, `rings.danger`, `rings.success`: a 3-point ring at 16 to 18 % around a field with the focus, an error or an accepted value. The border in the full colour carries the meaning |
 | Glass | Blur 40 behind light glass on iOS. Android draws the tinted colour without blur, which looks the same on a smooth gradient and stays fast on mid-range phones |
 | Touch target | At least 44 × 44 |
 
@@ -120,6 +121,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `ConfirmSheet` | Before something that cannot be undone. The button names the action. `isDestructive` makes it red |
 | `OfflineFrame` | Dark line above every screen while there is no connection |
 | `PrimaryButton` | A pill, near-black. Also outlined, as `secondary`, and red, as `danger`. Red is kept for deleting the account, so that it stays a warning |
+| `OtpInput` | A code with one box per digit, typed into one hidden field: typing moves on, backspace empties the box before the caret, a pasted code fills all boxes, and phones offer the code (`oneTimeCode` on iOS, `sms-otp` for the autofill service on Android). The active box has a blue ring and a blinking caret; a wrong code turns the boxes red and shakes them once; an accepted one turns them green. Screen readers read the one field, its value and the hint or error. With reduced motion the caret stands still and nothing rolls or shakes |
 | `GoogleButton` | In the sign-in feature. Google's rules require its logo in the original colours and no other icon |
 | `TabBar` | A floating pill of light glass. Icon and name for every tab; the active one is a near-black pill. Long names shrink to at most 75 % instead of wrapping: the longest Tamil names need about 80 % on a phone 375 points wide. Browsers cannot shrink text, so there they are cut off |
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
@@ -196,7 +198,7 @@ Animate with `Animated` from React Native, started in an effect. Do not use the 
 
 ## Screenshots
 
-Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. All were taken again on 2026-12-22 after the redesign. Sign-in, the code and deleting the account still show the code field that a later change replaces.
+Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. All were taken again on 2026-12-22 after the redesign.
 
 | Screen | Image |
 | --- | --- |

@@ -3,14 +3,14 @@
  * @description First step of the sign-in: the email address, or Google.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module features/auth/EmailStep
  */
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { PrimaryButton, TextField } from '@/components/ui';
+import { GlassPanel, PrimaryButton, TextField } from '@/components/ui';
 import { auth } from '@/lib/auth';
 import { useTranslation } from '@/lib/i18n';
 
@@ -46,7 +46,7 @@ export function EmailStep({ email, onChange, onSent }: EmailStepProps) {
   const error = isChecked && !isEmail(address) ? t('auth.errors.invalidEmail') : messageOf(send);
 
   return (
-    <View className="gap-5">
+    <GlassPanel tone="light" className="rounded-sheet" contentClassName="gap-5 p-5">
       <TextField
         label={t('auth.email')}
         value={email}
@@ -83,6 +83,6 @@ export function EmailStep({ email, onChange, onSent }: EmailStepProps) {
           ) : null}
         </View>
       ) : null}
-    </View>
+    </GlassPanel>
   );
 }

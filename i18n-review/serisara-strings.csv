@@ -291,19 +291,21 @@ route.waze,Route (route.png),"Button. Keep the name ""Waze""",,Open destination 
 route.noForecast,Route (route.png),Below the stops if the weather is unknown for one of them,,There is no forecast for some stops at their arrival time.,සමහර නැවතුම් සඳහා එම වේලාවට කාලගුණ අනාවැකියක් නොමැත.,,சில நிறுத்தங்களுக்கு அந்த நேரத்திற்கான முன்னறிவிப்பு இல்லை.,,"needs Sinhala review, needs Tamil review"
 auth.signIn,"Sign-in (sign-in.png, code.png)",Button,,Sign in,පුරනය වන්න,,உள்நுழை,,
 auth.signOut,"Sign-in (sign-in.png, code.png)",Button,,Sign out,වරන්න,,வெளியேறு,,
-auth.title,"Sign-in (sign-in.png, code.png)",Title of the screen,,Sign in,පුරනය වන්න,,உள்நுழைக,,
-auth.text,"Sign-in (sign-in.png, code.png)",Text on the screen,,We send a code to your email. No password needed.,අපි ඔබේ විද්‍යුත් තැපෑලට කේතයක් එවන්නෙමු. මුරපදයක් අවශ්‍ය නැත.,,உங்கள் மின்னஞ்சலுக்குக் குறியீட்டை அனுப்புவோம். கடவுச்சொல் தேவையில்லை.,,
+auth.welcome,"Sign-in (sign-in.png, code.png)",Title of the screen,,"Welcome, traveller","ආයුබෝවන්, සංචාරකය",,"வணக்கம், பயணியே",,"needs Sinhala review, needs Tamil review"
+auth.welcomeText,"Sign-in (sign-in.png, code.png)",Text below the title,,Sign in to keep your trips and saved places on all your devices. No password needed.,ඔබේ ගමන් සහ සුරැකි ස්ථාන ඔබේ සියලු උපාංගවල තබා ගැනීමට පුරනය වන්න. මුරපදයක් අවශ්‍ය නැත.,,உங்கள் பயணங்களையும் சேமித்த இடங்களையும் உங்கள் எல்லா சாதனங்களிலும் வைத்திருக்க உள்நுழையுங்கள். கடவுச்சொல் தேவையில்லை.,,"needs Sinhala review, needs Tamil review"
 auth.email,"Sign-in (sign-in.png, code.png)",Label of a field,,Email address,විද්‍යුත් තැපැල් ලිපිනය,,மின்னஞ்சல் முகவரி,,
 auth.emailHint,"Sign-in (sign-in.png, code.png)",Small text below the field,,New here? The account is created automatically.,අලුත් ද? ගිණුම ස්වයංක්‍රීයව සෑදේ.,,புதியவரா? கணக்கு தானாக உருவாக்கப்படும்.,,
 auth.sendCode,"Sign-in (sign-in.png, code.png)",Button,,Send code,කේතය එවන්න,,குறியீட்டை அனுப்பு,,
 auth.or,"Sign-in (sign-in.png, code.png)",Between two ways to sign in,10,or,හෝ,,அல்லது,,
 auth.google,"Sign-in (sign-in.png, code.png)","Button. Keep the name ""Google""",,Continue with Google,Google සමඟ ඉදිරියට යන්න,,Google மூலம் தொடரவும்,,
-auth.codeTitle,"Sign-in (sign-in.png, code.png)",Title of the second step,,Enter the code,කේතය ඇතුළත් කරන්න,,குறியீட்டை உள்ளிடவும்,,
+auth.checkEmail,"Sign-in (sign-in.png, code.png)",Title of the second step,,Check your email,ඔබේ විද්‍යුත් තැපෑල පරීක්ෂා කරන්න,,உங்கள் மின்னஞ்சலைப் பாருங்கள்,,"needs Sinhala review, needs Tamil review"
 auth.codeText,"Sign-in (sign-in.png, code.png)",Says where the code was sent. {{email}} is an address,,Sent to {{email}},{{email}} වෙත යවන ලදී,,{{email}} க்கு அனுப்பப்பட்டது,,
+auth.codeSent,"Sign-in (sign-in.png, code.png)",Below the title of the second step. {{email}} is an address,,We sent a 6-digit code to {{email}}.,අපි ඉලක්කම් 6ක කේතයක් {{email}} වෙත එව්වෙමු.,,6 இலக்கக் குறியீட்டை {{email}} க்கு அனுப்பினோம்.,,"needs Sinhala review, needs Tamil review"
 auth.code,"Sign-in (sign-in.png, code.png)",Label of a field,,Code,කේතය,,குறியீடு,,
-auth.codeHint,"Sign-in (sign-in.png, code.png)",Small text below the field,,"6 digits, valid for one hour","ඉලක්කම් 6ක්, පැයක් වලංගුයි",,"6 இலக்கங்கள், ஒரு மணி நேரம் செல்லுபடியாகும்",,
+auth.codeHint,"Sign-in (sign-in.png, code.png)",Small text below the boxes of the code,,"6 digits, valid for one hour","ඉලක්කම් 6ක්, පැයක් වලංගුයි",,"6 இலக்கங்கள், ஒரு மணி நேரம் செல்லுபடியாகும்",,
+auth.codeAccepted,"Sign-in (sign-in.png, code.png)",Below the boxes of the code once it is accepted,32,Code accepted.,කේතය පිළිගන්නා ලදී.,,குறியீடு ஏற்கப்பட்டது.,,"needs Sinhala review, needs Tamil review"
 auth.resend,"Sign-in (sign-in.png, code.png)",Button,,Send a new code,නව කේතයක් එවන්න,,புதிய குறியீட்டை அனுப்பு,,
-auth.resendIn,"Sign-in (sign-in.png, code.png)",The same button while it counts down the seconds,,New code in {{seconds}} s,නව කේතයක් තත්. {{seconds}}කින්,,{{seconds}} வி. இல் புதிய குறியீடு,,
+auth.resendIn,"Sign-in (sign-in.png, code.png)",The same button while it counts down the seconds. {{seconds}} is a number,,New code in {{seconds}} s,නව කේතයක් තත්. {{seconds}}කින්,,{{seconds}} வி. இல் புதிய குறியீடு,,
 auth.spam,"Sign-in (sign-in.png, code.png)",Text on the screen,,Nothing there? Look in your spam folder.,කිසිවක් නැද්ද? අයාචිත තැපෑල බලන්න.,,எதுவும் வரவில்லையா? ஸ்பேம் கோப்புறையைப் பாருங்கள்.,,
 auth.changeEmail,"Sign-in (sign-in.png, code.png)","Arrow at the top left, read aloud",,Change email address,විද්‍යුත් තැපැල් ලිපිනය වෙනස් කරන්න,,மின்னஞ்சல் முகவரியை மாற்று,,
 auth.demo,"Sign-in (sign-in.png, code.png)",Only in the demonstration without a server,,Demo mode: use any address and the code {{code}}.,ආදර්ශන ප්‍රකාරය: ඕනෑම ලිපිනයක් සහ {{code}} කේතය භාවිත කරන්න.,,மாதிரி முறை: எந்த முகவரியையும் {{code}} குறியீட்டையும் பயன்படுத்தவும்.,,

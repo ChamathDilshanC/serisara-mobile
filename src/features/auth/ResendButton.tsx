@@ -3,13 +3,14 @@
  * @description Asks for another email, at most once a minute.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module features/auth/ResendButton
  */
 import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, Text } from 'react-native';
 
-import { PrimaryButton } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
+import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
 
 interface ResendButtonProps {
   /** Number of emails sent so far. Every change starts the wait again. */
@@ -35,13 +36,27 @@ export function ResendButton({ sent, onPress, isBusy, isDisabled = false }: Rese
     );
     return () => clearInterval(timer);
   }, [isWaiting, sent]);
+  const label = isWaiting ? t('auth.resendIn', { seconds: wait.left }) : t('auth.resend');
+  const isBlocked = isDisabled || isWaiting || isBusy;
+  // A quiet text button: while it waits it is grey, then it turns into a link in blue.
   return (
-    <PrimaryButton
-      variant="secondary"
-      label={isWaiting ? t('auth.resendIn', { seconds: wait.left }) : t('auth.resend')}
-      isBusy={isBusy}
-      isDisabled={isDisabled || isWaiting}
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      aria-disabled={isBlocked}
+      aria-busy={isBusy}
+      disabled={isBlocked}
       onPress={onPress}
-    />
+      className="min-h-touch flex-row items-center justify-center gap-2 self-center px-4 active:opacity-70"
+    >
+      <Text
+        maxFontSizeMultiplier={MAX_FONT_SCALE}
+        style={{ fontVariant: ['tabular-nums'] }}
+        className={`font-label text-caption ${isWaiting || isDisabled ? 'text-muted' : 'text-action'}`}
+      >
+        {label}
+      </Text>
+      {isBusy ? <ActivityIndicator color={colors.action} /> : null}
+    </Pressable>
   );
 }

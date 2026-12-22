@@ -64,6 +64,17 @@ const NAME =
   'L3856 -98Q3839 -46 3794 -19Q3749 8 3678 8Z';
 
 /** @param height - In points. The width follows from it. */
+/** The road of the mark in white, large and faint, behind the sign-in. Hidden from screen readers. */
+export function LogoWatermark({ size }: { size: number }) {
+  return (
+    <View aria-hidden pointerEvents="none" style={{ width: size, height: size }}>
+      <Svg viewBox="0 0 100 100" width={size} height={size}>
+        <Path d={ROAD} fill={colors.surface} opacity={0.5} />
+      </Svg>
+    </View>
+  );
+}
+
 export function Logo({ height }: { height: number }) {
   const width = height * RATIO;
   return (
