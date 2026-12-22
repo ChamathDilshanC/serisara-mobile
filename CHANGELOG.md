@@ -27,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 - Adding a place from Explore to the planned trip, a new one or a saved one.
 - A start time for trips: now, or a day and time within the next nine days. Arrival times count from it, and it is saved with the trip.
 - The weather at each stop of a route at the time of arrival.
+- An intro of three pages at the first start, with moving pictures that stand still with reduced motion: places around you, planning a trip and driving it with Google Maps, then weather, offline trips and the choice of language. Skip or "Get started" lead to sign-in. Profile, Settings shows it again.
 
 ### Changed
 

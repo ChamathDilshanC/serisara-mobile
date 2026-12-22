@@ -4,15 +4,17 @@
  *   would add every icon to the bundle.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module components/ui/icons
  */
 export type { LucideIcon as Icon } from 'lucide-react-native';
 
 export { default as ArrowDownIcon } from 'lucide-react-native/icons/arrow-down';
+export { default as ArrowRightIcon } from 'lucide-react-native/icons/arrow-right';
 export { default as ArrowUpIcon } from 'lucide-react-native/icons/arrow-up';
 export { default as BackIcon } from 'lucide-react-native/icons/chevron-left';
 export { default as BookmarkIcon } from 'lucide-react-native/icons/bookmark';
+export { default as IntroIcon } from 'lucide-react-native/icons/book-open';
 export { default as ClockIcon } from 'lucide-react-native/icons/clock';
 export { default as CloseIcon } from 'lucide-react-native/icons/x';
 export { default as DirectionsIcon } from 'lucide-react-native/icons/route';

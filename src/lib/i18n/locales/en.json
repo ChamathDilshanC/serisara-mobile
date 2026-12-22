@@ -133,7 +133,9 @@
     "unsentText": "Changes that are not uploaded yet: {{changes}}. Connect to the internet first to keep them.",
     "unsentConfirm": "Sign out anyway",
     "language": "Language",
-    "settings": "Settings"
+    "settings": "Settings",
+    "intro": "Show the intro again",
+    "introHint": "Three pages about what Serisara can do"
   },
   "errors": {
     "request": "Request {{id}}",
@@ -483,5 +485,35 @@
     "version": "Version {{version}}",
     "demoVersion": "Version {{version}}, demo mode",
     "noServer": "The demo has no server, so this page cannot be opened here."
+  },
+  "intro": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Get started",
+    "page": "Page {{page}} of {{count}}",
+    "discover": {
+      "title": "Discover what is around you",
+      "text": "Temples, waterfalls, viewpoints and hidden places near you or any town, with our own picks first."
+    },
+    "plan": {
+      "title": "Plan the day, stop by stop",
+      "text": "Add stops, say how long you stay, and see when you arrive. Then drive there with Google Maps or Waze."
+    },
+    "ready": {
+      "title": "Ready for every road",
+      "text": "The weather at each stop, saved trips without a signal, and every screen in English, Sinhala or Tamil."
+    },
+    "nearYou": "{{temperature}} near you",
+    "leave": "Leave {{time}}",
+    "at": "At {{time}}",
+    "offline": "Saved offline",
+    "googleMaps": "Google Maps",
+    "places": {
+      "tooth": "Temple of the Tooth",
+      "lake": "Kandy Lake",
+      "bridge": "Nine Arch Bridge",
+      "peak": "Little Adam's Peak",
+      "falls": "Ravana Falls"
+    }
   }
 }

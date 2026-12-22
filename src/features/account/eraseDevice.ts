@@ -3,11 +3,12 @@
  * @description Removes everything the app keeps on this device after the account is gone.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/account/eraseDevice
  */
 import { Image } from 'expo-image';
 
+import { INTRO_KEY } from '@/features/onboarding';
 import { useRecents } from '@/features/search';
 import { resetAnalytics } from '@/lib/analytics';
 import { auth } from '@/lib/auth';
@@ -18,11 +19,16 @@ import { storage } from '@/lib/storage';
 import { useExploreSearch } from '@/stores/exploreSearch';
 import { useTripDraft } from '@/stores/tripDraft';
 
-/** The language belongs to the device and not to the account, so the app stays readable. */
+/**
+ * The language and whether the intro was shown belong to the device and not to the account, so
+ * the app stays readable and does not start over.
+ */
+const DEVICE_KEYS = [LANGUAGE_KEY, INTRO_KEY];
+
 function eraseSettings() {
-  const language = storage.getItem(LANGUAGE_KEY);
+  const kept = DEVICE_KEYS.map((key) => [key, storage.getItem(key)] as const);
   storage.clear();
-  if (language) storage.setItem(LANGUAGE_KEY, language);
+  for (const [key, value] of kept) if (value) storage.setItem(key, value);
 }
 
 /** Signing out comes first, so that the sync has stopped before its data goes away. */

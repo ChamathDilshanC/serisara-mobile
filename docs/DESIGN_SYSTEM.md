@@ -53,6 +53,8 @@ Gradients, also in the tokens:
 | `skies.rain` | `#1F2935`, `#364353`, `#4E5A68` | Rain and thunderstorms |
 | `skies.night` | `#0A1330`, `#18285A`, `#2E3F7A` | Clear nights |
 
+`illustration` holds the colours of the pictures of the intro: the glow, the road, the tiles of a temple and of nature, sun, cloud and rain, and `#BFD0E0` for the page dots that are not current. They are decoration only: no text stands on them, and the current dot is also wider and named for screen readers.
+
 ## Shape, space and depth
 
 | Scale | Values |
@@ -145,6 +147,16 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 | Fewer than 5 places | Offers a larger distance. The app never enlarges it by itself |
 | `AddToTripSheet` | The planned trip, a new one or a saved one. A planned trip is replaced only after a question |
 
+### Intro
+
+Three pages at the first start, in `src/features/onboarding`: discover places, plan a trip and hand it to Google Maps, then weather, offline and languages. The tab layout opens it as long as the device has not shown it; a link to another screen opens that screen directly. Skip and "Get started" both end it, at sign-in, or where it was opened for someone who is signed in. Profile, Settings, "Show the intro again" opens it once more. Deleting the account keeps the mark, like the language.
+
+| Part | Notes |
+| --- | --- |
+| Pager | Swipe or Next. Pages out of view are hidden from screen readers, and the title of a new page is read out. The dots follow the finger and are named "Page 2 of 3" |
+| Pictures | Drawn with SVG in units of 342 points and scaled to the room that the text leaves, at most 1.2 times. Hidden from screen readers; their texts keep their size. Place names are those of our own places |
+| Languages | The last page offers English, Sinhala and Tamil as on Profile, because its text promises them |
+
 ### Start time and route
 
 | Part | Notes |
@@ -164,7 +176,7 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 
 ## Motion
 
-150 to 300 ms, only to explain a change; a sky fades over 600 ms. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists move once or not at all.
+150 to 300 ms, only to explain a change; a sky fades over 600 ms. With reduced motion switched on, movement is replaced by an immediate change. Only three things move endlessly: the slow pulse of `Skeleton`, the large weather icon while its screen is open, and the picture of the intro page in view. The intro waits for the system's answer about reduced motion before anything moves. Weather icons in lists move once or not at all.
 
 Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render. An `Animated.View` takes styles only: in browsers its classes have no effect, so they go on a view inside. ESLint checks this.
 
@@ -200,6 +212,7 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Sign-in, with the links to the terms and the privacy policy | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
 | Profile | [profile.png](design/screenshots/profile.png) |
 | Deleting the account | [delete-account.png](design/screenshots/delete-account.png), [delete-account-confirm.png](design/screenshots/delete-account-confirm.png) |
+| Intro | [intro-discover.png](design/screenshots/intro-discover.png), [intro-plan.png](design/screenshots/intro-plan.png), [intro-ready.png](design/screenshots/intro-ready.png). Still pictures of moving scenes |
 | Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [home-tamil.png](design/screenshots/home-tamil.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
 
 There is a short [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md), but no Brand Book. Creating one needs an explicit request.

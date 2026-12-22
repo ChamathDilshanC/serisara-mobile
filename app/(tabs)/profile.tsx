@@ -10,7 +10,14 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Backdrop, ListRow, ProfileIcon, SectionHeader, TrashIcon } from '@/components/ui';
+import {
+  Backdrop,
+  IntroIcon,
+  ListRow,
+  ProfileIcon,
+  SectionHeader,
+  TrashIcon,
+} from '@/components/ui';
 import { AboutSection } from '@/features/about';
 import { RequireSignIn } from '@/features/auth';
 import { LanguageSection, ProfileCard } from '@/features/profile';
@@ -41,6 +48,12 @@ export default function ProfileScreen() {
         <View className="gap-5 px-screen pt-10">
           <SectionHeader title={t('profile.settings')} />
           <LanguageSection />
+          <ListRow
+            icon={IntroIcon}
+            title={t('profile.intro')}
+            details={t('profile.introHint')}
+            onPress={() => router.push('/intro')}
+          />
           {isMember ? (
             <ListRow
               icon={TrashIcon}
