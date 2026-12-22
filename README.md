@@ -43,7 +43,6 @@ To try the app on an Android phone, with or without a laptop, follow the [phone 
 | Path | Content |
 | --- | --- |
 | `app/` | Routes |
-| `assets/fonts/` | Company, the font of the headings. Commercial licence of the maintainer: do not pass it on |
 | `assets/weather/` | Animated weather icons of Meteocons, MIT licence |
 | `src/features/` | Hooks, logic and components per area |
 | `src/components/ui/` | Shared components |

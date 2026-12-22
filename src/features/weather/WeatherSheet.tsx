@@ -51,7 +51,7 @@ const FACT_ICON_SIZE = 20;
 function Part({ title, children }: { title: string; children: ReactNode }) {
   return (
     <View className="gap-3">
-      <Text accessibilityRole="header" className="font-title text-heading text-ink">
+      <Text accessibilityRole="header" className="font-heading text-heading text-ink">
         {title}
       </Text>
       {children}

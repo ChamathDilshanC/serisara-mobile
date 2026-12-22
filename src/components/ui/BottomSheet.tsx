@@ -44,11 +44,11 @@ export function BottomSheet({ isOpen, title, closeLabel, onClose, children }: Bo
         />
         <View
           accessibilityViewIsModal
-          className="max-h-[85%] rounded-t-card bg-surface px-screen pt-5"
+          className="max-h-[85%] rounded-t-sheet bg-surface px-screen pt-5"
           style={{ paddingBottom: bottom + 24 }}
         >
           <View className="mb-4 flex-row items-center justify-between gap-4">
-            <Text accessibilityRole="header" className="flex-1 font-title text-heading text-ink">
+            <Text accessibilityRole="header" className="flex-1 font-heading text-heading text-ink">
               {title}
             </Text>
             <IconCircleButton tone="plain" icon={CloseIcon} label={closeLabel} onPress={onClose} />

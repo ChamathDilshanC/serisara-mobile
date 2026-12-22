@@ -1,8 +1,19 @@
-const { colors, fonts, radii, type } = require('./src/theme/tokens');
+const plugin = require('tailwindcss/plugin');
+
+const { colors, fontFaces, fonts, radii, type } = require('./src/theme/tokens');
 
 const px = (value) => `${value}px`;
 const mapValues = (object, change) =>
   Object.fromEntries(Object.entries(object).map(([key, value]) => [key, change(value)]));
+
+/** The fonts of Latin letters, until FontScope sets those of the language. */
+const fontVariables = plugin(({ addBase }) => {
+  addBase({
+    ':root': Object.fromEntries(
+      Object.entries(fontFaces.latin).map(([role, name]) => [`--font-${role}`, name]),
+    ),
+  });
+});
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -16,4 +27,5 @@ module.exports = {
     fontFamily: mapValues(fonts, (name) => [name]),
     extend: { spacing: { screen: '24px', touch: '44px' } },
   },
+  plugins: [fontVariables],
 };

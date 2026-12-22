@@ -17,7 +17,7 @@ export function RouteSummary({ route }: { route: Route }) {
   const { t } = useTranslation();
   return (
     <View accessible className="gap-1 rounded-chip bg-surface-soft p-4">
-      <Text className="font-title text-heading text-ink">
+      <Text className="font-heading text-heading text-ink">
         {`${formatDuration(route.duration_s, t)} · ${formatDistance(route.distance_m, t)}`}
       </Text>
       <Text className="font-medium text-caption text-muted">{t('route.estimate')}</Text>

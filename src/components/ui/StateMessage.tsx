@@ -47,7 +47,7 @@ export function StateMessage({
         accessibilityLiveRegion={isAlert ? 'polite' : 'none'}
         className="gap-3"
       >
-        <Text className="text-center font-title text-heading text-ink">{title}</Text>
+        <Text className="text-center font-heading text-heading text-ink">{title}</Text>
         {text ? <Text className="text-center font-body text-body text-muted">{text}</Text> : null}
       </View>
       {action ? (
