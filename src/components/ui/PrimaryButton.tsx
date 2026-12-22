@@ -3,7 +3,7 @@
  * @description The main action of a screen, and its quieter second form.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/PrimaryButton
  */
 import { ActivityIndicator, Pressable, Text } from 'react-native';
@@ -51,7 +51,7 @@ export function PrimaryButton({
       aria-busy={isBusy}
       disabled={isDisabled || isBusy}
       onPress={onPress}
-      className={`min-h-[60px] flex-row items-center justify-center gap-4 rounded-chip px-6 active:opacity-80 ${box} ${isDisabled ? 'opacity-40' : ''}`}
+      className={`min-h-[56px] flex-row items-center justify-center gap-3 rounded-pill px-6 active:opacity-80 ${box} ${isDisabled ? 'opacity-40' : ''}`}
     >
       <Text
         maxFontSizeMultiplier={MAX_FONT_SCALE}

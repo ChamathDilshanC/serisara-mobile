@@ -4,7 +4,7 @@
  *   tapped.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/Avatar
  */
 import { Pressable, Text } from 'react-native';
@@ -41,16 +41,16 @@ export function Avatar({ name, photoUrl, label, onPress }: AvatarProps) {
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className="h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-pill bg-surface-soft active:opacity-70"
+      className="h-touch w-touch items-center justify-center overflow-hidden rounded-pill bg-action active:opacity-70"
     >
       {photoUrl ? (
         <Photo url={photoUrl} />
       ) : initials ? (
-        <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-label text-label text-ink">
+        <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-label text-label text-on-dark">
           {initials}
         </Text>
       ) : (
-        <ProfileIcon color={colors.ink} size={ICON_SIZE} />
+        <ProfileIcon color={colors['on-dark']} size={ICON_SIZE} />
       )}
     </Pressable>
   );

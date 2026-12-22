@@ -4,7 +4,7 @@
  *   outside or the system's back action.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/BottomSheet
  */
 import type { ReactNode } from 'react';
@@ -44,9 +44,10 @@ export function BottomSheet({ isOpen, title, closeLabel, onClose, children }: Bo
         />
         <View
           accessibilityViewIsModal
-          className="max-h-[85%] rounded-t-sheet bg-surface px-screen pt-5"
+          className="max-h-[85%] rounded-t-sheet bg-surface px-screen pt-3"
           style={{ paddingBottom: bottom + 24 }}
         >
+          <View aria-hidden className="mb-3 h-1 w-10 self-center rounded-pill bg-line" />
           <View className="mb-4 flex-row items-center justify-between gap-4">
             <Text accessibilityRole="header" className="flex-1 font-heading text-heading text-ink">
               {title}

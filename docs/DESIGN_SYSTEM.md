@@ -96,26 +96,29 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | Component | Notes |
 | --- | --- |
 | `PlaceCard` | The heart lies beside the card's button, so that screen readers reach both. On photos a saved heart is filled white, because red on the grey circle is too faint |
-| `GlassPanel`, `Photo` | `Photo` falls back to a neutral gradient without a photo or when loading fails |
-| `IconCircleButton` | `glass` on photos, `plain` on white. With `isOn` it is a switch |
-| `SearchBar` | Button on the home screen, text field on the search screen |
-| `FilterChip` | One of a group, announced as a radio button. An icon in front is optional |
+| `GlassPanel` | Three tones: `photo` (dark, on photos), `light` (frosted white with a white edge and the soft shadow, on the light backgrounds) and `sky` (dark, on the skies of the weather). Blur on iOS and in browsers only; Android draws the tinted colour, which already gives the contrast |
+| `Backdrop` | The background of a screen, first inside its root view: `screen` or the bluer `welcome` |
+| `SkyBackground` | The sky of the weather. A new sky fades in over 600 ms, at once with reduced motion |
+| `Photo` | Falls back to a neutral gradient without a photo or when loading fails |
+| `IconCircleButton` | `glass` on photos, `plain` (light glass) on the light backgrounds, `sky` on the skies. With `isOn` it is a switch |
+| `SearchBar` | Frosted pill with a search icon. Button on the home screen, text field on the search screen |
+| `FilterChip` | One of a group, announced as a radio button. Light glass, or near-black when chosen. An icon in front is optional |
 | `TextTabs` | Tabs made of words |
 | `ExpandableText` | Fades out until "Read more" |
 | `BottomSheet` | Closes with its button, a tap outside, or the back action |
 | `PlaceRow` | Compact line of a place for lists |
 | `TextField`, `ToggleRow` | Input with label, hint and error; switch whose whole row can be tapped |
 | `SectionHeader`, `StatChip` | |
-| `SegmentedControl` | Few short choices side by side. The highlight slides within 200 ms |
-| `FadeIn` | New content rises by 8 points and appears within 220 ms, at once with reduced motion |
+| `SegmentedControl` | Few short choices side by side on a pill. The white highlight slides within 200 ms |
+| `FadeIn` | New content rises by 12 points and appears within 280 ms, at once with reduced motion |
 | `Logo` | At sign-in and under Profile, About. Always from the outlines, never typed as text. The name is Montserrat Bold |
 | `Avatar` | Photo, initials, or a neutral symbol |
-| `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
+| `ListRow` | Icon on a pale tile, two lines and an arrow, on light glass. For lists and for links to other screens |
 | `ConfirmSheet` | Before something that cannot be undone. The button names the action. `isDestructive` makes it red |
 | `OfflineFrame` | Dark line above every screen while there is no connection |
-| `PrimaryButton` | Also outlined, as `secondary`, and red, as `danger`. Red is kept for deleting the account, so that it stays a warning |
+| `PrimaryButton` | A pill, near-black. Also outlined, as `secondary`, and red, as `danger`. Red is kept for deleting the account, so that it stays a warning |
 | `GoogleButton` | In the sign-in feature. Google's rules require its logo in the original colours and no other icon |
-| `TabBar` | Labels are read aloud, not shown |
+| `TabBar` | A floating pill of light glass. Icon and name for every tab; the active one is a near-black pill. Long names shrink a little instead of wrapping |
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
 
 Icons come from Lucide (ISC licence), one import each in `icons.ts`.
@@ -160,7 +163,7 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 
 ## Motion
 
-150 to 300 ms, only to explain a change. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists move once or not at all.
+150 to 300 ms, only to explain a change; a sky fades over 600 ms. With reduced motion switched on, movement is replaced by an immediate change. Only two things move endlessly: the slow pulse of `Skeleton`, and the large weather icon while its screen is open. Weather icons in lists move once or not at all.
 
 Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render. An `Animated.View` takes styles only: in browsers its classes have no effect, so they go on a view inside. ESLint checks this.
 

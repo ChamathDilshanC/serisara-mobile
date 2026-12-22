@@ -3,7 +3,7 @@
  * @description The shared layout behind EmptyState and ErrorState.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/StateMessage
  */
 import { Text, View } from 'react-native';
@@ -37,8 +37,8 @@ export function StateMessage({
   useAnnouncement(isAlert ? title : null);
   return (
     <View className="items-center gap-3 px-screen py-8">
-      <View className="h-16 w-16 items-center justify-center rounded-pill bg-surface-soft">
-        <IconComponent color={isAlert ? colors.accent : colors.ink} size={ICON_SIZE} />
+      <View className="h-16 w-16 items-center justify-center rounded-card bg-mist">
+        <IconComponent color={isAlert ? colors.danger : colors.action} size={ICON_SIZE} />
       </View>
       {/* Only the texts form the alert. Grouping the button too would make it unreachable. */}
       <View
