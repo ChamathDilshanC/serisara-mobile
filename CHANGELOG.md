@@ -30,6 +30,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- New fonts, all under the SIL Open Font License and bundled with the app: Montserrat for titles and the name in the logo, Inter for everything else, Noto Sans Sinhala and Noto Sans Tamil for the whole app in Sinhala and Tamil. The font Company is removed. Only the weights in use are bundled, where before every weight of Inter was.
+- New design tokens: a cooler grey for secondary text, a blue for links and actions, frosted glass, the skies of the weather, a type size for large numbers and softer shadows. Contrast is checked by tests, also for white text on every sky.
 - New logo: app icon, Android adaptive and themed icon, start screen, favicon, sign-in and Profile, About. Headings use the font Company instead of Poppins. The icons and the start screen need a new native build.
 - "Navigate to …" shows a preview in Google Maps, where the user chooses a route and starts, instead of starting at once. The route screen says that Google Maps may show only one route for a trip with stops in between.
 - Places and routes come from Geoapify and OpenStreetMap instead of Google, with both credits as links. The app needs the new API of the backend and does not work with the earlier one.

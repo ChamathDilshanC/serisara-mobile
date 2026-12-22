@@ -32,7 +32,7 @@ export function TextTabs<Key extends string>({ tabs, value, onChange }: TextTabs
             maxFontSizeMultiplier={MAX_FONT_SCALE}
             className={
               key === value
-                ? 'font-title text-heading text-ink-strong'
+                ? 'font-heading text-heading text-ink-strong'
                 : 'font-label text-label text-muted'
             }
           >

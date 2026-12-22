@@ -90,7 +90,10 @@ export function WeatherCard({ title, position, stored }: WeatherCardProps) {
           motion="loop"
         />
         <View className="flex-1">
-          <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-title text-heading text-ink">
+          <Text
+            maxFontSizeMultiplier={MAX_FONT_SCALE}
+            className="font-heading text-heading text-ink"
+          >
             {temperature}
           </Text>
           <Text className="font-medium text-caption text-ink">{condition}</Text>

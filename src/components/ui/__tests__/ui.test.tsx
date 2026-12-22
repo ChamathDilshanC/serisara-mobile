@@ -3,7 +3,7 @@
  * @description Behaviour and accessibility of the shared components.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module components/ui/__tests__/ui
  */
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
@@ -35,7 +35,7 @@ const press = (element: Parameters<typeof userEvent.press>[0]) => userEvent.pres
 test('Logo is read as the name and keeps its shape', async () => {
   await render(<Logo height={40} />);
   const { width } = StyleSheet.flatten(screen.getByRole('img', { name: 'Serisara' }).props.style);
-  expect(width / 40).toBeCloseTo(5.8, 0);
+  expect(width / 40).toBeCloseTo(5, 1);
 });
 
 describe('PlaceCard', () => {

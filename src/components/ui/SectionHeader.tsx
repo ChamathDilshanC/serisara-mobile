@@ -17,7 +17,7 @@ export function SectionHeader({ title, action }: SectionHeaderProps) {
   return (
     // The action moves to a line of its own if both do not fit, as with large Tamil texts.
     <View className="min-h-touch flex-row flex-wrap items-center gap-x-4">
-      <Text accessibilityRole="header" className="shrink grow font-title text-heading text-ink">
+      <Text accessibilityRole="header" className="shrink grow font-heading text-heading text-ink">
         {title}
       </Text>
       {action ? (

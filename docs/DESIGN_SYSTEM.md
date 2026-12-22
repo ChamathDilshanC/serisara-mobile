@@ -1,6 +1,6 @@
 # Design system
 
-The visual direction of the app. All values are **Proposed**: they were measured from two reference screenshots, adjusted for contrast. The maintainer approved the logo and the font of the headings on 2026-12-21; the main repository's [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md) describes both.
+The visual direction of the app. The maintainer approved the redesign on 2026-12-22: light sky gradients, frosted glass, skies that follow the weather, Montserrat and Inter. The values are **Implemented** in `src/theme/tokens.js`; the main repository's [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md) describes both.
 
 The screenshots in [design/reference](design/reference) are **style references only**. Their photos, avatar, names and texts are not Serisara's and must not appear in the app. The app uses its own photos from Supabase Storage and a neutral gradient where none exists.
 
@@ -27,42 +27,65 @@ Defined in `src/theme/tokens.js` and used as Tailwind classes. Contrast ratios a
 
 | Token | Value | Use | Contrast |
 | --- | --- | --- | --- |
-| `ink` | `#2F2F2F` | Titles, active chip, icons | 13.4 on white |
-| `ink-strong` | `#1B1B1B` | Main button, details title | 17.2 on white |
-| `muted` | `#6B6B6B` | Secondary text | 5.3 on white |
-| `line` | `#D2D2D2` | Borders, dividers | Decorative |
-| `surface` | `#FFFFFF` | Background | |
-| `surface-soft` | `#F6F6F6` | Inactive chips, stat icons | `muted` on it: 4.9 |
-| `surface-strong` | `#E6E6E6` | Loading shapes | Decorative |
-| `accent` | `#E5383B` | Active tab dot, saved heart on white, border of a field with an error | 4.2 on white, for icons and large text |
-| `danger` | `#C62828` | Error texts, button that deletes the account | 5.6 on white, and white on it |
-| `sky-day`, `sky-night` | `#A9CBEA`, `#3D5277` | Behind the animated weather icons, whose white clouds cannot be seen on white | Decorative, the weather is always written beside the icon |
-| `glass` | `rgba(16, 24, 32, 0.66)` | Panels on photos | White on it: at least 5.7 on any photo |
+| `ink` | `#1F252B` | Titles, text, icons | 15.5 on white |
+| `ink-strong` | `#1B1B1B` | Main button, logo | 17.2 on white |
+| `muted` | `#56616B` | Secondary text | 6.3 on white, at least 4.5 on light glass |
+| `action` | `#1E5FBF` | Links, the active field, the caret, small action icons | 6.1 on white; white on it 6.1 |
+| `line` | `#D3DFEA` | Borders, dividers | Decorative |
+| `surface`, `surface-soft`, `surface-strong`, `mist` | `#FFFFFF`, `#F2F6FA`, `#E3EBF3`, `#E6F0FA` | Backgrounds, panels, loading shapes, the top of the sky | |
+| `accent` | `#E5383B` | The stop dot of the logo, the last stop of a route, the active tab dot. Never text | 4.2 on white, for shapes only |
+| `danger` | `#B42318` | Error texts, the button that deletes the account | At least 4.5 both ways |
+| `success` | `#146C3B` | A code that was accepted | At least 4.5 on white |
+| `glass-light`, `glass-edge` | White at 72 % and 90 % | Frosted panels, search, tab bar on the light backgrounds | |
+| `glass-sky`, `glass-sky-edge` | `rgba(9, 24, 48, 0.26)`, white at 22 % | Panels on the skies of the weather | White text at least 4.5 on every sky |
+| `glass` | `rgba(12, 24, 40, 0.68)` | Panels on photos | White on it: at least 4.5 on any photo |
 | `glass-button` | `rgba(47, 47, 47, 0.56)` | Circle buttons on photos | White icon: at least 3.4 on any photo |
+| `sky-day`, `sky-night` | `#A9CBEA`, `#3D5277` | Behind small weather icons | Decorative |
 
-**Changed from the reference on purpose:** its grey text (`#888888` on white, 3.5) and inactive chips (`#C4C4C4` on `#FBFBFB`, 1.7) are too faint to read for many people. The accent red (`#FF4A4A`) is darker here for the same reason.
+Gradients, also in the tokens:
+
+| Name | Colours, top to bottom | Use |
+| --- | --- | --- |
+| `backdrop` | `#E6F0FA`, `#F4F8FC`, `#FFFFFF` | Behind the screens |
+| `welcome` | `#CFE3F7`, `#E8F1FA`, `#FFFFFF` | Onboarding and sign-in |
+| `skies.sunny` | `#1257B4`, `#2B73CF`, `#4E8FDB` | Weather by day, clear or partly cloudy |
+| `skies.cloudy` | `#44505F`, `#5F6C7A`, `#76828E` | Cloudy and fog |
+| `skies.rain` | `#1F2935`, `#364353`, `#4E5A68` | Rain and thunderstorms |
+| `skies.night` | `#0A1330`, `#18285A`, `#2E3F7A` | Clear nights |
 
 ## Shape, space and depth
 
 | Scale | Values |
 | --- | --- |
-| Radius | `tile` 8, `panel` 16, `chip` 20, `card` 28, `pill` 999 |
-| Spacing | 4, 8, 12, 16, 24, 32, 48. Screen margin 24 |
-| Elevation | One soft shadow for cards and the active chip |
-| Blur | Intensity 30 behind glass panels. The `glass` colour alone already gives enough contrast, so blur is decoration |
+| Radius | `tile` 8, `chip` 12, `panel` 16, `card` 20, `sheet` 28, `pill` 999 for buttons |
+| Spacing | 4-point grid: 4, 8, 12, 16, 24, 32, 48. Screen margin 24 |
+| Elevation | One soft shadow, `0 12px 30px` in a blue-grey at 12 % |
+| Glass | Blur 40 behind light glass on iOS. Android draws the tinted colour without blur, which looks the same on a smooth gradient and stays fast on mid-range phones |
 | Touch target | At least 44 × 44 |
 
 ## Type
 
-Company for titles, Inter for everything else. Both are part of the app, and nothing is downloaded. Company is a commercial font in `assets/fonts`, for which the maintainer has a licence; it has one weight, so never add a bold or italic class to it. Inter is under the SIL Open Font License and comes from `@expo-google-fonts`. Neither contains Sinhala or Tamil letters; the operating system's own fonts fill them in, as before. Line heights leave room for these taller scripts.
+Montserrat for titles, Inter for everything else, numbers included. In Sinhala and Tamil the whole app uses Noto Sans Sinhala or Noto Sans Tamil, which also contain Latin letters and digits. All are under the SIL Open Font License, come from `@expo-google-fonts` and are part of the app: nothing is downloaded. Only the weights below are bundled.
 
-| Class | Size / line | Font | Use |
-| --- | --- | --- | --- |
-| `text-title` | 28 / 38 | Company | Greeting, screen titles |
-| `text-heading` | 20 / 30 | Company | Section headers, place name |
-| `text-body` | 16 / 26 | Inter 400 | Text, inputs |
-| `text-label` | 16 / 24 | Inter 600 | Buttons, chips |
-| `text-caption` | 14 / 20 | Inter 500 | Secondary facts |
+React Native has no font fallback lists. So the classes name roles, `font-title` and so on, which are CSS variables. `FontScope` at the root sets them for the language shown, and NativeWind resolves them when a text is drawn.
+
+| Role class | English | Sinhala, Tamil |
+| --- | --- | --- |
+| `font-title` | Montserrat 700 | Noto 600 |
+| `font-heading` | Montserrat 600 | Noto 600 |
+| `font-body` | Inter 400 | Noto 400 |
+| `font-medium` | Inter 500 | Noto 500 |
+| `font-label` | Inter 600 | Noto 600 |
+
+| Size class | Size / line | Use |
+| --- | --- | --- |
+| `text-display` | 72 / 80 | The temperature on the weather screen |
+| `text-title` | 30 / 40 | Greeting, screen titles |
+| `text-heading` | 20 / 30 | Section headers, place name |
+| `text-body` | 16 / 26 | Text, inputs |
+| `text-label` | 16 / 24 | Buttons, chips |
+| `text-caption` | 14 / 20 | Secondary facts |
+| `text-small` | 12 / 18 | Credits, hints |
 
 Text scales with the system setting up to 1.3 without clipping. Larger settings are capped in fixed-height controls only.
 
@@ -85,7 +108,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `SectionHeader`, `StatChip` | |
 | `SegmentedControl` | Few short choices side by side. The highlight slides within 200 ms |
 | `FadeIn` | New content rises by 8 points and appears within 220 ms, at once with reduced motion |
-| `Logo` | At sign-in and under Profile, About. Always from the outlines, never typed as text |
+| `Logo` | At sign-in and under Profile, About. Always from the outlines, never typed as text. The name is Montserrat Bold |
 | `Avatar` | Photo, initials, or a neutral symbol |
 | `ListRow` | Icon, two lines and an arrow. For lists and for links to other screens |
 | `ConfirmSheet` | Before something that cannot be undone. The button names the action. `isDestructive` makes it red |

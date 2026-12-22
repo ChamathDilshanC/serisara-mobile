@@ -35,7 +35,7 @@ export function ProfileCard() {
           onPress={edit}
         />
         <View className="flex-1">
-          {name ? <Text className="font-title text-heading text-ink">{name}</Text> : null}
+          {name ? <Text className="font-heading text-heading text-ink">{name}</Text> : null}
           <Text className="font-body text-body text-muted">{email}</Text>
         </View>
       </View>

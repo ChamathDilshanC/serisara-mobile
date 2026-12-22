@@ -70,7 +70,7 @@ export function PlaceHero({ place, from }: PlaceHeroProps) {
                   accessibilityRole="header"
                   numberOfLines={2}
                   maxFontSizeMultiplier={MAX_FONT_SCALE}
-                  className="font-title text-heading text-on-dark"
+                  className="font-heading text-heading text-on-dark"
                 >
                   {place.name}
                 </Text>
@@ -100,7 +100,7 @@ export function PlaceHero({ place, from }: PlaceHeroProps) {
                   </Text>
                   <Text
                     maxFontSizeMultiplier={MAX_FONT_SCALE}
-                    className="font-title text-heading text-on-dark"
+                    className="font-heading text-heading text-on-dark"
                   >
                     {distance}
                   </Text>
