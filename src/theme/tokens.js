@@ -132,6 +132,16 @@ const fonts = Object.fromEntries(
 /** The only shadow. React Native maps it to the platform's own. */
 const shadow = { boxShadow: '0 12px 30px rgba(28, 58, 92, 0.12)' };
 
+/**
+ * Soft rings around a field that has the focus, an error or an accepted value, in the colours of
+ * `action`, `danger` and `success`. The border in the full colour carries the meaning.
+ */
+const rings = {
+  action: '0 0 0 3px rgba(30, 95, 191, 0.18)',
+  danger: '0 0 0 3px rgba(180, 35, 24, 0.16)',
+  success: '0 0 0 3px rgba(20, 108, 59, 0.16)',
+};
+
 const SCREEN_MARGIN = 24;
 const MIN_TOUCH = 44;
 const BLUR_INTENSITY = 40;
@@ -154,6 +164,7 @@ module.exports = {
   fonts,
   fontFaces,
   shadow,
+  rings,
   motion,
   SCREEN_MARGIN,
   MIN_TOUCH,

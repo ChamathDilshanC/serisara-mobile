@@ -79,7 +79,7 @@ test('a wrong code is explained, and the address can be changed', async () => {
   await renderRouter('./app', { initialUrl: '/sign-in' });
   await userEvent.type(await field('Email address'), ' nimal@example.com ');
   await press('Send code');
-  expect(await screen.findByText('Sent to nimal@example.com')).toBeOnTheScreen();
+  expect(await screen.findByText('We sent a 6-digit code to nimal@example.com.')).toBeOnTheScreen();
   await userEvent.type(await field('Code'), '999999');
   expect(await screen.findByText('This code is wrong or too old.')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: /^New code in \d+ s$/ })).toBeDisabled();

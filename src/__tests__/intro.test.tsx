@@ -62,7 +62,7 @@ test('the first start shows three pages, ends at sign-in and is not shown again'
   expect(storage.getItem(INTRO_KEY)).toBeNull();
 
   await userEvent.press(screen.getByRole('button', { name: 'Get started' }));
-  expect(await screen.findByRole('header', { name: 'Sign in' })).toBeOnTheScreen();
+  expect(await screen.findByRole('header', { name: 'Welcome, traveller' })).toBeOnTheScreen();
   expect(storage.getItem(INTRO_KEY)).toBe('yes');
 
   // Without an account, back leads to the app, which now starts at home.
@@ -75,7 +75,7 @@ test('Skip ends the intro on any page but the last', async () => {
   await renderRouter('./app', { initialUrl: '/' });
   await title(TITLES[0]);
   await userEvent.press(screen.getByRole('button', { name: 'Skip' }));
-  expect(await screen.findByRole('header', { name: 'Sign in' })).toBeOnTheScreen();
+  expect(await screen.findByRole('header', { name: 'Welcome, traveller' })).toBeOnTheScreen();
   expect(storage.getItem(INTRO_KEY)).toBe('yes');
 });
 

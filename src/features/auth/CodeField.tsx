@@ -4,10 +4,10 @@
  *   message.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module features/auth/CodeField
  */
-import { TextField } from '@/components/ui';
+import { OtpInput } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 
 interface CodeFieldProps {
@@ -15,23 +15,26 @@ interface CodeFieldProps {
   /** Gets digits only, at most CODE_LENGTH. */
   onChange: (digits: string) => void;
   error?: string | null;
+  /** The code was accepted. */
+  isAccepted?: boolean;
 }
 
+/** Supabase sends codes of six digits. */
 export const CODE_LENGTH = 6;
 
-export function CodeField({ value, onChange, error }: CodeFieldProps) {
+/** The code of an email, one box per digit, with the texts of sign-in. */
+export function CodeField({ value, onChange, error, isAccepted = false }: CodeFieldProps) {
   const { t } = useTranslation();
   return (
-    <TextField
+    <OtpInput
       label={t('auth.code')}
+      length={CODE_LENGTH}
       value={value}
-      onChangeText={(text) => onChange(text.replace(/\D/g, '').slice(0, CODE_LENGTH))}
-      error={error}
+      onChange={onChange}
       hint={t('auth.codeHint')}
+      error={error}
+      success={isAccepted ? t('auth.codeAccepted') : null}
       autoFocus
-      autoComplete="one-time-code"
-      textContentType="oneTimeCode"
-      inputMode="numeric"
     />
   );
 }

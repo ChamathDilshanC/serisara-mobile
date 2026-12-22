@@ -15,6 +15,7 @@ export { default as ArrowUpIcon } from 'lucide-react-native/icons/arrow-up';
 export { default as BackIcon } from 'lucide-react-native/icons/chevron-left';
 export { default as BookmarkIcon } from 'lucide-react-native/icons/bookmark';
 export { default as IntroIcon } from 'lucide-react-native/icons/book-open';
+export { default as MailIcon } from 'lucide-react-native/icons/mail';
 export { default as ClockIcon } from 'lucide-react-native/icons/clock';
 export { default as CloseIcon } from 'lucide-react-native/icons/x';
 export { default as DirectionsIcon } from 'lucide-react-native/icons/route';
