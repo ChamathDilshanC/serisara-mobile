@@ -29,16 +29,19 @@ interface TabBarProps {
 }
 
 const ICON_SIZE = 22;
-/** Names stay on one line; long Tamil names shrink a little instead of wrapping. */
+/**
+ * Names stay on one line. The longest Tamil names are about 80 px wide at the small size, so the
+ * bar keeps its side padding small and they shrink to about 80 % on a 375 px wide phone.
+ */
 const MIN_LABEL_SCALE = 0.75;
 const LABEL_SCALE = 1.15;
 const BOTTOM_SPACE = 8;
 
 export function TabBar({ items, bottomInset }: TabBarProps) {
   return (
-    <View className="bg-surface px-4 pt-2" style={{ paddingBottom: bottomInset + BOTTOM_SPACE }}>
+    <View className="bg-surface px-3 pt-2" style={{ paddingBottom: bottomInset + BOTTOM_SPACE }}>
       <GlassPanel tone="light" className="rounded-pill" contentClassName="p-1.5">
-        <View accessibilityRole="tablist" className="flex-row gap-0.5">
+        <View accessibilityRole="tablist" className="flex-row">
           {items.map(({ key, label, icon: IconComponent, isActive, onPress }) => (
             <Pressable
               key={key}
@@ -46,7 +49,7 @@ export function TabBar({ items, bottomInset }: TabBarProps) {
               accessibilityLabel={label}
               aria-selected={isActive}
               onPress={onPress}
-              className={`min-h-[52px] flex-1 items-center justify-center gap-0.5 rounded-pill px-1 active:opacity-70 ${
+              className={`min-h-[52px] flex-1 items-center justify-center gap-0.5 rounded-pill px-0.5 active:opacity-70 ${
                 isActive ? 'bg-ink-strong' : ''
               }`}
             >

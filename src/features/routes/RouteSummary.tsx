@@ -3,20 +3,25 @@
  * @description Time and distance of the whole trip, marked as an estimate.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/routes/RouteSummary
  */
 import { Text, View } from 'react-native';
 
 import { formatDistance, formatDuration } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
+import { shadow } from '@/theme/tokens';
 
 import type { Route } from './useRoutes';
 
 export function RouteSummary({ route }: { route: Route }) {
   const { t } = useTranslation();
   return (
-    <View accessible className="gap-1 rounded-chip bg-surface-soft p-4">
+    <View
+      accessible
+      style={shadow}
+      className="gap-1 rounded-card border border-glass-edge bg-glass-light p-4"
+    >
       <Text className="font-heading text-heading text-ink">
         {`${formatDuration(route.duration_s, t)} · ${formatDistance(route.distance_m, t)}`}
       </Text>

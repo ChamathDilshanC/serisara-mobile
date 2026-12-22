@@ -3,7 +3,7 @@
  * @description Departure and arrival time of every stop.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/routes/RouteTimeline
  */
 import type { TFunction } from 'i18next';
@@ -70,13 +70,22 @@ export function RouteTimeline({ route, departure, stops, weather }: RouteTimelin
             {way ? (
               <View className="flex-row items-center gap-4">
                 <View className="w-8 items-center">
-                  <View className="h-10 w-px bg-line" />
+                  {/* Dashed borders on one side only are not drawn on iOS. */}
+                  <View className="h-10 w-0.5 rounded-pill bg-line" />
                 </View>
                 <Text className="font-medium text-caption text-muted">{way}</Text>
               </View>
             ) : null}
             <View className="flex-row items-center gap-4">
-              <View className="h-8 w-8 items-center justify-center rounded-pill bg-ink">
+              <View
+                className={`h-8 w-8 items-center justify-center rounded-pill ${
+                  index === 0
+                    ? 'bg-action'
+                    : index === stops.length - 1
+                      ? 'bg-accent'
+                      : 'bg-ink-strong'
+                }`}
+              >
                 <Text maxFontSizeMultiplier={1} className="font-medium text-caption text-on-dark">
                   {index + 1}
                 </Text>

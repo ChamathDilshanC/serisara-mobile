@@ -3,7 +3,7 @@
  * @description The weather of the next days, with a bar that compares their temperatures.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/weather/DayList
  */
 import { Text, View } from 'react-native';
@@ -41,22 +41,22 @@ export function DayList({ days }: { days: Weather['days'] }) {
             ].join(', ')}
             className="flex-row items-center gap-3"
           >
-            <WeatherIcon condition={day.condition} isDay size={ICON_SIZE} />
+            <WeatherIcon condition={day.condition} isDay size={ICON_SIZE} isBare />
             <View className="flex-1">
-              <Text className="font-label text-label text-ink">{name}</Text>
-              <Text className="font-medium text-caption text-muted">{rain}</Text>
+              <Text className="font-label text-label text-on-dark">{name}</Text>
+              <Text className="font-medium text-caption text-on-dark">{rain}</Text>
             </View>
-            <Text className="font-medium text-caption text-muted">{low}</Text>
-            <View className="h-1 w-16 rounded-pill bg-surface-strong">
+            <Text className="font-medium text-caption text-on-dark">{low}</Text>
+            <View className="h-1 w-16 rounded-pill bg-glass-sky-edge">
               <View
-                className="absolute h-1 rounded-pill bg-ink"
+                className="absolute h-1 rounded-pill bg-on-dark"
                 style={{
                   left: percent(day.temperature_min_c - coldest),
                   right: percent(warmest - day.temperature_max_c),
                 }}
               />
             </View>
-            <Text className="font-label text-label text-ink">{high}</Text>
+            <Text className="font-label text-label text-on-dark">{high}</Text>
           </View>
         );
       })}

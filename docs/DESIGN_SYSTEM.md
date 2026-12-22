@@ -8,14 +8,14 @@ The screenshots in [design/reference](design/reference) are **style references o
 
 | Element | Reference | Serisara |
 | --- | --- | --- |
-| Background | White, generous space | White. A dark theme is Proposed for later |
-| Greeting | "Hi, David", grey line below | Name of the user, "Explore Sri Lanka" |
+| Background | White, generous space | `Backdrop`: pale sky blue at the top, fading to white. A dark theme is Proposed for later |
+| Greeting | "Hi, David", grey line below | A pin with the place ("Near you" with a position, otherwise Kandy), then the name of the user and "Explore Sri Lanka". The weather of that place follows the search bar as a card with its own sky |
 | Search | Outlined pill with a divider and a filter icon | Opens the search screen; the filter opens a sheet |
 | Section header | Bold title, grey "View all" | The same, reused on all screens |
 | Filter chips | Active near-black with a soft shadow, inactive very light | Popular, Nearby, Hidden gems, Latest |
 | Place card | Tall photo card, heart in a translucent circle, dark glass panel with name, place and rating | The same. No rating is shown for a place without reviews |
-| Tab bar | Outlined icons; the active one is filled, with a red dot below | Home, Explore, Trips, Saved, Profile |
-| Details hero | Large rounded photo, two circle buttons, glass panel with a fact on the right | The fact is the distance from you. Serisara sells nothing, so no screen shows an amount of money |
+| Tab bar | Outlined icons; the active one is filled, with a red dot below | A floating pill of glass with Home, Explore, Trips, Saved, Profile, each with its name |
+| Details hero | Large rounded photo, two circle buttons, glass panel with a fact on the right | The photo fills the width under the status bar; the white sheet with the name, district and distance from you overlaps it. Serisara sells nothing, so no screen shows an amount of money |
 | Tabs | Bold active, grey inactive | Overview, Details, Tips |
 | Stat chips | Duration, weather, rating | Visit time, category, rating. The weather has its own card above the tabs |
 | Body text | Grey, fading out at the bottom | The same, with "Read more" |
@@ -80,6 +80,7 @@ React Native has no font fallback lists. So the classes name roles, `font-title`
 | Size class | Size / line | Use |
 | --- | --- | --- |
 | `text-display` | 72 / 80 | The temperature on the weather screen |
+| `text-large` | 44 / 52 | The temperature on a weather card |
 | `text-title` | 30 / 40 | Greeting, screen titles |
 | `text-heading` | 20 / 30 | Section headers, place name |
 | `text-body` | 16 / 26 | Text, inputs |
@@ -118,7 +119,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `OfflineFrame` | Dark line above every screen while there is no connection |
 | `PrimaryButton` | A pill, near-black. Also outlined, as `secondary`, and red, as `danger`. Red is kept for deleting the account, so that it stays a warning |
 | `GoogleButton` | In the sign-in feature. Google's rules require its logo in the original colours and no other icon |
-| `TabBar` | A floating pill of light glass. Icon and name for every tab; the active one is a near-black pill. Long names shrink a little instead of wrapping |
+| `TabBar` | A floating pill of light glass. Icon and name for every tab; the active one is a near-black pill. Long names shrink to at most 75 % instead of wrapping: the longest Tamil names need about 80 % on a phone 375 points wide. Browsers cannot shrink text, so there they are cut off |
 | `Skeleton`, `EmptyState`, `ErrorState` | See below |
 
 Icons come from Lucide (ISC licence), one import each in `icons.ts`.
@@ -129,8 +130,8 @@ The weather feature has its own icons, 12 animations of [Meteocons](https://gith
 
 | Part | Notes |
 | --- | --- |
-| `WeatherCard` | Icon, temperature, sky, high and low. A tap opens the panel. Without a forecast it is one line that asks again after a tap, because the rest of the screen works without it |
-| `WeatherSheet` | Now, 24 hours, facts, up to 7 days. A bar compares the temperatures of the days |
+| `WeatherCard` | A card with the sky of the weather: place, temperature, sky, high and low, and the large icon. A tap opens the weather. Without a forecast it is one line of glass that asks again after a tap, because the rest of the screen works without it |
+| `WeatherSheet` | A full screen under the sky of the weather (`skyOf`: rain, night, cloudy or sunny): now in large type, 24 hours, facts in two columns, up to 7 days, on panels of `sky` glass. A bar compares the temperatures of the days. All text is `on-dark`, which keeps 4.5:1 on every sky |
 | `WeatherBadge` | Small icon, which moves once, and the temperature. For lists |
 | `WeatherCredit` | Wherever a forecast is shown: "MET Norway" and "CC BY 4.0" as links, and the word "adapted". The licence requires all three |
 
@@ -179,11 +180,11 @@ Animate with `Animated` from React Native, started in an effect. Do not use the 
 - Errors and a lost connection are read aloud when they appear.
 - States are written as `aria-checked`, `aria-selected`, `aria-busy` and so on. React Native understands them on all platforms, browsers do not understand `accessibilityState`.
 
-**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large, later also on the six views of deleting the account: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. The route screen was checked again on 2026-12-21 in Chromium at 360 points in Tamil with nine stops, by measuring its controls and by eye, without axe-core. **Not run:** TalkBack and VoiceOver.
+**Verified** on 2026-12-17 in Chromium with axe-core on 18 views (its rules for WCAG 2 A and AA), in all three languages, and at 360 points with text 1.3 times as large, later also on the six views of deleting the account: every control is at least 44 × 44, and only the hint of the search bar is shortened. One finding remains in browsers only: React Native for Web gives sheets no name. The route screen was checked again on 2026-12-21 in Chromium at 360 points in Tamil with nine stops, by measuring its controls and by eye, without axe-core. After the redesign, on 2026-12-22, axe-core checked ten views in each language in Chromium at 360 points (home, saved, profile, trips, trip, search, offline guides, sign-in, place details, weather), with the rules of WCAG 2.0 and 2.1 A and AA. Its WCAG 2.0 rules find nothing. The rule for a visible label in the name (2.5.3) flags cards and rows whose name joins their texts with commas, "Offline guides, Places, …" against the visible "Offline guides Places, …": the words are all there, in order. **Not run:** TalkBack and VoiceOver.
 
 ## Screenshots
 
-Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. The pictures `filters`, `stop`, `offline-guides`, `offline`, `delete-account`, `delete-account-confirm` and `trip-tamil` are from before 2026-12-21 and still show the earlier font of the headings.
+Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. All were taken again on 2026-12-22 after the redesign. Sign-in, the code and deleting the account still show the code field that a later change replaces.
 
 | Screen | Image |
 | --- | --- |
@@ -199,6 +200,6 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Sign-in, with the links to the terms and the privacy policy | [sign-in.png](design/screenshots/sign-in.png), [code.png](design/screenshots/code.png) |
 | Profile | [profile.png](design/screenshots/profile.png) |
 | Deleting the account | [delete-account.png](design/screenshots/delete-account.png), [delete-account-confirm.png](design/screenshots/delete-account-confirm.png) |
-| Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
+| Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [home-tamil.png](design/screenshots/home-tamil.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
 
 There is a short [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md), but no Brand Book. Creating one needs an explicit request.

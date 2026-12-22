@@ -3,7 +3,7 @@
  * @description Search for our own places and those of the map provider, with filters.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/search
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -11,7 +11,7 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BackIcon, IconCircleButton, SearchBar } from '@/components/ui';
+import { Backdrop, BackIcon, IconCircleButton, SearchBar } from '@/components/ui';
 import { FilterSheet, SearchResults, useRecents } from '@/features/search';
 import { useTranslation } from '@/lib/i18n';
 import { FALLBACK_POSITION, useUserPosition } from '@/lib/location';
@@ -33,7 +33,8 @@ export default function SearchScreen() {
   const openPlace = useCallback((id: string) => router.push(`/places/${id}`), [router]);
 
   return (
-    <View className="flex-1 bg-surface" style={{ paddingTop: top + 16 }}>
+    <View className="flex-1" style={{ paddingTop: top + 16 }}>
+      <Backdrop />
       <View className="flex-row items-center gap-3 px-screen pb-4">
         <IconCircleButton tone="plain" icon={BackIcon} label={t('common.back')} onPress={goBack} />
         <View className="flex-1">

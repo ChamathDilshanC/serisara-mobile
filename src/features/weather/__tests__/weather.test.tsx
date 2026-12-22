@@ -3,7 +3,7 @@
  * @description The weather on the screen of a place.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/weather/__tests__/weather
  */
 import { act, screen, userEvent, within } from '@testing-library/react-native';
@@ -31,9 +31,11 @@ function mockWeather(change: Partial<Schemas['Weather']> = {}) {
       : (get as (...all: unknown[]) => unknown)(path, ...rest)) as typeof api.GET);
 }
 
+/** The card is named by the place first, then the weather. */
+const CARD = /^Diyaluma Falls, -?\d+°/;
 const open = async () => {
   await renderRouter('./app', { initialUrl: `/places/${ID}` });
-  return screen.findByRole('button', { name: /^Weather, / });
+  return screen.findByRole('button', { name: CARD });
 };
 const animation = () => screen.getByTestId('animation', { includeHiddenElements: true });
 
@@ -47,7 +49,7 @@ test('a place shows its weather with the credit, and guests see it too', async (
     current: { ...DIYALUMA.current, temperature_c: 27.6, condition: 'light_rain' },
   });
   const card = await open();
-  expect(card).toHaveAccessibleName('Weather, 28°, Light rain, High 28°, low 21°');
+  expect(card).toHaveAccessibleName('Diyaluma Falls, 28°, Light rain, High 28°, low 21°');
   expect(screen.getByRole('link', { name: 'MET Norway' })).toBeOnTheScreen();
   expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeOnTheScreen();
   // The middle of an area, so that the server does not learn more than it needs.
@@ -87,6 +89,8 @@ test('a tap opens hours, facts and days', async () => {
   ]) {
     expect(screen.getByLabelText(fact)).toBeOnTheScreen();
   }
+  // The whole screen lies on the sky of the weather now, with the temperature in large.
+  expect(screen.getAllByTestId(/^sky-/, { includeHiddenElements: true })).toHaveLength(2);
   expect(screen.getByLabelText(/^Now, /)).toBeOnTheScreen();
   expect(within(screen.getByLabelText(/^Today, /)).getByText('Today')).toBeOnTheScreen();
   // 22 December 2026.
@@ -119,7 +123,7 @@ test('without a forecast the place still works, and a tap asks again', async () 
   expect(screen.getByRole('button', { name: 'Add to trip' })).toBeOnTheScreen();
   isDown = false;
   await userEvent.press(notice);
-  expect(await screen.findByRole('button', { name: /^Weather, / })).toBeOnTheScreen();
+  expect(await screen.findByRole('button', { name: CARD })).toBeOnTheScreen();
 });
 
 test('the credit opens the page of the weather service', async () => {
@@ -152,8 +156,7 @@ test.each(['si', 'ta'])('has all its words in %s', async (language) => {
   mockWeather();
   await open();
   await act(async () => void (await i18n.changeLanguage(language)));
-  const label = i18n.t('weather.title');
-  await userEvent.press(await screen.findByRole('button', { name: new RegExp(`^${label}, `) }));
+  await userEvent.press(await screen.findByRole('button', { name: CARD }));
   expect(screen.getByRole('header', { name: i18n.t('weather.hours') })).toBeOnTheScreen();
   expect(screen.queryByText(/weather\./)).toBeNull();
 });

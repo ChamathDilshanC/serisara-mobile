@@ -3,7 +3,7 @@
  * @description The home screen inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module __tests__/home
  */
 import { screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -91,13 +91,21 @@ test('a place can be saved with the heart', async () => {
 });
 
 test('a failure can be retried', async () => {
-  const get = jest
-    .spyOn(api, 'GET')
-    .mockRejectedValueOnce(new ApiError({ type: 'internal_error', status: 500, detail: '' }));
+  // Home also asks for the weather. Only the places fail, once.
+  const real = api.GET.bind(api);
+  let hasFailed = false;
+  const get = jest.spyOn(api, 'GET').mockImplementation(((path: string, ...rest: unknown[]) => {
+    if (path === '/v1/discover/nearby' && !hasFailed) {
+      hasFailed = true;
+      return Promise.reject(new ApiError({ type: 'internal_error', status: 500, detail: '' }));
+    }
+    return (real as (...args: unknown[]) => unknown)(path, ...rest);
+  }) as typeof api.GET);
   await renderRouter('./app');
   await userEvent.press(await screen.findByRole('button', { name: 'Try again' }));
   expect(await screen.findByRole('button', { name: /^Temple of the Tooth/ })).toBeOnTheScreen();
-  expect(get).toHaveBeenCalledTimes(2);
+  const places = get.mock.calls.filter((call) => (call as unknown[])[0] === '/v1/discover/nearby');
+  expect(places).toHaveLength(2);
 });
 
 test('an area without places says so', async () => {

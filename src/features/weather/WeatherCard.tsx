@@ -1,21 +1,23 @@
 /**
  * @file WeatherCard.tsx
- * @description The weather of a place at a glance. A tap opens everything about it.
+ * @description The weather of a place at a glance, on its own small sky. A tap opens everything
+ *   about it.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/weather/WeatherCard
  */
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { FadeIn, ForwardIcon, RefreshIcon, Skeleton } from '@/components/ui';
+import { FadeIn, ForwardIcon, RefreshIcon, Skeleton, SkyBackground } from '@/components/ui';
 import type { Position } from '@/lib/geo';
 import { useTranslation } from '@/lib/i18n';
-import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
+import { colors, MAX_FONT_SCALE, shadow } from '@/theme/tokens';
 
 import { formatTemperature } from './format';
 import { useWeather } from './queries';
+import { skyOf } from './sky';
 import type { Weather } from './types';
 import { WeatherCredit } from './WeatherCredit';
 import { WeatherIcon } from './WeatherIcon';
@@ -29,7 +31,7 @@ interface WeatherCardProps {
   stored?: Weather | null;
 }
 
-const ICON_SIZE = 64;
+const ICON_SIZE = 88;
 const SMALL_ICON = 20;
 
 export function WeatherCard({ title, position, stored }: WeatherCardProps) {
@@ -41,7 +43,7 @@ export function WeatherCard({ title, position, stored }: WeatherCardProps) {
   if (!weather && isFetching) {
     return (
       <View accessible accessibilityLabel={t('common.loading')} aria-busy>
-        <Skeleton className="h-24 rounded-panel" />
+        <Skeleton className="h-32 rounded-card" />
       </View>
     );
   }
@@ -52,7 +54,7 @@ export function WeatherCard({ title, position, stored }: WeatherCardProps) {
         accessibilityRole="button"
         accessibilityHint={t('common.retry')}
         onPress={() => void refetch()}
-        className="min-h-touch flex-row items-center gap-3 rounded-panel bg-surface-soft px-4 py-3 active:opacity-80"
+        className="min-h-touch flex-row items-center gap-3 rounded-card border border-glass-edge bg-glass-light px-4 py-3 active:opacity-80"
       >
         <Text className="flex-1 font-medium text-caption text-muted">
           {t('weather.unavailable')}
@@ -76,30 +78,41 @@ export function WeatherCard({ title, position, stored }: WeatherCardProps) {
     <FadeIn>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={[t('weather.title'), temperature, condition, range]
-          .filter(Boolean)
-          .join(', ')}
+        // The name starts with the visible title, so that voice control finds the card by it.
+        accessibilityLabel={[title, temperature, condition, range].filter(Boolean).join(', ')}
         accessibilityHint={t('weather.open')}
         onPress={() => setIsOpen(true)}
-        className="flex-row items-center gap-4 rounded-panel bg-surface-soft p-4 active:opacity-80"
+        style={shadow}
+        className="overflow-hidden rounded-card active:opacity-90"
       >
-        <WeatherIcon
-          condition={current.condition}
-          isDay={current.is_day}
-          size={ICON_SIZE}
-          motion="loop"
-        />
-        <View className="flex-1">
-          <Text
-            maxFontSizeMultiplier={MAX_FONT_SCALE}
-            className="font-heading text-heading text-ink"
-          >
-            {temperature}
-          </Text>
-          <Text className="font-medium text-caption text-ink">{condition}</Text>
-          {range ? <Text className="font-medium text-caption text-muted">{range}</Text> : null}
+        <SkyBackground sky={skyOf(current.condition, current.is_day)} />
+        <View className="flex-row items-center gap-3 py-4 pl-5 pr-3">
+          <View className="flex-1">
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              className="font-medium text-caption text-on-dark"
+            >
+              {title}
+            </Text>
+            <Text
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              className="font-body text-large text-on-dark"
+            >
+              {temperature}
+            </Text>
+            <Text className="font-label text-caption text-on-dark">{condition}</Text>
+            {range ? <Text className="font-medium text-caption text-on-dark">{range}</Text> : null}
+          </View>
+          <WeatherIcon
+            condition={current.condition}
+            isDay={current.is_day}
+            size={ICON_SIZE}
+            motion="loop"
+            isBare
+          />
+          <ForwardIcon color={colors['on-dark']} size={SMALL_ICON} />
         </View>
-        <ForwardIcon color={colors.muted} size={SMALL_ICON} />
       </Pressable>
       <WeatherCredit />
       <WeatherSheet

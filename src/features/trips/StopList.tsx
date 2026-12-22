@@ -4,7 +4,7 @@
  *   follows from the distance.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module features/trips/StopList
  */
 import { useCallback, useState } from 'react';
@@ -95,7 +95,7 @@ export function StopList({ stops, onMove, onEdit, onDragging }: StopListProps) {
             ]}
           >
             <View
-              className="mb-2 flex-1 flex-row items-center rounded-panel bg-surface-soft"
+              className="mb-2 flex-1 flex-row items-center rounded-card border border-glass-edge bg-glass-light"
               style={isDragged ? shadow : undefined}
             >
               <Pressable

@@ -4,7 +4,7 @@
  *   navigation apps. The map is theirs.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/route
  */
 import { Redirect } from 'expo-router';
@@ -15,7 +15,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ApiErrorState } from '@/components/ApiErrorState';
 import { MapCredit } from '@/components/MapCredit';
 import {
+  Backdrop,
   BackIcon,
+  GlassPanel,
   IconCircleButton,
   PrimaryButton,
   SectionHeader,
@@ -64,7 +66,8 @@ export default function RouteScreen() {
   const isReordered = stops.some((stop, index) => stop !== request.stops[index]);
 
   return (
-    <View className="flex-1 bg-surface">
+    <View className="flex-1">
+      <Backdrop />
       <View className="px-screen" style={{ paddingTop: top + 16 }}>
         <IconCircleButton tone="plain" icon={BackIcon} label={t('common.back')} onPress={goBack} />
       </View>
@@ -88,12 +91,14 @@ export default function RouteScreen() {
             </View>
             <View>
               <SectionHeader title={t('route.stops')} />
-              <RouteTimeline
-                route={route}
-                departure={data.departure_time}
-                stops={stops}
-                weather={weather}
-              />
+              <GlassPanel tone="light" className="rounded-card" contentClassName="p-4">
+                <RouteTimeline
+                  route={route}
+                  departure={data.departure_time}
+                  stops={stops}
+                  weather={weather}
+                />
+              </GlassPanel>
               {weather.includes(null) ? (
                 <Text className="pt-3 font-medium text-caption text-muted">
                   {t('route.noForecast')}
@@ -124,7 +129,7 @@ export default function RouteScreen() {
             aria-busy
             className="gap-5 px-screen"
           >
-            <Skeleton className="h-24 rounded-chip" />
+            <Skeleton className="h-24 rounded-card" />
             <Skeleton className="h-12 rounded-panel" />
             <Skeleton className="h-12 rounded-panel" />
           </View>

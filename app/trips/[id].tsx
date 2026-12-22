@@ -3,7 +3,7 @@
  * @description One saved trip: its stops, the way to its route and to the planner.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/trips/[id]
  */
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MapCredit } from '@/components/MapCredit';
 import {
+  Backdrop,
   BackIcon,
   ConfirmSheet,
   DirectionsIcon,
@@ -62,6 +63,7 @@ export default function SavedTripScreen() {
 
   return (
     <>
+      <Backdrop />
       <ScrollView contentContainerStyle={{ paddingTop: top + 16, paddingBottom: bottom + 24 }}>
         <View className="gap-6 px-screen">
           <View className="flex-row justify-between">
@@ -106,7 +108,7 @@ export default function SavedTripScreen() {
                     // The list does not change while it is shown.
                     key={index}
                     accessible
-                    className="min-h-[60px] flex-row items-center gap-4 rounded-panel bg-surface-soft px-4 py-3"
+                    className="min-h-[60px] flex-row items-center gap-4 rounded-card border border-glass-edge bg-glass-light px-4 py-3"
                   >
                     <Text className="font-label text-label text-muted">{index + 1}</Text>
                     <View className="flex-1">

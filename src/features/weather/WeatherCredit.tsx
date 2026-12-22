@@ -3,7 +3,7 @@
  * @description The credit that MET Norway requires where its forecast is shown.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/weather/WeatherCredit
  */
 import { Pressable, Text, View } from 'react-native';
@@ -18,12 +18,14 @@ const CREDITS = [
   { text: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
 ];
 
-export function WeatherCredit() {
+/** @param tone - `sky` writes it in white, on the skies of the weather. */
+export function WeatherCredit({ tone = 'light' }: { tone?: 'light' | 'sky' }) {
   const { t } = useTranslation();
+  const color = tone === 'sky' ? 'text-on-dark' : 'text-muted';
   const { open, isFailed } = useOpenLink();
   return (
     <View className="flex-row flex-wrap items-center gap-x-4 pt-1">
-      <Text className="font-medium text-caption text-muted">{t('weather.credit')}</Text>
+      <Text className={`font-medium text-caption ${color}`}>{t('weather.credit')}</Text>
       {CREDITS.map(({ text, url }) => (
         <Pressable
           key={url}
@@ -31,7 +33,7 @@ export function WeatherCredit() {
           onPress={() => void open(url)}
           className="min-h-touch min-w-touch justify-center active:opacity-70"
         >
-          <Text className="font-medium text-caption text-muted underline">{text}</Text>
+          <Text className={`font-medium text-caption underline ${color}`}>{text}</Text>
         </Pressable>
       ))}
       {isFailed ? <LinkNotice /> : null}

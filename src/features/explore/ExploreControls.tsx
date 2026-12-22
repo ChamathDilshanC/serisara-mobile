@@ -3,7 +3,7 @@
  * @description Area, distance, kind of place and order of the Explore tab.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/explore/ExploreControls
  */
 import { useRouter } from 'expo-router';
@@ -14,7 +14,7 @@ import { categoryIcon } from '@/features/discover';
 import { formatDistance } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
 import { type ExploreCategory, type ExploreRadius, useExploreSearch } from '@/stores/exploreSearch';
-import { colors } from '@/theme/tokens';
+import { colors, shadow } from '@/theme/tokens';
 
 const RADII: ExploreRadius[] = [5, 10, 25, 50];
 const CATEGORIES: ExploreCategory[] = [
@@ -38,9 +38,10 @@ export function AreaField({ name }: { name: string }) {
       accessibilityRole="button"
       accessibilityLabel={t('explore.changeArea', { name })}
       onPress={() => router.push('/area')}
-      className="min-h-[60px] flex-row items-center gap-3 rounded-pill border border-line bg-surface px-6 py-2 active:opacity-70"
+      style={shadow}
+      className="min-h-[56px] flex-row items-center gap-3 rounded-pill border border-glass-edge bg-glass-light px-5 py-2 active:opacity-70"
     >
-      <PinIcon color={colors.ink} size={ICON_SIZE} />
+      <PinIcon color={colors.action} size={ICON_SIZE} />
       <Text numberOfLines={1} className="flex-1 font-label text-label text-ink">
         {name}
       </Text>

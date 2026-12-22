@@ -40,6 +40,9 @@ const colors = {
 /** Neutral gradient for places without a photo. */
 const placeholder = /** @type {const} */ (['#A9BCCF', '#56616B']);
 
+/** Darkens the top of a photo, so that the buttons and the clock above it stay readable. */
+const photoShade = /** @type {const} */ (['rgba(10, 19, 48, 0.45)', 'rgba(10, 19, 48, 0)']);
+
 /** Lets a text fade out on a white background. */
 const fadeToSurface = /** @type {const} */ (['rgba(255, 255, 255, 0)', '#FFFFFF']);
 
@@ -65,6 +68,7 @@ const radii = { tile: 8, chip: 12, panel: 16, card: 20, sheet: 28, pill: 999 };
 /** Size and line height. Line heights leave room for Sinhala and Tamil letters. */
 const type = {
   display: [72, 80],
+  large: [44, 52],
   title: [30, 40],
   heading: [20, 30],
   body: [16, 26],
@@ -122,6 +126,7 @@ module.exports = {
   colors,
   placeholder,
   fadeToSurface,
+  photoShade,
   backdrop,
   welcome,
   skies,
