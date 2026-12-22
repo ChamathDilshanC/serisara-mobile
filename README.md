@@ -21,6 +21,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M11 | Weather of a place | Implemented |
 | M12 | Explore: places around an area with their weather, adding them to a trip | Implemented |
 | M13 | Start time of a trip, weather at each stop | Implemented |
+| M14 | Redesign: Montserrat and Inter, frosted glass, skies that follow the weather, all screens | Implemented |
 
 The Sinhala and Tamil texts **need a review by native speakers**; the [review kit](i18n-review/README.md) is ready. There is no store build, and the app has never talked to a hosted backend.
 

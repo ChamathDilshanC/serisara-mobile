@@ -8,11 +8,11 @@ common.readLess,All screens,Hides it again,24,Read less,අඩුවෙන් �
 common.close,All screens,"Cross of a panel, read aloud",,Close,වසන්න,,மூடு,,
 common.save,All screens,Button,,Save,සුරකින්න,,சேமி,,
 common.cancel,All screens,Button,,Cancel,අවලංගු කරන්න,,ரத்து செய்,,
-tabs.home,All screens,"Symbol at the bottom of the screen, read aloud",,Home,මුල් පිටුව,,முகப்பு,,
-tabs.explore,All screens,"Symbol at the bottom of the screen, read aloud",,Explore,අවට බලන්න,,ஆராயுங்கள்,,"needs Sinhala review, needs Tamil review"
-tabs.trips,All screens,"Symbol at the bottom of the screen, read aloud",,Trips,ගමන්,,பயணங்கள்,,
-tabs.saved,All screens,"Symbol at the bottom of the screen, read aloud",,Saved,සුරැකි,,சேமித்தவை,,
-tabs.profile,All screens,"Symbol at the bottom of the screen, read aloud",,Profile,පැතිකඩ,,சுயவிவரம்,,
+tabs.home,All screens,"Name of a tab at the bottom of the screen, under its symbol. Short",12,Home,මුල් පිටුව,,முகப்பு,,
+tabs.explore,All screens,"Name of a tab at the bottom of the screen, under its symbol. Short",12,Explore,අවට බලන්න,,ஆராயுங்கள்,,"needs Sinhala review, needs Tamil review"
+tabs.trips,All screens,"Name of a tab at the bottom of the screen, under its symbol. Short",12,Trips,ගමන්,,பயணங்கள்,,
+tabs.saved,All screens,"Name of a tab at the bottom of the screen, under its symbol. Short",12,Saved,සුරැකි,,சேமித்தவை,,
+tabs.profile,All screens,"Name of a tab at the bottom of the screen, under its symbol. Short",12,Profile,පැතිකඩ,,சுயவிவரம்,,
 units.metres,All screens,"Distance or length of time beside other facts, so keep it short",34,{{value}} m,මීටර් {{value}},,{{value}} மீ,,
 units.kilometres,All screens,"Distance or length of time beside other facts, so keep it short",34,{{value}} km,කි.මී. {{value}},,{{value}} கி.மீ.,,
 units.minutes,All screens,"Distance or length of time beside other facts, so keep it short",34,{{minutes}} min,මිනි. {{minutes}},,{{minutes}} நிமி.,,
@@ -30,9 +30,11 @@ weekdays.wed,All screens,Day of the week in a list,16,Wednesday,බදාදා,
 weekdays.thu,All screens,Day of the week in a list,16,Thursday,බ්‍රහස්පතින්දා,,வியாழன்,,"needs Sinhala review, needs Tamil review"
 weekdays.fri,All screens,Day of the week in a list,16,Friday,සිකුරාදා,,வெள்ளி,,"needs Sinhala review, needs Tamil review"
 weekdays.sat,All screens,Day of the week in a list,16,Saturday,සෙනසුරාදා,,சனி,,"needs Sinhala review, needs Tamil review"
-home.hello,Home (home.png),Greeting at the top,,"Hi, {{name}} 👋","ආයුබෝවන්, {{name}} 👋",,"வணக்கம், {{name}} 👋",,
-home.helloGuest,Home (home.png),Greeting at the top,,Welcome 👋,ආයුබෝවන් 👋,,வணக்கம் 👋,,
+home.hello,Home (home.png),Greeting at the top,,"Hi, {{name}}","ආයුබෝවන්, {{name}}",,"வணக்கம், {{name}}",,
+home.helloGuest,Home (home.png),Greeting at the top,,Welcome,ආයුබෝවන්,,வணக்கம்,,
 home.subline,Home (home.png),Below the greeting,,Explore Sri Lanka,ශ්‍රී ලංකාව ගවේෂණය කරන්න,,இலங்கையை ஆராயுங்கள்,,
+home.nearYou,Home (home.png),Above the greeting and on the weather card: the place is where the user is,20,Near you,ඔබ අසල,,உங்களுக்கு அருகில்,,
+home.kandy,Home (home.png),Above the greeting and on the weather card when the position is unknown. The town Kandy,20,Kandy,මහනුවර,,கண்டி,,
 home.search,Home (home.png),Grey hint inside the search bar. One line only,22,Search places,ස්ථාන සොයන්න,,இடங்களைத் தேடுங்கள்,,
 home.filters,Home (home.png),"Symbol in the search bar, read aloud",,Filters,පෙරහන්,,வடிகட்டிகள்,,
 home.openProfile,Home (home.png),"Picture of the user, read aloud",,Open profile,පැතිකඩ විවෘත කරන්න,,சுயவிவரத்தைத் திற,,

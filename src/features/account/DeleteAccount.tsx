@@ -4,7 +4,7 @@
  *   the result.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module features/account/DeleteAccount
  */
 import { useRouter } from 'expo-router';
@@ -29,7 +29,7 @@ function Explanation() {
   return (
     <View className="gap-4">
       <Text className="font-body text-body text-ink">{t('deleteAccount.text')}</Text>
-      <View className="gap-2 rounded-panel bg-surface-soft p-5">
+      <View className="gap-2 rounded-card border border-glass-edge bg-glass-light p-5">
         {DELETED.map((item) => (
           <View key={item} className="flex-row gap-3">
             <Text aria-hidden className="font-body text-body text-muted">

@@ -3,7 +3,7 @@
  * @description The details screens inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module __tests__/place
  */
 import { screen, userEvent } from '@testing-library/react-native';
@@ -47,7 +47,7 @@ test('shows the distance from the user', async () => {
     .mocked(Location.getLastKnownPositionAsync)
     .mockResolvedValueOnce({ coords: { latitude: 6.857, longitude: 81.047 } } as never);
   await open(`/places/${ID}`);
-  expect(await screen.findByLabelText('14 km from you')).toBeOnTheScreen();
+  expect(await screen.findByText('14 km from you')).toBeOnTheScreen();
 });
 
 test('has facts and tips behind tabs', async () => {

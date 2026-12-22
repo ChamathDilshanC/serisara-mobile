@@ -3,7 +3,7 @@
  * @description A place that search found outside our own ones, with the credits for it.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/places/found/[id]
  */
 import { useLocalSearchParams } from 'expo-router';
@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ApiErrorState } from '@/components/ApiErrorState';
 import { MapCredit } from '@/components/MapCredit';
-import { BackIcon, IconCircleButton, PinIcon, Skeleton, StatChip } from '@/components/ui';
+import { Backdrop, BackIcon, IconCircleButton, PinIcon, Skeleton, StatChip } from '@/components/ui';
 import { PlaceActions, useFoundPlace } from '@/features/place';
 import { WeatherCard } from '@/features/weather';
 import { formatDistance } from '@/lib/format';
@@ -31,46 +31,49 @@ export default function FoundPlaceScreen() {
   const distance = place && position ? formatDistance(distanceBetween(position, place), t) : null;
 
   return (
-    <ScrollView
-      contentContainerClassName="gap-6 px-screen"
-      contentContainerStyle={{ paddingTop: top + 16, paddingBottom: bottom + 24 }}
-    >
-      <IconCircleButton tone="plain" icon={BackIcon} label={t('common.back')} onPress={goBack} />
-      {place ? (
-        <>
-          <View className="gap-2">
-            <Text accessibilityRole="header" className="font-title text-title text-ink">
-              {place.name}
-            </Text>
-            {place.address ? (
-              <Text className="font-body text-body text-muted">{place.address}</Text>
+    <View className="flex-1">
+      <Backdrop />
+      <ScrollView
+        contentContainerClassName="gap-6 px-screen"
+        contentContainerStyle={{ paddingTop: top + 16, paddingBottom: bottom + 24 }}
+      >
+        <IconCircleButton tone="plain" icon={BackIcon} label={t('common.back')} onPress={goBack} />
+        {place ? (
+          <>
+            <View className="gap-2">
+              <Text accessibilityRole="header" className="font-title text-title text-ink">
+                {place.name}
+              </Text>
+              {place.address ? (
+                <Text className="font-body text-body text-muted">{place.address}</Text>
+              ) : null}
+              <MapCredit />
+            </View>
+            {distance ? (
+              <StatChip
+                icon={PinIcon}
+                text={distance}
+                label={t('place.distanceLabel', { distance })}
+              />
             ) : null}
-            <MapCredit />
-          </View>
-          {distance ? (
-            <StatChip
-              icon={PinIcon}
-              text={distance}
-              label={t('place.distanceLabel', { distance })}
+            <WeatherCard title={place.name} position={place} />
+            <PlaceActions
+              stop={{
+                name: place.name,
+                position: { lat: place.lat, lng: place.lng },
+                placeId: null,
+              }}
             />
-          ) : null}
-          <WeatherCard title={place.name} position={place} />
-          <PlaceActions
-            stop={{
-              name: place.name,
-              position: { lat: place.lat, lng: place.lng },
-              placeId: null,
-            }}
-          />
-        </>
-      ) : error ? (
-        <ApiErrorState error={error} onRetry={refetch} />
-      ) : (
-        <View accessible accessibilityLabel={t('common.loading')} aria-busy className="gap-4">
-          <Skeleton className="h-9 w-56 rounded-tile" />
-          <Skeleton className="h-6 w-40 rounded-tile" />
-        </View>
-      )}
-    </ScrollView>
+          </>
+        ) : error ? (
+          <ApiErrorState error={error} onRetry={refetch} />
+        ) : (
+          <View accessible accessibilityLabel={t('common.loading')} aria-busy className="gap-4">
+            <Skeleton className="h-9 w-56 rounded-tile" />
+            <Skeleton className="h-6 w-40 rounded-tile" />
+          </View>
+        )}
+      </ScrollView>
+    </View>
   );
 }

@@ -3,7 +3,7 @@
  * @description Still icon of the weather for the browser, where the animations would need another library.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/weather/WeatherIcon.web
  */
 import {
@@ -44,8 +44,9 @@ const NIGHT = {
 
 const ICON_OF_TILE = 0.6;
 
-export function WeatherIcon({ condition, isDay, size }: WeatherIconProps) {
+export function WeatherIcon({ condition, isDay, size, isBare = false }: WeatherIconProps) {
   const IconComponent = (isDay ? DAY : NIGHT)[condition];
+  if (isBare) return <IconComponent color={colors['on-dark']} size={size * ICON_OF_TILE} />;
   return (
     <SkyTile isDay={isDay} size={size}>
       <IconComponent color={isDay ? colors.ink : colors['on-dark']} size={size * ICON_OF_TILE} />

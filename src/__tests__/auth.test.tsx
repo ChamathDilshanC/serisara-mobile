@@ -3,7 +3,7 @@
  * @description Sign-in and the parts of the app that need it, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module __tests__/auth
  */
 import { act, screen, userEvent } from '@testing-library/react-native';
@@ -44,7 +44,7 @@ test('a guest signs in with a code, gets a greeting and signs out', async () => 
   expect(await screen.findByText('Nimal Perera')).toBeOnTheScreen();
 
   await userEvent.press(screen.getByRole('tab', { name: 'Home' }));
-  expect(await screen.findByText('Hi, Nimal Perera 👋')).toBeOnTheScreen();
+  expect(await screen.findByText('Hi, Nimal Perera')).toBeOnTheScreen();
   await press('Open profile');
   await press('Sign out');
   expect(await screen.findByText('You are not signed in')).toBeOnTheScreen();

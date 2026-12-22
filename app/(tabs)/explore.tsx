@@ -3,7 +3,7 @@
  * @description Explore tab: places around the user or another area, with the weather.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/(tabs)/explore
  */
 import { useRouter } from 'expo-router';
@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ApiErrorState } from '@/components/ApiErrorState';
 import {
+  Backdrop,
   EmptyState,
   LocateIcon,
   OfflineIcon,
@@ -127,48 +128,54 @@ export default function ExploreScreen() {
   }
 
   return (
-    <ExploreList
-      result={result}
-      placeholder={placeholder}
-      paddingTop={top + 24}
-      onRetry={() => void explore.refetch()}
-      header={
-        <>
-          <View className="gap-4 px-screen pb-4">
-            <Text accessibilityRole="header" className="font-title text-title text-ink">
-              {t('explore.title')}
-            </Text>
-            {last ? (
-              <View accessible className="gap-1 rounded-panel bg-surface-soft p-4">
-                <Text className="font-label text-label text-ink">
-                  {t('explore.savedAt', { time: formatSavedAt(last.savedAt) })}
-                </Text>
-                <Text className="font-medium text-caption text-muted">
-                  {[
-                    nameOf(last.areaName),
-                    formatDistance(last.radius * 1000, t),
-                    last.category ? categoryName(last.category, t) : null,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </Text>
-              </View>
-            ) : search && !explore.isOffline ? (
-              <AreaField name={nameOf(search.areaName)} />
-            ) : null}
-          </View>
-          {search && !explore.isOffline ? <ExploreControls /> : null}
-          {result && (!last || (last.weather && isWeatherUsable(last))) ? (
-            <View className="px-screen pb-4">
-              <WeatherCard
-                title={nameOf(result.search.areaName)}
-                position={result.search.position}
-                stored={result.weather}
-              />
+    <View className="flex-1">
+      <Backdrop />
+      <ExploreList
+        result={result}
+        placeholder={placeholder}
+        paddingTop={top + 24}
+        onRetry={() => void explore.refetch()}
+        header={
+          <>
+            <View className="gap-4 px-screen pb-4">
+              <Text accessibilityRole="header" className="font-title text-title text-ink">
+                {t('explore.title')}
+              </Text>
+              {last ? (
+                <View
+                  accessible
+                  className="gap-1 rounded-card border border-glass-edge bg-glass-light p-4"
+                >
+                  <Text className="font-label text-label text-ink">
+                    {t('explore.savedAt', { time: formatSavedAt(last.savedAt) })}
+                  </Text>
+                  <Text className="font-medium text-caption text-muted">
+                    {[
+                      nameOf(last.areaName),
+                      formatDistance(last.radius * 1000, t),
+                      last.category ? categoryName(last.category, t) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+                </View>
+              ) : search && !explore.isOffline ? (
+                <AreaField name={nameOf(search.areaName)} />
+              ) : null}
             </View>
-          ) : null}
-        </>
-      }
-    />
+            {search && !explore.isOffline ? <ExploreControls /> : null}
+            {result && (!last || (last.weather && isWeatherUsable(last))) ? (
+              <View className="px-screen pb-4">
+                <WeatherCard
+                  title={nameOf(result.search.areaName)}
+                  position={result.search.position}
+                  stored={result.weather}
+                />
+              </View>
+            ) : null}
+          </>
+        }
+      />
+    </View>
   );
 }

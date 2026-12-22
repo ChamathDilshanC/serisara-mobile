@@ -3,14 +3,14 @@
  * @description Saved tab: guide packs for everybody, and the saved places of signed-in users.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module app/(tabs)/saved
  */
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { DownloadIcon, HeartIcon, ListRow } from '@/components/ui';
+import { Backdrop, DownloadIcon, HeartIcon, ListRow } from '@/components/ui';
 import { RequireSignIn } from '@/features/auth';
 import { SavedPlaceList } from '@/features/favorites';
 import { useTranslation } from '@/lib/i18n';
@@ -21,6 +21,7 @@ export default function SavedScreen() {
   const { top } = useSafeAreaInsets();
   return (
     <View className="flex-1" style={{ paddingTop: top + 24 }}>
+      <Backdrop />
       <View className="gap-6 px-screen pb-4">
         <Text accessibilityRole="header" className="font-title text-title text-ink">
           {t('saved.title')}

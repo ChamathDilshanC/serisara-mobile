@@ -3,7 +3,7 @@
  * @description Types of the weather feature.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module features/weather/types
  */
 import type { Schemas } from '@/lib/api';
@@ -21,4 +21,6 @@ export interface WeatherIconProps {
    * reduced motion every icon is still.
    */
   motion?: 'loop' | 'once' | 'still';
+  /** Without the blue tile behind it, for icons on a sky. */
+  isBare?: boolean;
 }

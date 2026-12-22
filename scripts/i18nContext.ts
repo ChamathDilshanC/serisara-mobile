@@ -3,7 +3,7 @@
  * @description Tells a reviewer where each text of the app is shown and what it is for.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module scripts/i18nContext
  */
 export interface TextContext {
@@ -29,7 +29,7 @@ const SCREENS: Record<string, Rule[]> = {
     ['common.close', 'Cross of a panel, read aloud'],
     ['common.readMore', 'Shows the rest of a long text', 24],
     ['common.readLess', 'Hides it again', 24],
-    ['tabs.', 'Symbol at the bottom of the screen, read aloud'],
+    ['tabs.', 'Name of a tab at the bottom of the screen, under its symbol. Short', 12],
     ['units.', 'Distance or length of time beside other facts, so keep it short', 34],
     ['weekdays.', 'Day of the week in a list', 16],
     ['errors.', 'Message when something went wrong'],
@@ -44,6 +44,16 @@ const SCREENS: Record<string, Rule[]> = {
   'Home (home.png)': [
     ['home.hello', 'Greeting at the top'],
     ['home.subline', 'Below the greeting'],
+    [
+      'home.nearYou',
+      'Above the greeting and on the weather card: the place is where the user is',
+      20,
+    ],
+    [
+      'home.kandy',
+      'Above the greeting and on the weather card when the position is unknown. The town Kandy',
+      20,
+    ],
     ['home.search', 'Grey hint inside the search bar. One line only', 22],
     ['home.filters', 'Symbol in the search bar, read aloud'],
     ['home.openProfile', 'Picture of the user, read aloud'],

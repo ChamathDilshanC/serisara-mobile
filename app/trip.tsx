@@ -4,7 +4,7 @@
  *   route.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/trip
  */
 import { useRouter } from 'expo-router';
@@ -13,6 +13,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  Backdrop,
   BackIcon,
   ClockIcon,
   DirectionsIcon,
@@ -77,6 +78,7 @@ export default function TripScreen() {
 
   return (
     <>
+      <Backdrop />
       <ScrollView
         scrollEnabled={!isDragging}
         contentContainerStyle={{ paddingTop: top + 16, paddingBottom: bottom + 24 }}

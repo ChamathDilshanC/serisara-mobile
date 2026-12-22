@@ -3,10 +3,11 @@
  * @description Details of one of our own places.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/places/[id]
  */
-import { useLocalSearchParams } from 'expo-router';
+import { useIsFocused, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -27,6 +28,7 @@ export default function PlaceScreen() {
   const { top, bottom } = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const goBack = useGoBack();
+  const isFocused = useIsFocused();
   const { position } = useUserPosition();
   const isSaved = useFavorites().has(id);
   const toggleFavorite = useToggleFavorite();
@@ -35,12 +37,15 @@ export default function PlaceScreen() {
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingTop: top + 16, paddingBottom: bottom + 24 }}
+      className="bg-surface"
+      contentContainerStyle={{ paddingTop: place ? 0 : top + 72, paddingBottom: bottom + 24 }}
     >
+      {/* Only while it is on top: the style would stay for the screens opened from here. */}
+      {place && isFocused ? <StatusBar style="light" /> : null}
       {/* First, so that a screen reader starts with the way back. */}
       <View
-        className="absolute inset-x-0 z-10 flex-row justify-between px-11"
-        style={{ top: top + 34 }}
+        className="absolute inset-x-0 z-10 flex-row justify-between px-screen"
+        style={{ top: top + 8 }}
         pointerEvents="box-none"
       >
         <IconCircleButton icon={BackIcon} label={t('common.back')} onPress={goBack} />
@@ -54,7 +59,7 @@ export default function PlaceScreen() {
         ) : null}
       </View>
       {place ? (
-        <View className="gap-8">
+        <View className="gap-7">
           <PlaceHero place={place} from={position} />
           <View className="px-screen">
             <WeatherCard title={place.name} position={place} />
@@ -84,7 +89,7 @@ export default function PlaceScreen() {
           aria-busy
           className="gap-6 px-screen"
         >
-          <Skeleton className="rounded-card" style={{ height: height * HERO_OF_WINDOW }} />
+          <Skeleton className="rounded-sheet" style={{ height: height * HERO_OF_WINDOW }} />
           <Skeleton className="h-8 w-40 rounded-tile" />
           <Skeleton className="h-24 rounded-panel" />
         </View>

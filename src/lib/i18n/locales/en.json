@@ -39,9 +39,11 @@
     "sat": "Saturday"
   },
   "home": {
-    "hello": "Hi, {{name}} 👋",
-    "helloGuest": "Welcome 👋",
+    "hello": "Hi, {{name}}",
+    "helloGuest": "Welcome",
     "subline": "Explore Sri Lanka",
+    "nearYou": "Near you",
+    "kandy": "Kandy",
     "search": "Search places",
     "filters": "Filters",
     "openProfile": "Open profile",

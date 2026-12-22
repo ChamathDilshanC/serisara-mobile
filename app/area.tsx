@@ -3,7 +3,7 @@
  * @description Choosing the area of the Explore tab: the surroundings of the user or a town.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/area
  */
 import { useRouter } from 'expo-router';
@@ -12,6 +12,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  Backdrop,
   BackIcon,
   IconCircleButton,
   ListRow,
@@ -55,7 +56,8 @@ export default function AreaScreen() {
   };
 
   return (
-    <View className="flex-1 bg-surface" style={{ paddingTop: top + 16 }}>
+    <View className="flex-1" style={{ paddingTop: top + 16 }}>
+      <Backdrop />
       <View className="flex-row items-center gap-3 px-screen pb-4">
         <IconCircleButton tone="plain" icon={BackIcon} label={t('common.back')} onPress={goBack} />
         <View className="flex-1">

@@ -3,7 +3,7 @@
  * @description The Explore tab, choosing an area and adding a place to a trip.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module __tests__/explore
  */
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -87,7 +87,7 @@ test('lists our places first, then others by distance, with weather and credits'
       name: /^Kandy Lake, Parks and nature, 770 m, \d+°, [A-Z]/,
     }),
   ).toBeOnTheScreen();
-  expect(await screen.findByRole('button', { name: /^Weather, / })).toBeOnTheScreen();
+  expect(await screen.findByRole('button', { name: /^Kandy, -?\d+°/ })).toBeOnTheScreen();
   for (const credit of ['Powered by Geoapify', '© OpenStreetMap contributors', 'MET Norway']) {
     expect(screen.getByRole('link', { name: credit })).toBeOnTheScreen();
   }
@@ -301,7 +301,7 @@ describe('without a connection', () => {
     expect(await screen.findByText(/^No connection. Saved at \d\d:\d\d$/)).toBeOnTheScreen();
     expect(screen.getByText('Kandy · 10 km')).toBeOnTheScreen();
     expect(await screen.findByRole('button', { name: /^Kandy Lake, .*°/ })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: /^Weather, / })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Kandy, -?\d+°/ })).toBeOnTheScreen();
     expect(screen.queryByRole('radio')).toBeNull();
     expect(screen.queryByRole('button', { name: /^Area:/ })).toBeNull();
   });
