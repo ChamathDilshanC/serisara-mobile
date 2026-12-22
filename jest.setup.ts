@@ -3,7 +3,7 @@
  * @description Shared test setup. Tests always run in mock mode and never use the network.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module jest.setup
  */
 
@@ -37,9 +37,10 @@ jest.mock('expo-web-browser', () => ({
   maybeCompleteAuthSession: jest.fn(() => ({ type: 'failed', message: '' })),
 }));
 
-// The real store is a native database.
+// The real store is a native database. Tests start on a device that has shown the intro, like
+// every start after the first; the tests of the intro remove the mark.
 jest.mock('@/lib/storage', () => {
-  const values = new Map<string, string>();
+  const values = new Map<string, string>([['intro-seen', 'yes']]);
   return {
     storage: {
       getItem: (key: string) => values.get(key) ?? null,

@@ -4,7 +4,7 @@
  *   can go wrong.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module __tests__/deleteAccount
  */
 import { onlineManager } from '@tanstack/react-query';
@@ -112,8 +112,9 @@ test('the account, the data on the server and the data on the device are deleted
   expect(useTripDraft.getState().stops).toEqual([]);
   expect(storage.getItem('mock-profile-name')).toBeNull();
   expect(storage.getItem('mock-user')).toBeNull();
-  // The language belongs to the device.
+  // The language and the shown intro belong to the device.
   expect(storage.getItem('language')).toBe('en');
+  expect(storage.getItem('intro-seen')).toBe('yes');
   expect(Image.clearDiskCache).toHaveBeenCalled();
 
   await press('To the start screen');

@@ -63,6 +63,24 @@ const skies = /** @type {const} */ ({
   night: ['#0A1330', '#18285A', '#2E3F7A'],
 });
 
+/**
+ * Colours of the pictures of the intro. Decoration only: no text sits on them, and every picture
+ * says nothing that the text below it does not.
+ */
+const illustration = /** @type {const} */ ({
+  glow: ['#FFFFFF', '#E3EFFB'],
+  road: '#C9DBEC',
+  templeTile: '#FDEBD3',
+  templeIcon: '#B4600E',
+  natureTile: '#D9EEDD',
+  natureIcon: '#2D7A3E',
+  sun: ['#FFE48A', '#FFC233', '#F59E0B'],
+  cloud: ['#FFFFFF', '#D7E3EF'],
+  drop: ['#7DB6F2', '#2F7BD6'],
+  /** The page dots that are not the current page. The current one is `ink-strong` and wider. */
+  dot: '#BFD0E0',
+});
+
 const radii = { tile: 8, chip: 12, panel: 16, card: 20, sheet: 28, pill: 999 };
 
 /** Size and line height. Line heights leave room for Sinhala and Tamil letters. */
@@ -130,6 +148,7 @@ module.exports = {
   backdrop,
   welcome,
   skies,
+  illustration,
   radii,
   type,
   fonts,

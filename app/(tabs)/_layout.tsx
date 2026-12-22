@@ -1,14 +1,15 @@
 /**
  * @file _layout.tsx
- * @description The four main tabs with our own tab bar.
+ * @description The five main tabs with our own tab bar. The first start shows the intro instead.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module app/(tabs)/_layout
  */
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 
 import { HeartIcon, HomeIcon, PinIcon, ProfileIcon, TabBar, TripsIcon } from '@/components/ui';
+import { hasSeenIntro } from '@/features/onboarding';
 import { useTranslation } from '@/lib/i18n';
 
 const TABS = {
@@ -21,6 +22,8 @@ const TABS = {
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  // Links to other screens open them directly; only the start of the app waits for the intro.
+  if (!hasSeenIntro()) return <Redirect href="/intro" />;
   return (
     <Tabs
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: 'white' } }}
