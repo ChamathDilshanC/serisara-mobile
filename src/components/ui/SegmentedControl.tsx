@@ -3,14 +3,14 @@
  * @description Few short choices side by side. The highlight slides to the chosen one.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module components/ui/SegmentedControl
  */
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, Text, View } from 'react-native';
 
 import { useReducedMotion } from '@/lib/useReducedMotion';
-import { MAX_FONT_SCALE } from '@/theme/tokens';
+import { MAX_FONT_SCALE, shadow } from '@/theme/tokens';
 
 interface SegmentedControlProps<Value extends string | number> {
   /** What is chosen, read by screen readers. */
@@ -58,7 +58,7 @@ export function SegmentedControl<Value extends string | number>({
       accessibilityLabel={label}
       onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
       style={{ padding: PADDING }}
-      className="flex-row rounded-chip bg-surface-soft"
+      className="flex-row rounded-pill bg-surface-strong"
     >
       <Animated.View
         aria-hidden
@@ -72,7 +72,7 @@ export function SegmentedControl<Value extends string | number>({
           transform: [{ translateX: Animated.multiply(slide, segment) }],
         }}
       >
-        <View className="flex-1 rounded-panel bg-ink" />
+        <View className="flex-1 rounded-pill bg-surface" style={shadow} />
       </Animated.View>
       {options.map((option) => {
         const isSelected = option.value === value;
@@ -88,7 +88,7 @@ export function SegmentedControl<Value extends string | number>({
             <Text
               numberOfLines={1}
               maxFontSizeMultiplier={MAX_FONT_SCALE}
-              className={`font-label text-caption ${isSelected ? 'text-on-dark' : 'text-muted'}`}
+              className={`text-caption ${isSelected ? 'font-label text-ink' : 'font-medium text-muted'}`}
             >
               {option.label}
             </Text>

@@ -3,7 +3,7 @@
  * @description Text input with a visible label, a hint and an error.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/TextField
  */
 import { useState } from 'react';
@@ -30,10 +30,10 @@ interface TextFieldProps extends Pick<
 
 export function TextField({ label, hint, error, ...input }: TextFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
-  const border = error ? 'border-accent' : isFocused ? 'border-ink' : 'border-line';
+  const border = error ? 'border-danger' : isFocused ? 'border-action' : 'border-line';
   return (
     <View className="gap-2">
-      <Text className="font-label text-label text-ink">{label}</Text>
+      <Text className="font-label text-caption text-ink">{label}</Text>
       <TextInput
         {...input}
         accessibilityLabel={label}
@@ -42,7 +42,7 @@ export function TextField({ label, hint, error, ...input }: TextFieldProps) {
         maxFontSizeMultiplier={MAX_FONT_SCALE}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        className={`h-[56px] rounded-chip border bg-surface px-5 font-body text-body leading-none text-ink outline-none ${border}`}
+        className={`h-[56px] rounded-panel border bg-surface px-4 font-body text-body leading-none text-ink outline-none ${border}`}
       />
       {error ? (
         <Text accessibilityRole="alert" className="font-medium text-caption text-danger">

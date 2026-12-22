@@ -1,21 +1,21 @@
 /**
  * @file TabBar.tsx
- * @description Bottom tabs: icons only, the active one filled with a red dot below. Knows nothing
- *   about navigation.
+ * @description Bottom tabs on a floating pill of frosted glass. The active tab is a dark pill with
+ *   its icon and name in white. Knows nothing about navigation.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-22
  * @module components/ui/TabBar
  */
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { colors } from '@/theme/tokens';
 
+import { GlassPanel } from './GlassPanel';
 import type { Icon } from './icons';
 
 export interface TabBarItem {
   key: string;
-  /** Not visible, read by screen readers. */
   label: string;
   icon: Icon;
   isActive: boolean;
@@ -28,32 +28,42 @@ interface TabBarProps {
   bottomInset: number;
 }
 
-const ICON_SIZE = 26;
+const ICON_SIZE = 22;
+/** Names stay on one line; long Tamil names shrink a little instead of wrapping. */
+const MIN_LABEL_SCALE = 0.75;
+const LABEL_SCALE = 1.15;
+const BOTTOM_SPACE = 8;
 
 export function TabBar({ items, bottomInset }: TabBarProps) {
   return (
-    <View
-      accessibilityRole="tablist"
-      className="flex-row justify-around bg-surface px-4 pt-2"
-      style={{ paddingBottom: bottomInset }}
-    >
-      {items.map(({ key, label, icon: IconComponent, isActive, onPress }) => (
-        <Pressable
-          key={key}
-          accessibilityRole="tab"
-          accessibilityLabel={label}
-          aria-selected={isActive}
-          onPress={onPress}
-          className="h-[60px] max-w-16 flex-1 items-center justify-center gap-2 active:opacity-70"
-        >
-          <IconComponent
-            color={isActive ? colors.ink : colors.muted}
-            fill={isActive ? colors.ink : 'transparent'}
-            size={ICON_SIZE}
-          />
-          <View className={`h-2 w-2 rounded-pill ${isActive ? 'bg-accent' : 'bg-transparent'}`} />
-        </Pressable>
-      ))}
+    <View className="bg-surface px-4 pt-2" style={{ paddingBottom: bottomInset + BOTTOM_SPACE }}>
+      <GlassPanel tone="light" className="rounded-pill" contentClassName="p-1.5">
+        <View accessibilityRole="tablist" className="flex-row gap-0.5">
+          {items.map(({ key, label, icon: IconComponent, isActive, onPress }) => (
+            <Pressable
+              key={key}
+              accessibilityRole="tab"
+              accessibilityLabel={label}
+              aria-selected={isActive}
+              onPress={onPress}
+              className={`min-h-[52px] flex-1 items-center justify-center gap-0.5 rounded-pill px-1 active:opacity-70 ${
+                isActive ? 'bg-ink-strong' : ''
+              }`}
+            >
+              <IconComponent color={isActive ? colors['on-dark'] : colors.ink} size={ICON_SIZE} />
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={MIN_LABEL_SCALE}
+                maxFontSizeMultiplier={LABEL_SCALE}
+                className={`font-medium text-small ${isActive ? 'text-on-dark' : 'text-ink'}`}
+              >
+                {label}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </GlassPanel>
     </View>
   );
 }

@@ -3,7 +3,7 @@
  * @description Title of a section with an optional action at the right.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/SectionHeader
  */
 import { Pressable, Text, View } from 'react-native';
@@ -26,7 +26,7 @@ export function SectionHeader({ title, action }: SectionHeaderProps) {
           onPress={action.onPress}
           className="ml-auto min-h-touch justify-center active:opacity-70"
         >
-          <Text className="font-label text-label text-muted">{action.label}</Text>
+          <Text className="font-label text-caption text-action">{action.label}</Text>
         </Pressable>
       ) : null}
     </View>

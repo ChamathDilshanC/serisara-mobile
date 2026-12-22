@@ -3,7 +3,7 @@
  * @description A switch with its name and an explanation. The whole row can be tapped.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-22
  * @module components/ui/ToggleRow
  */
 import { Pressable, Switch, Text, View } from 'react-native';
@@ -36,7 +36,7 @@ export function ToggleRow({ title, text, isOn, onChange }: ToggleRowProps) {
         <Switch
           accessible={false}
           value={isOn}
-          trackColor={{ true: colors.ink, false: colors.line }}
+          trackColor={{ true: colors.action, false: colors.line }}
           thumbColor={colors.surface}
         />
       </View>
