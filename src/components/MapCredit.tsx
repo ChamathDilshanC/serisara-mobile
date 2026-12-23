@@ -4,7 +4,7 @@
  *   routes are shown.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module components/MapCredit
  */
 import { Pressable, Text, View } from 'react-native';
@@ -30,7 +30,7 @@ export function MapCredit() {
           onPress={() => void open(url)}
           className="min-h-touch justify-center active:opacity-70"
         >
-          <Text className="font-medium text-caption text-muted underline">{text}</Text>
+          <Text className="font-medium text-caption text-on-surface-variant underline">{text}</Text>
         </Pressable>
       ))}
       {isFailed ? <LinkNotice /> : null}

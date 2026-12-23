@@ -1,19 +1,19 @@
 /**
  * @file PlaceCard.tsx
- * @description Tall photo card of a place with a heart and a glass panel.
+ * @description Material 3 card of a place: its photo with a heart, then name, district and rating.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module components/ui/PlaceCard
  */
 import { memo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { colors, MAX_FONT_SCALE, shadow } from '@/theme/tokens';
+import { colors, MAX_FONT_SCALE, ripples, shadow } from '@/theme/tokens';
 
-import { GlassPanel } from './GlassPanel';
 import { IconCircleButton } from './IconCircleButton';
 import { HeartIcon, PinIcon, StarIcon } from './icons';
+import { Ripple } from './paper';
 import { Photo } from './Photo';
 
 export interface PlaceCardProps {
@@ -51,51 +51,57 @@ export const PlaceCard = memo(function PlaceCard({
   onToggleSaved,
 }: PlaceCardProps) {
   return (
-    <View className="rounded-card bg-surface" style={[shadow, { width, height }]}>
+    <View className="rounded-card bg-surface-container-low" style={[shadow, { width, height }]}>
       {/* The heart lies beside the card's button, not in it: nested buttons cannot be reached
           with a screen reader. */}
-      <Pressable
+      <Ripple
         accessibilityRole="button"
         accessibilityLabel={[name, district, ratingLabel].filter(Boolean).join(', ')}
         onPress={() => onOpen(id)}
-        className="flex-1 justify-end overflow-hidden rounded-card active:opacity-90"
+        rippleColor={ripples['on-surface']}
+        borderless
+        className="flex-1 overflow-hidden rounded-card"
       >
-        <Photo url={photoUrl} />
-        <GlassPanel className="m-4">
-          <Text
-            numberOfLines={2}
-            maxFontSizeMultiplier={MAX_FONT_SCALE}
-            className="font-label text-label text-on-dark"
-          >
-            {name}
-          </Text>
-          <View className="mt-1 flex-row items-center gap-2">
-            {district ? (
-              <View className="flex-1 flex-row items-center gap-2">
-                <PinIcon color={colors['on-dark-muted']} size={SMALL_ICON} />
-                <Text
-                  numberOfLines={1}
-                  maxFontSizeMultiplier={MAX_FONT_SCALE}
-                  className="flex-1 font-medium text-caption text-on-dark-muted"
-                >
-                  {district}
-                </Text>
-              </View>
-            ) : null}
-            {rating === null ? null : (
-              <View className="flex-row items-center gap-1">
-                <StarIcon color={colors['on-dark-muted']} size={SMALL_ICON} />
-                <Text
-                  maxFontSizeMultiplier={MAX_FONT_SCALE}
-                  className="font-medium text-caption text-on-dark-muted"
-                >
-                  {rating.toFixed(1)}
-                </Text>
-              </View>
-            )}
+        <View className="flex-1">
+          <View className="flex-1 overflow-hidden rounded-card">
+            <Photo url={photoUrl} />
           </View>
-        </GlassPanel>
-      </Pressable>
+          <View className="gap-1 px-4 pb-4 pt-3">
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              className="font-heading text-label text-on-surface"
+            >
+              {name}
+            </Text>
+            <View className="flex-row items-center gap-2">
+              {district ? (
+                <View className="flex-1 flex-row items-center gap-1.5">
+                  <PinIcon color={colors['on-surface-variant']} size={SMALL_ICON} />
+                  <Text
+                    numberOfLines={1}
+                    maxFontSizeMultiplier={MAX_FONT_SCALE}
+                    className="flex-1 font-medium text-caption text-on-surface-variant"
+                  >
+                    {district}
+                  </Text>
+                </View>
+              ) : null}
+              {rating === null ? null : (
+                <View className="flex-row items-center gap-1 rounded-pill bg-tertiary-container px-2 py-0.5">
+                  <StarIcon color={colors['on-tertiary-container']} size={SMALL_ICON} />
+                  <Text
+                    maxFontSizeMultiplier={MAX_FONT_SCALE}
+                    className="font-label text-caption text-on-tertiary-container"
+                  >
+                    {rating.toFixed(1)}
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
+        </View>
+      </Ripple>
       <View className="absolute right-4 top-4">
         <IconCircleButton
           icon={HeartIcon}

@@ -3,7 +3,7 @@
  * @description A place that search found outside our own ones, with the credits for it.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/places/found/[id]
  */
 import { useLocalSearchParams } from 'expo-router';
@@ -41,11 +41,11 @@ export default function FoundPlaceScreen() {
         {place ? (
           <>
             <View className="gap-2">
-              <Text accessibilityRole="header" className="font-title text-title text-ink">
+              <Text accessibilityRole="header" className="font-title text-title text-on-surface">
                 {place.name}
               </Text>
               {place.address ? (
-                <Text className="font-body text-body text-muted">{place.address}</Text>
+                <Text className="font-body text-body text-on-surface-variant">{place.address}</Text>
               ) : null}
               <MapCredit />
             </View>

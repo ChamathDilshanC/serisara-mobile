@@ -98,7 +98,7 @@ Phone and Android version: ________  App version (Profile, About): ________  Dat
 | | **Explore** | | | |
 | 16a | Open Explore, the second tab, without having allowed the location | It asks for an area. Nothing is searched before | | |
 | 16b | "Choose a town or place", search for "Ella", tap it (**G**) | Places around Ella: ours first, then others, each with distance and weather. The weather of Ella above them | | |
-| 16c | Tap the distances and kinds quickly one after another | The highlight slides without jumps, and only the last choice loads | | |
+| 16c | Tap the distances and kinds quickly one after another | The marked choice changes at once without jumps, and only the last choice loads | | |
 | 16d | Tap Best known and Hidden gems | The order changes at once, ours stay in front | | |
 | 16e | Tap the plus of a place: New trip, then the plus of another: the planned trip | A sentence confirms it. "Open trip" shows both | | |
 | 16f | Save that trip, tap the plus of a third place and choose the saved trip | The planner opens the saved trip with the place at its end. "Save changes" keeps it | | |

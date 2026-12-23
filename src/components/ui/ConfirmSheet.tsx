@@ -3,7 +3,7 @@
  * @description Asks before something that cannot be undone.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module components/ui/ConfirmSheet
  */
 import { Text, View } from 'react-native';
@@ -28,7 +28,7 @@ export function ConfirmSheet(props: ConfirmSheetProps) {
   return (
     <BottomSheet isOpen title={props.title} closeLabel={props.cancelLabel} onClose={props.onClose}>
       <View className="gap-5 pb-2">
-        <Text className="font-body text-body text-muted">{props.text}</Text>
+        <Text className="font-body text-body text-on-surface-variant">{props.text}</Text>
         <PrimaryButton
           variant={props.isDestructive ? 'danger' : 'primary'}
           label={props.confirmLabel}

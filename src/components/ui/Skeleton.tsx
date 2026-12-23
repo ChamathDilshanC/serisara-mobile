@@ -4,7 +4,7 @@
  *   wants less motion.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module components/ui/Skeleton
  */
 import { useEffect, useState } from 'react';
@@ -45,7 +45,7 @@ export function Skeleton({ className = 'rounded-tile', style }: SkeletonProps) {
   return (
     <Animated.View aria-hidden style={{ opacity }}>
       {/* In browsers, classes on the animated view itself have no effect. */}
-      <View className={`bg-surface-strong ${className}`} style={style} />
+      <View className={`bg-surface-container-highest ${className}`} style={style} />
     </Animated.View>
   );
 }

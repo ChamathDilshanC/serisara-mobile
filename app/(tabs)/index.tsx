@@ -4,7 +4,7 @@
  *   around them, on a pale sky.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/(tabs)/index
  */
 import { useRouter } from 'expo-router';
@@ -50,14 +50,16 @@ export default function HomeScreen() {
           <View className="flex-1">
             {position ? (
               <View className="flex-row items-center gap-1.5">
-                <PinIcon color={colors.action} size={PIN_SIZE} />
-                <Text className="font-medium text-caption text-muted">{placeName}</Text>
+                <PinIcon color={colors.primary} size={PIN_SIZE} />
+                <Text className="font-medium text-caption text-on-surface-variant">
+                  {placeName}
+                </Text>
               </View>
             ) : null}
-            <Text accessibilityRole="header" className="font-title text-title text-ink">
+            <Text accessibilityRole="header" className="font-title text-title text-on-surface">
               {profile?.name ? t('home.hello', { name: profile.name }) : t('home.helloGuest')}
             </Text>
-            <Text className="font-body text-body text-muted">{t('home.subline')}</Text>
+            <Text className="font-body text-body text-on-surface-variant">{t('home.subline')}</Text>
           </View>
           <Avatar
             name={profile?.name ?? null}

@@ -4,7 +4,7 @@
  *   more.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module components/ui/ExpandableText
  */
 import { LinearGradient } from 'expo-linear-gradient';
@@ -32,7 +32,7 @@ export function ExpandableText({ text, moreLabel, lessLabel }: ExpandableTextPro
       <View>
         <Text
           numberOfLines={isCut ? COLLAPSED_LINES : undefined}
-          className="font-body text-body text-muted"
+          className="font-body text-body text-on-surface-variant"
         >
           {text}
         </Text>
@@ -49,7 +49,9 @@ export function ExpandableText({ text, moreLabel, lessLabel }: ExpandableTextPro
           onPress={() => setIsOpen(!isOpen)}
           className="min-h-touch justify-center self-start active:opacity-70"
         >
-          <Text className="font-label text-label text-ink">{isOpen ? lessLabel : moreLabel}</Text>
+          <Text className="font-label text-label text-on-surface">
+            {isOpen ? lessLabel : moreLabel}
+          </Text>
         </Pressable>
       ) : null}
     </View>

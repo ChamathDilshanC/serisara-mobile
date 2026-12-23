@@ -3,7 +3,7 @@
  * @description Grip that reports how far it is dragged up or down.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/trips/DragHandle
  */
 import { useMemo } from 'react';
@@ -62,7 +62,7 @@ export function DragHandle({ label, index, count, onDrag, onDrop, onStep }: Drag
       }
       className="h-full w-touch items-center justify-center"
     >
-      <GripIcon color={colors.muted} size={ICON_SIZE} />
+      <GripIcon color={colors['on-surface-variant']} size={ICON_SIZE} />
     </View>
   );
 }

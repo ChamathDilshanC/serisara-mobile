@@ -3,7 +3,7 @@
  * @description Behaviour and accessibility of the shared components.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/__tests__/ui
  */
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
@@ -13,7 +13,7 @@ import {
   EmptyState,
   ErrorState,
   FilterChip,
-  GlassPanel,
+  Panel,
   HeartIcon,
   HomeIcon,
   IconCircleButton,
@@ -78,11 +78,11 @@ test('a photo that cannot be loaded is replaced', async () => {
   expect(screen.queryByLabelText('A waterfall')).toBeNull();
 });
 
-test('GlassPanel shows its content', async () => {
+test('Panel shows its content', async () => {
   await render(
-    <GlassPanel>
+    <Panel>
       <Text>On a photo</Text>
-    </GlassPanel>,
+    </Panel>,
   );
   expect(screen.getByText('On a photo')).toBeOnTheScreen();
 });
@@ -230,7 +230,7 @@ describe('the pulse of a Skeleton', () => {
   test('leaves the classes to a view inside, because the animated one can ignore them', async () => {
     await render(<Skeleton className="h-4" />);
     expect(screen.root?.props.className).toBeUndefined();
-    expect(JSON.stringify(screen.toJSON())).toContain('bg-surface-strong h-4');
+    expect(JSON.stringify(screen.toJSON())).toContain('bg-surface-container-highest h-4');
   });
 });
 

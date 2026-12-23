@@ -3,7 +3,7 @@
  * @description The weather of the next days, with a bar that compares their temperatures.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/weather/DayList
  */
 import { Text, View } from 'react-native';
@@ -47,7 +47,7 @@ export function DayList({ days }: { days: Weather['days'] }) {
               <Text className="font-medium text-caption text-on-dark">{rain}</Text>
             </View>
             <Text className="font-medium text-caption text-on-dark">{low}</Text>
-            <View className="h-1 w-16 rounded-pill bg-glass-sky-edge">
+            <View className="h-1 w-16 rounded-pill bg-sky-outline">
               <View
                 className="absolute h-1 rounded-pill bg-on-dark"
                 style={{

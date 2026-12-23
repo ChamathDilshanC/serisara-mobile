@@ -4,7 +4,7 @@
  *   weather: now, the next 24 hours, small facts and the next days.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/weather/WeatherSheet
  */
 import { Modal, ScrollView, Text, View } from 'react-native';
@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   CloseIcon,
-  GlassPanel,
+  Panel,
   HumidityIcon,
   type Icon,
   IconCircleButton,
@@ -92,12 +92,12 @@ function facts({ current, days }: Weather, t: ReturnType<typeof useTranslation>[
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <GlassPanel tone="sky" className="rounded-card" contentClassName="gap-3 p-4">
+    <Panel tone="sky" className="rounded-card" contentClassName="gap-3 p-4">
       <Text accessibilityRole="header" className="font-label text-caption text-on-dark">
         {title}
       </Text>
       {children}
-    </GlassPanel>
+    </Panel>
   );
 }
 
@@ -188,7 +188,7 @@ export function WeatherSheet({ title, weather, isOpen, onClose }: WeatherSheetPr
                 accessibilityLabel={`${name}: ${value}`}
                 className="w-[48.5%]"
               >
-                <GlassPanel
+                <Panel
                   tone="sky"
                   className="rounded-card"
                   contentClassName="min-h-[88px] gap-2 p-4"
@@ -198,7 +198,7 @@ export function WeatherSheet({ title, weather, isOpen, onClose }: WeatherSheetPr
                     <Text className="shrink font-medium text-small text-on-dark">{name}</Text>
                   </View>
                   <Text className="font-label text-label text-on-dark">{value}</Text>
-                </GlassPanel>
+                </Panel>
               </View>
             ))}
           </View>

@@ -4,7 +4,7 @@
  *   typing, deleting, pasting and the code offered by the keyboard all work the same way.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/OtpInput
  */
 import { useEffect, useState } from 'react';
@@ -82,7 +82,10 @@ export function OtpInput({
   const status = error ?? success ?? hint;
   return (
     <View className="gap-3">
-      <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-label text-caption text-ink">
+      <Text
+        maxFontSizeMultiplier={MAX_FONT_SCALE}
+        className="font-label text-caption text-on-surface"
+      >
         {label}
       </Text>
       <Animated.View
@@ -131,10 +134,10 @@ export function OtpInput({
           maxFontSizeMultiplier={MAX_FONT_SCALE}
           className={`text-caption ${
             error
-              ? 'font-medium text-danger'
+              ? 'font-medium text-error'
               : success
-                ? 'font-medium text-success'
-                : 'font-body text-muted'
+                ? 'font-medium text-tertiary'
+                : 'font-body text-on-surface-variant'
           }`}
         >
           {status}
@@ -152,13 +155,13 @@ interface SlotProps {
 }
 
 const BORDERS: Record<OtpState, string> = {
-  idle: 'border-line',
-  error: 'border-danger',
-  success: 'border-success',
+  idle: 'border-outline-variant',
+  error: 'border-error',
+  success: 'border-tertiary',
 };
 
 function Slot({ digit, isActive, state, isReduced }: SlotProps) {
-  const border = isActive ? 'border-action' : BORDERS[state];
+  const border = isActive ? 'border-primary' : BORDERS[state];
   const ring = {
     idle: isActive ? rings.action : undefined,
     error: rings.danger,
@@ -168,7 +171,7 @@ function Slot({ digit, isActive, state, isReduced }: SlotProps) {
     <View
       testID={digit ? 'otp-slot-filled' : 'otp-slot'}
       style={ring ? { boxShadow: ring } : undefined}
-      className={`h-14 max-w-[52px] flex-1 items-center justify-center overflow-hidden rounded-panel border bg-surface ${border}`}
+      className={`h-14 max-w-[52px] flex-1 items-center justify-center overflow-hidden rounded-panel border bg-surface-container-lowest ${border}`}
     >
       {digit ? (
         // A new key for each digit, so that a changed digit rolls in again.
@@ -205,7 +208,7 @@ function Digit({ digit, isReduced }: { digit: string; isReduced: boolean }) {
       <Text
         maxFontSizeMultiplier={MAX_FONT_SCALE}
         style={{ fontVariant: ['tabular-nums'] }}
-        className="font-label text-heading text-ink-strong"
+        className="font-label text-heading text-on-surface"
       >
         {digit}
       </Text>
@@ -230,7 +233,7 @@ function Caret({ isReduced }: { isReduced: boolean }) {
   return (
     <Animated.View
       testID="otp-caret"
-      style={{ ...CARET, opacity, borderRadius: radii.pill, backgroundColor: colors.action }}
+      style={{ ...CARET, opacity, borderRadius: radii.pill, backgroundColor: colors.primary }}
     />
   );
 }

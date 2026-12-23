@@ -4,7 +4,7 @@
  *   stop, and its destination to Waze.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/routes/RouteLinks
  */
 import { useState } from 'react';
@@ -53,12 +53,14 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
           label={t('route.google')}
           onPress={() => void open(...googleMapsLinks(stops, travelMode))}
         />
-        <Text className="font-medium text-caption text-muted">
+        <Text className="font-medium text-caption text-on-surface-variant">
           {t(stops.length > 2 ? 'route.googleHintStops' : 'route.googleHint')}
         </Text>
         {parts.length > 0 ? (
           <>
-            <Text className="font-medium text-caption text-muted">{t('route.parts')}</Text>
+            <Text className="font-medium text-caption text-on-surface-variant">
+              {t('route.parts')}
+            </Text>
             {parts.map(({ from, to, stops: part }) => (
               <PrimaryButton
                 key={from}
@@ -93,7 +95,9 @@ export function RouteLinks({ stops, travelMode }: RouteLinksProps) {
             ) : null}
           </View>
         ) : null}
-        <Text className="font-medium text-caption text-muted">{t('route.navigateHint')}</Text>
+        <Text className="font-medium text-caption text-on-surface-variant">
+          {t('route.navigateHint')}
+        </Text>
         {destination && isMotorised ? (
           <PrimaryButton
             variant="secondary"

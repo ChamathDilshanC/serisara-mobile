@@ -3,7 +3,7 @@
  * @description Choosing the area of the Explore tab: the surroundings of the user or a town.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/area
  */
 import { useRouter } from 'expo-router';
@@ -112,7 +112,9 @@ export default function AreaScreen() {
           />
         ) : null}
         {isEmpty ? (
-          <Text className="font-body text-body text-muted">{t('search.nothing.text')}</Text>
+          <Text className="font-body text-body text-on-surface-variant">
+            {t('search.nothing.text')}
+          </Text>
         ) : null}
       </ScrollView>
     </View>

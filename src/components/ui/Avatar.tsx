@@ -4,14 +4,15 @@
  *   tapped.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/Avatar
  */
-import { Pressable, Text } from 'react-native';
+import { Text } from 'react-native';
 
-import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
+import { colors, MAX_FONT_SCALE, ripples } from '@/theme/tokens';
 
 import { ProfileIcon } from './icons';
+import { Ripple } from './paper';
 import { Photo } from './Photo';
 
 interface AvatarProps {
@@ -37,21 +38,28 @@ function initialsOf(name: string) {
 export function Avatar({ name, photoUrl, label, onPress }: AvatarProps) {
   const initials = initialsOf(name ?? '');
   return (
-    <Pressable
+    <Ripple
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className="h-touch w-touch items-center justify-center overflow-hidden rounded-pill bg-action active:opacity-70"
+      rippleColor={ripples['on-surface']}
+      borderless
+      className="h-touch w-touch items-center justify-center overflow-hidden rounded-pill bg-primary-container"
     >
-      {photoUrl ? (
-        <Photo url={photoUrl} />
-      ) : initials ? (
-        <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-label text-label text-on-dark">
-          {initials}
-        </Text>
-      ) : (
-        <ProfileIcon color={colors['on-dark']} size={ICON_SIZE} />
-      )}
-    </Pressable>
+      <>
+        {photoUrl ? (
+          <Photo url={photoUrl} />
+        ) : initials ? (
+          <Text
+            maxFontSizeMultiplier={MAX_FONT_SCALE}
+            className="font-label text-label text-on-primary-container"
+          >
+            {initials}
+          </Text>
+        ) : (
+          <ProfileIcon color={colors['on-primary-container']} size={ICON_SIZE} />
+        )}
+      </>
+    </Ripple>
   );
 }

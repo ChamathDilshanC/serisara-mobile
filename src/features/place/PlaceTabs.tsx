@@ -3,7 +3,7 @@
  * @description Overview, facts and tips of one of our places.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/place/PlaceTabs
  */
 import type { TFunction } from 'i18next';
@@ -85,10 +85,12 @@ function Details({ place }: { place: Place }) {
           <View
             key={name}
             accessible
-            className="min-h-touch flex-row flex-wrap items-center gap-x-4 border-b border-line py-2"
+            className="min-h-touch flex-row flex-wrap items-center gap-x-4 border-b border-outline-variant py-2"
           >
-            <Text className="font-body text-body text-muted">{name}</Text>
-            <Text className="ml-auto text-right font-label text-label text-ink">{value}</Text>
+            <Text className="font-body text-body text-on-surface-variant">{name}</Text>
+            <Text className="ml-auto text-right font-label text-label text-on-surface">
+              {value}
+            </Text>
           </View>
         ),
       )}
@@ -99,14 +101,14 @@ function Details({ place }: { place: Place }) {
 function Tips({ place }: { place: Place }) {
   const { t } = useTranslation();
   if (place.tips.length === 0) {
-    return <Text className="font-body text-body text-muted">{t('place.noTips')}</Text>;
+    return <Text className="font-body text-body text-on-surface-variant">{t('place.noTips')}</Text>;
   }
   return (
     <View className="gap-3">
       {place.tips.map((tip) => (
-        <View key={tip.body} accessible className="gap-1 rounded-panel bg-surface-soft p-4">
-          <Text className="font-body text-body text-ink">{tip.body}</Text>
-          <Text className="font-medium text-caption text-muted">
+        <View key={tip.body} accessible className="gap-1 rounded-panel bg-surface-container p-4">
+          <Text className="font-body text-body text-on-surface">{tip.body}</Text>
+          <Text className="font-medium text-caption text-on-surface-variant">
             {t('place.upvotes', { count: tip.upvotes })}
           </Text>
         </View>

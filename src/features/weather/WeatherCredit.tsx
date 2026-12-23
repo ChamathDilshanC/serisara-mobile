@@ -3,7 +3,7 @@
  * @description The credit that MET Norway requires where its forecast is shown.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/weather/WeatherCredit
  */
 import { Pressable, Text, View } from 'react-native';
@@ -21,7 +21,7 @@ const CREDITS = [
 /** @param tone - `sky` writes it in white, on the skies of the weather. */
 export function WeatherCredit({ tone = 'light' }: { tone?: 'light' | 'sky' }) {
   const { t } = useTranslation();
-  const color = tone === 'sky' ? 'text-on-dark' : 'text-muted';
+  const color = tone === 'sky' ? 'text-on-dark' : 'text-on-surface-variant';
   const { open, isFailed } = useOpenLink();
   return (
     <View className="flex-row flex-wrap items-center gap-x-4 pt-1">

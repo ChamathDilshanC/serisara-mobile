@@ -19,6 +19,9 @@ const fontVariables = plugin(({ addBase }) => {
 module.exports = {
   content: ['./app/**/*.tsx', './src/**/*.tsx'],
   presets: [require('nativewind/preset')],
+  // The app has a light theme only. With the default "media", NativeWind's web runtime throws
+  // "Cannot manually set color scheme" once more style sheets are added to the page.
+  darkMode: 'class',
   theme: {
     // Replaced, not extended: a colour or size outside the design system does not compile.
     colors: { ...colors, transparent: 'transparent' },

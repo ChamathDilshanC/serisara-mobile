@@ -3,7 +3,7 @@
  * @description Asks for another email, at most once a minute.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/auth/ResendButton
  */
 import { useEffect, useState } from 'react';
@@ -52,11 +52,11 @@ export function ResendButton({ sent, onPress, isBusy, isDisabled = false }: Rese
       <Text
         maxFontSizeMultiplier={MAX_FONT_SCALE}
         style={{ fontVariant: ['tabular-nums'] }}
-        className={`font-label text-caption ${isWaiting || isDisabled ? 'text-muted' : 'text-action'}`}
+        className={`font-label text-caption ${isWaiting || isDisabled ? 'text-on-surface-variant' : 'text-primary'}`}
       >
         {label}
       </Text>
-      {isBusy ? <ActivityIndicator color={colors.action} /> : null}
+      {isBusy ? <ActivityIndicator color={colors.primary} /> : null}
     </Pressable>
   );
 }

@@ -4,7 +4,7 @@
  *   started. Knows nothing about navigation.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/onboarding/Intro
  */
 import { useRef, useState } from 'react';
@@ -86,7 +86,10 @@ export function Intro({ onDone }: IntroProps) {
             onPress={onDone}
             className="min-h-touch min-w-touch items-center justify-center px-3 active:opacity-70"
           >
-            <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-label text-label text-ink">
+            <Text
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              className="font-label text-label text-on-surface"
+            >
               {t('intro.skip')}
             </Text>
           </Pressable>
@@ -124,13 +127,13 @@ export function Intro({ onDone }: IntroProps) {
                 <Text
                   accessibilityRole="header"
                   maxFontSizeMultiplier={MAX_FONT_SCALE}
-                  className="font-title text-title text-ink-strong"
+                  className="font-title text-title text-on-surface"
                 >
                   {titleOf(page)}
                 </Text>
                 <Text
                   maxFontSizeMultiplier={MAX_FONT_SCALE}
-                  className="font-body text-body text-muted"
+                  className="font-body text-body text-on-surface-variant"
                 >
                   {t(`intro.${key}.text`)}
                 </Text>
@@ -183,7 +186,7 @@ function Dots({ count, index, scrollX, pageWidth }: DotsProps) {
               height: DOT.size,
               borderRadius: radii.pill,
               width: follow([DOT.size, DOT.current, DOT.size]),
-              backgroundColor: follow([illustration.dot, colors['ink-strong'], illustration.dot]),
+              backgroundColor: follow([illustration.dot, colors.primary, illustration.dot]),
             }}
           />
         );

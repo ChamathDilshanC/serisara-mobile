@@ -3,7 +3,7 @@
  * @description A place in the list of the Explore tab.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/explore/ExploreCard
  */
 import { memo } from 'react';
@@ -44,7 +44,7 @@ export const ExploreCard = memo(function ExploreCard({
   const photoUrl = item.isOwn ? item.place.photo_url : null;
   return (
     <FadeIn>
-      <View className="flex-row items-center gap-3 rounded-card border border-glass-edge bg-glass-light p-3">
+      <View className="flex-row items-center gap-3 rounded-card border border-outline-variant bg-surface-container-low p-3">
         {/* The button beside it is not inside, because screen readers cannot reach nested ones. */}
         <Pressable
           accessibilityRole="button"
@@ -60,22 +60,22 @@ export const ExploreCard = memo(function ExploreCard({
           onPress={() => onOpen(item)}
           className="flex-1 flex-row items-center gap-3 active:opacity-70"
         >
-          <View className="h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-panel bg-mist">
+          <View className="h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-panel bg-surface-container-low">
             {photoUrl ? (
               <Photo url={photoUrl} />
             ) : (
-              <CategoryIcon color={colors.action} size={ICON_SIZE} />
+              <CategoryIcon color={colors.primary} size={ICON_SIZE} />
             )}
           </View>
           <View className="flex-1 gap-1">
-            <Text numberOfLines={2} className="font-label text-label text-ink">
+            <Text numberOfLines={2} className="font-label text-label text-on-surface">
               {name}
             </Text>
-            <Text className="font-medium text-caption text-muted">
+            <Text className="font-medium text-caption text-on-surface-variant">
               {isGem ? `${kind} · ${t('place.details.hiddenGem')}` : kind}
             </Text>
             <View className="min-h-[32px] flex-row flex-wrap items-center gap-x-4">
-              <Text className="font-label text-caption text-ink">{distance}</Text>
+              <Text className="font-label text-caption text-on-surface">{distance}</Text>
               {summary ? <WeatherBadge summary={summary} /> : null}
             </View>
           </View>

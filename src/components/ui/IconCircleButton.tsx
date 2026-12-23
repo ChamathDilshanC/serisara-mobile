@@ -3,21 +3,23 @@
  * @description Round icon button of 44 points, on photos or on white.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/IconCircleButton
  */
-import { Pressable } from 'react-native';
-
-import { colors } from '@/theme/tokens';
+import { colors, ripples } from '@/theme/tokens';
 
 import type { Icon } from './icons';
+import { Ripple } from './paper';
 
 interface IconCircleButtonProps {
   icon: Icon;
   /** Read by screen readers. Says what a tap does. */
   label: string;
   onPress: () => void;
-  /** `glass` on photos, `plain` on the light backgrounds, `sky` on the skies of the weather. */
+  /**
+   * `glass` on photos, `plain` (a tonal Material 3 icon button) on the surfaces, `sky` on the
+   * colours of the weather.
+   */
   tone?: 'glass' | 'plain' | 'sky';
   /** Makes the button a toggle. The icon is filled while it is true. */
   isOn?: boolean;
@@ -27,9 +29,9 @@ interface IconCircleButtonProps {
 const ICON_SIZE = 22;
 
 const TONES = {
-  glass: 'bg-glass-button',
-  plain: 'border border-glass-edge bg-glass-light',
-  sky: 'border border-glass-sky-edge bg-glass-sky',
+  glass: 'bg-photo-button',
+  plain: 'bg-surface-container-high',
+  sky: 'border border-sky-outline bg-sky-container',
 };
 
 export function IconCircleButton({
@@ -40,20 +42,22 @@ export function IconCircleButton({
   isOn,
   isDisabled = false,
 }: IconCircleButtonProps) {
-  const color = tone === 'plain' ? (isOn ? colors.accent : colors.ink) : colors['on-dark'];
+  const color = tone === 'plain' ? (isOn ? colors.stop : colors['on-surface']) : colors['on-dark'];
   return (
-    <Pressable
+    <Ripple
       accessibilityRole={isOn === undefined ? 'button' : 'switch'}
       accessibilityLabel={label}
       aria-disabled={isDisabled}
       aria-checked={isOn}
       disabled={isDisabled}
       onPress={onPress}
-      className={`h-touch w-touch items-center justify-center rounded-pill active:opacity-70 ${
+      rippleColor={tone === 'plain' ? ripples['on-surface'] : ripples['on-dark']}
+      borderless
+      className={`h-touch w-touch items-center justify-center overflow-hidden rounded-pill ${
         TONES[tone]
       } ${isDisabled ? 'opacity-40' : ''}`}
     >
       <IconComponent color={color} fill={isOn ? color : 'transparent'} size={ICON_SIZE} />
-    </Pressable>
+    </Ripple>
   );
 }

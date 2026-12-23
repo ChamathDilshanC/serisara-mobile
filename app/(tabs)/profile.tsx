@@ -3,7 +3,7 @@
  * @description Profile tab.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/(tabs)/profile
  */
 import { useRouter } from 'expo-router';
@@ -33,7 +33,10 @@ export default function ProfileScreen() {
     <View className="flex-1">
       <Backdrop />
       <ScrollView contentContainerStyle={{ flexGrow: 1, paddingTop: top + 24, paddingBottom: 24 }}>
-        <Text accessibilityRole="header" className="px-screen pb-8 font-title text-title text-ink">
+        <Text
+          accessibilityRole="header"
+          className="px-screen pb-8 font-title text-title text-on-surface"
+        >
           {t('profile.title')}
         </Text>
         <RequireSignIn

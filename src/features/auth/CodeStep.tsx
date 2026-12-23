@@ -3,13 +3,13 @@
  * @description Second step of signing in: the code from the email.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/auth/CodeStep
  */
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { GlassPanel, PrimaryButton } from '@/components/ui';
+import { Panel, PrimaryButton } from '@/components/ui';
 import { auth } from '@/lib/auth';
 import { useTranslation } from '@/lib/i18n';
 
@@ -39,7 +39,7 @@ export function CodeStep({ email }: CodeStepProps) {
 
   return (
     <View className="gap-4">
-      <GlassPanel tone="light" className="rounded-sheet" contentClassName="gap-5 p-5">
+      <Panel tone="surface" className="rounded-sheet" contentClassName="gap-5 p-5">
         <CodeField
           value={code}
           onChange={change}
@@ -52,7 +52,7 @@ export function CodeStep({ email }: CodeStepProps) {
           isBusy={verify.isBusy}
           isDisabled={code.length < CODE_LENGTH}
         />
-      </GlassPanel>
+      </Panel>
       <ResendButton
         sent={sent}
         isBusy={resend.isBusy}
@@ -64,7 +64,9 @@ export function CodeStep({ email }: CodeStepProps) {
           });
         }}
       />
-      <Text className="text-center font-body text-caption text-muted">{t('auth.spam')}</Text>
+      <Text className="text-center font-body text-caption text-on-surface-variant">
+        {t('auth.spam')}
+      </Text>
     </View>
   );
 }

@@ -3,14 +3,14 @@
  * @description First step of the sign-in: the email address, or Google.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/auth/EmailStep
  */
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
-import { GlassPanel, PrimaryButton, TextField } from '@/components/ui';
+import { Panel, PrimaryButton, TextField } from '@/components/ui';
 import { auth } from '@/lib/auth';
 import { useTranslation } from '@/lib/i18n';
 
@@ -46,7 +46,7 @@ export function EmailStep({ email, onChange, onSent }: EmailStepProps) {
   const error = isChecked && !isEmail(address) ? t('auth.errors.invalidEmail') : messageOf(send);
 
   return (
-    <GlassPanel tone="light" className="rounded-sheet" contentClassName="gap-5 p-5">
+    <Panel tone="surface" className="rounded-sheet" contentClassName="gap-5 p-5">
       <TextField
         label={t('auth.email')}
         value={email}
@@ -68,21 +68,21 @@ export function EmailStep({ email, onChange, onSent }: EmailStepProps) {
       {hasGoogle ? (
         <View className="gap-5">
           <View className="flex-row items-center gap-4">
-            <View className="h-px flex-1 bg-line" />
-            <Text className="font-medium text-caption text-muted">{t('auth.or')}</Text>
-            <View className="h-px flex-1 bg-line" />
+            <View className="h-px flex-1 bg-outline-variant" />
+            <Text className="font-medium text-caption text-on-surface-variant">{t('auth.or')}</Text>
+            <View className="h-px flex-1 bg-outline-variant" />
           </View>
           <GoogleButton
             isBusy={google.isBusy}
             onPress={() => google.run(async () => void (await auth.signInWithGoogle()))}
           />
           {messageOf(google) ? (
-            <Text accessibilityRole="alert" className="font-medium text-caption text-danger">
+            <Text accessibilityRole="alert" className="font-medium text-caption text-error">
               {messageOf(google)}
             </Text>
           ) : null}
         </View>
       ) : null}
-    </GlassPanel>
+    </Panel>
   );
 }

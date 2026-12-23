@@ -1,13 +1,12 @@
 /**
  * @file SkyBackground.tsx
- * @description The sky behind the weather: sunny, cloudy, rain or night. When the sky changes,
- *   the new one fades in over the old one; with reduced motion it replaces it at once.
+ * @description The colour behind the weather: sunny, cloudy, rain or night, one flat colour each.
+ *   When it changes, the new colour fades in over the old one, unless the user wants less motion.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/SkyBackground
  */
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
@@ -16,15 +15,18 @@ import { motion, skies } from '@/theme/tokens';
 
 export type Sky = keyof typeof skies;
 
-const STOPS = [0, 0.5, 1] as const;
-
-function Gradient({ sky }: { sky: Sky }) {
-  return <LinearGradient colors={skies[sky]} locations={STOPS} style={StyleSheet.absoluteFill} />;
+function Fill({ sky }: { sky: Sky }) {
+  return (
+    <View
+      testID={`fill:${skies[sky]}`}
+      style={[StyleSheet.absoluteFill, { backgroundColor: skies[sky] }]}
+    />
+  );
 }
 
 export function SkyBackground({ sky }: { sky: Sky }) {
   const isReduced = useReducedMotion();
-  // The sky below while the new one fades in.
+  // The colour below while the new one fades in.
   const [below, setBelow] = useState(sky);
   const [shown, setShown] = useState(sky);
   const [opacity] = useState(() => new Animated.Value(1));
@@ -54,9 +56,9 @@ export function SkyBackground({ sky }: { sky: Sky }) {
 
   return (
     <View testID={`sky-${shown}`} aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {below === shown || isReduced ? null : <Gradient sky={below} />}
+      {below === shown || isReduced ? null : <Fill sky={below} />}
       <Animated.View style={[StyleSheet.absoluteFill, { opacity }]}>
-        <Gradient sky={shown} />
+        <Fill sky={shown} />
       </Animated.View>
     </View>
   );

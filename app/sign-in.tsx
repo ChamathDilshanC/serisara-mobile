@@ -4,7 +4,7 @@
  *   the road of the logo behind it. New addresses get an account automatically.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/sign-in
  */
 import { useEffect, useState } from 'react';
@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Backdrop,
   BackIcon,
-  GlassPanel,
+  Panel,
   IconCircleButton,
   Logo,
   LogoWatermark,
@@ -70,13 +70,13 @@ export default function SignInScreen() {
           />
           {isSent ? (
             <View aria-hidden className="self-start">
-              <GlassPanel
-                tone="light"
+              <Panel
+                tone="surface"
                 className="rounded-card"
                 contentClassName="h-16 w-16 items-center justify-center"
               >
-                <MailIcon color={colors.action} size={MAIL_ICON_SIZE} />
-              </GlassPanel>
+                <MailIcon color={colors.primary} size={MAIL_ICON_SIZE} />
+              </Panel>
             </View>
           ) : (
             <Logo height={LOGO_HEIGHT} />
@@ -85,15 +85,18 @@ export default function SignInScreen() {
             <Text
               accessibilityRole="header"
               maxFontSizeMultiplier={MAX_FONT_SCALE}
-              className="font-title text-title text-ink-strong"
+              className="font-title text-title text-on-surface"
             >
               {t(isSent ? 'auth.checkEmail' : 'auth.welcome')}
             </Text>
-            <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-body text-body text-muted">
+            <Text
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              className="font-body text-body text-on-surface-variant"
+            >
               {isSent ? t('auth.codeSent', { email: address }) : t('auth.welcomeText')}
             </Text>
             {env.apiMode === 'mock' ? (
-              <Text className="font-medium text-caption text-muted">
+              <Text className="font-medium text-caption text-on-surface-variant">
                 {t('auth.demo', { code: MOCK_CODE })}
               </Text>
             ) : null}

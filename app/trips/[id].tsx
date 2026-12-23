@@ -3,7 +3,7 @@
  * @description One saved trip: its stops, the way to its route and to the planner.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/trips/[id]
  */
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
@@ -86,7 +86,7 @@ export default function SavedTripScreen() {
             <>
               <View>
                 <SectionHeader title={trip.title} />
-                <Text className="font-medium text-caption text-muted">
+                <Text className="font-medium text-caption text-on-surface-variant">
                   {[
                     t(`trip.modes.${trip.travelMode}`),
                     trip.isRefused
@@ -97,7 +97,7 @@ export default function SavedTripScreen() {
                   ].join(' · ')}
                 </Text>
                 {trip.departAt ? (
-                  <Text className="font-medium text-caption text-muted">
+                  <Text className="font-medium text-caption text-on-surface-variant">
                     {t('trip.when.starts', { time: formatMoment(trip.departAt, t) })}
                   </Text>
                 ) : null}
@@ -108,15 +108,17 @@ export default function SavedTripScreen() {
                     // The list does not change while it is shown.
                     key={index}
                     accessible
-                    className="min-h-[60px] flex-row items-center gap-4 rounded-card border border-glass-edge bg-glass-light px-4 py-3"
+                    className="min-h-[60px] flex-row items-center gap-4 rounded-card border border-outline-variant bg-surface-container-low px-4 py-3"
                   >
-                    <Text className="font-label text-label text-muted">{index + 1}</Text>
+                    <Text className="font-label text-label text-on-surface-variant">
+                      {index + 1}
+                    </Text>
                     <View className="flex-1">
-                      <Text className="font-label text-label text-ink">
+                      <Text className="font-label text-label text-on-surface">
                         {stop.label ?? stop.name}
                       </Text>
                       {stop.dwellMinutes && index > 0 && index < stops.length - 1 ? (
-                        <Text className="font-medium text-caption text-muted">
+                        <Text className="font-medium text-caption text-on-surface-variant">
                           {t('trip.stay', { time: formatDuration(stop.dwellMinutes * 60, t) })}
                         </Text>
                       ) : null}

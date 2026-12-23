@@ -3,7 +3,7 @@
  * @description Guide packs for the time without a connection.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/offline
  */
 import { ScrollView, Text, View } from 'react-native';
@@ -42,7 +42,7 @@ export default function OfflineScreen() {
           />
           <View>
             <SectionHeader title={t('offline.title')} />
-            <Text className="font-body text-body text-muted">{t('offline.text')}</Text>
+            <Text className="font-body text-body text-on-surface-variant">{t('offline.text')}</Text>
           </View>
           {items.map((pack) => (
             <PackRow key={pack.id} pack={pack} />

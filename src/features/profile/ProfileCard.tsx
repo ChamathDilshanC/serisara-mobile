@@ -4,7 +4,7 @@
  *   and to sign out.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/profile/ProfileCard
  */
 import { useState } from 'react';
@@ -35,8 +35,8 @@ export function ProfileCard() {
           onPress={edit}
         />
         <View className="flex-1">
-          {name ? <Text className="font-heading text-heading text-ink">{name}</Text> : null}
-          <Text className="font-body text-body text-muted">{email}</Text>
+          {name ? <Text className="font-heading text-heading text-on-surface">{name}</Text> : null}
+          <Text className="font-body text-body text-on-surface-variant">{email}</Text>
         </View>
       </View>
       <View className="gap-3">

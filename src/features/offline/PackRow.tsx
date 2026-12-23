@@ -3,7 +3,7 @@
  * @description One guide pack with its button: download, update or delete.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/offline/PackRow
  */
 import { useState } from 'react';
@@ -35,12 +35,12 @@ export function PackRow({ pack }: { pack: PackItem }) {
       ? t('offline.failed')
       : t(`offline.states.${pack.state}`);
   return (
-    <View className="min-h-[76px] flex-row items-center gap-3 rounded-card border border-glass-edge bg-glass-light py-3 pl-4 pr-3">
+    <View className="min-h-[76px] flex-row items-center gap-3 rounded-card border border-outline-variant bg-surface-container-low py-3 pl-4 pr-3">
       <View className="flex-1" accessible accessibilityLiveRegion="polite">
-        <Text className="font-label text-label text-ink">{name}</Text>
+        <Text className="font-label text-label text-on-surface">{name}</Text>
         <Text
           className={`font-medium text-caption ${
-            download.hasFailed ? 'text-danger' : 'text-muted'
+            download.hasFailed ? 'text-error' : 'text-on-surface-variant'
           }`}
         >
           {`${t('offline.places', { places: pack.places_count })} · ${status}`}
@@ -48,7 +48,7 @@ export function PackRow({ pack }: { pack: PackItem }) {
       </View>
       {isBusy ? (
         <View className="h-touch w-touch items-center justify-center">
-          <ActivityIndicator color={colors.ink} />
+          <ActivityIndicator color={colors['on-surface']} />
         </View>
       ) : (
         <>

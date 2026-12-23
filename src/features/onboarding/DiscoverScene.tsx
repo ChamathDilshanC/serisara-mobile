@@ -4,7 +4,7 @@
  *   spreads from it like a search.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/onboarding/DiscoverScene
  */
 import { useCallback, useState } from 'react';
@@ -81,21 +81,21 @@ export function DiscoverScene({ isActive }: SceneProps) {
       </Svg>
       <View
         style={[{ position: 'absolute', left: 141, top: 140 }, shadow]}
-        className="h-[60px] w-[60px] items-center justify-center rounded-pill bg-surface"
+        className="h-[60px] w-[60px] items-center justify-center rounded-pill bg-surface-container-lowest"
       >
         <Svg viewBox="0 0 24 24" width={PIN_SIZE} height={PIN_SIZE}>
           <Path
             d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7Z"
-            fill={colors.accent}
+            fill={colors.stop}
           />
-          <Circle cx={12} cy={9.5} r={2.6} fill={colors.surface} />
+          <Circle cx={12} cy={9.5} r={2.6} fill={colors['surface-container-lowest']} />
         </Svg>
       </View>
       <View
         style={[{ position: 'absolute', left: 252, top: 74 }, shadow]}
-        className="h-[34px] w-[34px] items-center justify-center rounded-pill bg-surface"
+        className="h-[34px] w-[34px] items-center justify-center rounded-pill bg-surface-container-lowest"
       >
-        <WaterfallIcon color={colors.action} size={SMALL_ICON} />
+        <WaterfallIcon color={colors.primary} size={SMALL_ICON} />
       </View>
       <SceneChip
         position={{ left: 0, top: 20 }}
@@ -122,7 +122,7 @@ export function DiscoverScene({ isActive }: SceneProps) {
       <SceneChip
         isPill
         position={{ left: 36, top: 318 }}
-        leading={<CloudIcon color={colors.action} size={SMALL_ICON} />}
+        leading={<CloudIcon color={colors.primary} size={SMALL_ICON} />}
         title={t('intro.nearYou', { temperature: t('units.degrees', { value: 22 }) })}
       />
     </SceneFrame>

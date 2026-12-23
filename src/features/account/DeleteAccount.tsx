@@ -4,7 +4,7 @@
  *   the result.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/account/DeleteAccount
  */
 import { useRouter } from 'expo-router';
@@ -28,20 +28,22 @@ function Explanation() {
   const { t } = useTranslation();
   return (
     <View className="gap-4">
-      <Text className="font-body text-body text-ink">{t('deleteAccount.text')}</Text>
-      <View className="gap-2 rounded-card border border-glass-edge bg-glass-light p-5">
+      <Text className="font-body text-body text-on-surface">{t('deleteAccount.text')}</Text>
+      <View className="gap-2 rounded-card border border-outline-variant bg-surface-container-low p-5">
         {DELETED.map((item) => (
           <View key={item} className="flex-row gap-3">
-            <Text aria-hidden className="font-body text-body text-muted">
+            <Text aria-hidden className="font-body text-body text-on-surface-variant">
               •
             </Text>
-            <Text className="flex-1 font-body text-body text-ink">
+            <Text className="flex-1 font-body text-body text-on-surface">
               {t(`deleteAccount.items.${item}`)}
             </Text>
           </View>
         ))}
       </View>
-      <Text className="font-body text-body text-muted">{t('deleteAccount.final')}</Text>
+      <Text className="font-body text-body text-on-surface-variant">
+        {t('deleteAccount.final')}
+      </Text>
     </View>
   );
 }
@@ -60,7 +62,7 @@ export function DeleteAccount() {
     : null;
 
   const offlineNote = isOnline ? null : (
-    <Text accessibilityRole="alert" className="font-medium text-caption text-danger">
+    <Text accessibilityRole="alert" className="font-medium text-caption text-error">
       {t('deleteAccount.offline')}
     </Text>
   );
@@ -72,11 +74,13 @@ export function DeleteAccount() {
           <Text
             accessibilityRole="header"
             accessibilityLiveRegion="polite"
-            className="font-title text-title text-ink"
+            className="font-title text-title text-on-surface"
           >
             {t('deleteAccount.doneTitle')}
           </Text>
-          <Text className="font-body text-body text-muted">{t('deleteAccount.doneText')}</Text>
+          <Text className="font-body text-body text-on-surface-variant">
+            {t('deleteAccount.doneText')}
+          </Text>
         </View>
         <PrimaryButton label={t('deleteAccount.toStart')} onPress={() => router.dismissTo('/')} />
       </View>
@@ -85,7 +89,7 @@ export function DeleteAccount() {
 
   return (
     <View className="grow gap-6">
-      <Text accessibilityRole="header" className="font-title text-title text-ink">
+      <Text accessibilityRole="header" className="font-title text-title text-on-surface">
         {t('deleteAccount.title')}
       </Text>
       {step === 'explain' ? (
@@ -97,11 +101,11 @@ export function DeleteAccount() {
           <View className="gap-6">
             <Explanation />
             <View className="gap-3">
-              <Text className="font-body text-body text-muted">
+              <Text className="font-body text-body text-on-surface-variant">
                 {t('deleteAccount.codeNote', { email })}
               </Text>
               {message ? (
-                <Text accessibilityRole="alert" className="font-medium text-caption text-danger">
+                <Text accessibilityRole="alert" className="font-medium text-caption text-error">
                   {message}
                 </Text>
               ) : null}
@@ -117,11 +121,11 @@ export function DeleteAccount() {
         </RequireSignIn>
       ) : (
         <View className="gap-5">
-          <Text className="font-body text-body text-muted">
+          <Text className="font-body text-body text-on-surface-variant">
             {t('auth.codeText', { email: sent.to })}
           </Text>
           {env.apiMode === 'mock' ? (
-            <Text className="font-medium text-caption text-muted">
+            <Text className="font-medium text-caption text-on-surface-variant">
               {t('deleteAccount.demo', { code: MOCK_CODE })}
             </Text>
           ) : null}
@@ -147,7 +151,9 @@ export function DeleteAccount() {
             isDisabled={!isOnline || deletion.isDeleting}
             onPress={() => deletion.sendCode(sent.to)}
           />
-          <Text className="text-center font-body text-body text-muted">{t('auth.spam')}</Text>
+          <Text className="text-center font-body text-body text-on-surface-variant">
+            {t('auth.spam')}
+          </Text>
         </View>
       )}
       {isAsking ? (
