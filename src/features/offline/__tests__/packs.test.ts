@@ -3,7 +3,7 @@
  * @description Guide packs are complete or not there at all.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/offline/__tests__/packs
  */
 import { File } from 'expo-file-system';
@@ -35,6 +35,9 @@ function bundle(version: number, photos = 3) {
     photos: Array.from({ length: photos }, (_, index) => ({
       url: `https://photos.test/${id}/${index}?token=short`,
       credit: null,
+      license_name: null,
+      license_url: null,
+      source_url: null,
     })),
     tips: [{ body: 'Go early', lang: 'en', upvotes: 1 }],
   });

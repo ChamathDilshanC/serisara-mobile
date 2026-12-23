@@ -67,6 +67,17 @@
     "empty": {
       "title": "No places here yet",
       "text": "We are still collecting places in this area."
+    },
+    "card": {
+      "details": "Details",
+      "rating": "Rating",
+      "newPlace": "New",
+      "visit": "Visit",
+      "away": "Away",
+      "open": "Shows more about the place",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "page": "Photo {{index}} of {{count}}"
     }
   },
   "location": {
@@ -214,7 +225,9 @@
     "addToTrip": "Add to trip",
     "openTrip": "Open trip",
     "tripFull": "The trip has 10 stops, which is the maximum.",
-    "directions": "Directions"
+    "directions": "Directions",
+    "photoCreditLicence": "Photo: {{name}} · {{licence}}",
+    "photoSource": "Opens the page of the photo, with its licence"
   },
   "weather": {
     "title": "Weather",

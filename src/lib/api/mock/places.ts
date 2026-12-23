@@ -1,15 +1,71 @@
 /**
  * @file places.ts
  * @description Invented sample content for mock mode. Positions are approximate, and ratings,
- *   tips and texts are made up.
+ *   tips and texts are made up. The photos are real files of Wikimedia Commons with their real
+ *   authors and licences, loaded from Commons, so mock mode looks like the app with photos.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module lib/api/mock/places
  */
 import type { Schemas } from '../client';
 
 type Place = Schemas['CuratedPlaceDetails'];
+type Photo = Schemas['PlacePhoto'];
+
+const LICENCES = {
+  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0',
+  'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0',
+  'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0',
+  'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0',
+  CC0: 'https://creativecommons.org/publicdomain/zero/1.0',
+} as const;
+
+/** A file of Wikimedia Commons, at the width the import stores. */
+function commons(file: string, credit: string, licence: keyof typeof LICENCES): Photo {
+  const name = file.replaceAll(' ', '_');
+  return {
+    url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=1280`,
+    credit,
+    license_name: licence,
+    license_url: LICENCES[licence],
+    source_url: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(name)}`,
+  };
+}
+
+/** Photos by the number of the place; places without an entry have none, as some real ones. */
+const PHOTOS: Partial<Record<number, Photo[]>> = {
+  1: [
+    commons('Diyaluma Sri Lanka.jpg', 'Dilu753', 'CC BY-SA 4.0'),
+    commons('Diyaluma Falls 1.jpg', 'Travel Local', 'CC BY 2.0'),
+    commons('Upper Diyaluma Nature Scene.jpg', 'Sampathbandaraliyanage', 'CC BY-SA 4.0'),
+  ],
+  3: [
+    commons('Unawatuna.jpg', 'Bernard Gagnon', 'CC BY-SA 3.0'),
+    commons('Seascape-unawatuna (Unsplash).jpg', 'Rowan Heuvel insolitus', 'CC0'),
+    commons('Unawatuna Beach.jpg', 'Kondephy', 'CC BY-SA 4.0'),
+  ],
+  4: [
+    commons('Temple of the tooth Relic, Kandy.jpg', 'Dulmini Balasooriya', 'CC BY-SA 4.0'),
+    commons(
+      'Relic Tooth Temple. Kandy, Sri Lanka.(Thewava).jpg',
+      'Krishantha Piyanandana',
+      'CC BY-SA 4.0',
+    ),
+  ],
+  5: [
+    commons('Panorama from Pidurangala Rock.jpg', 'HasinduChamika', 'CC BY-SA 4.0'),
+    commons('Aussicht vom Pidurangala-Fels.jpg', 'Westbeachzero', 'CC BY-SA 3.0'),
+  ],
+  6: [
+    commons('Nine Arches Bridge in Ella.jpg', 'Knthabrew', 'CC BY-SA 4.0'),
+    commons('Nine arch bridge 2019.jpg', 'Ghost Rider 2001', 'CC BY-SA 4.0'),
+  ],
+  7: [
+    commons('Façades de Galle (8412667594).jpg', 'Jérôme Decq', 'CC BY 2.0'),
+    commons('Galle rickshaw (8411569883).jpg', 'Jérôme Decq', 'CC BY 2.0'),
+  ],
+};
 
 function place(
   number: number,
@@ -35,7 +91,7 @@ function place(
     rating: rest.rating,
     reviews_count: rest.reviews_count,
     is_hidden_gem: rest.gem ?? false,
-    photos: [],
+    photos: PHOTOS[number] ?? [],
     tips: (rest.tips ?? []).map((body, index) => ({ body, lang: 'en', upvotes: 9 - index * 4 })),
   };
 }

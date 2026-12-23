@@ -3,7 +3,7 @@
  * @description Tells a reviewer where each text of the app is shown and what it is for.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module scripts/i18nContext
  */
 export interface TextContext {
@@ -63,6 +63,13 @@ const SCREENS: Record<string, Rule[]> = {
     ['discover.save', 'Heart on a place, read aloud. {{name}} is the place'],
     ['discover.rating', 'Stars of a place, read aloud'],
     ['discover.empty.', 'Shown if there is no place'],
+    ['discover.card.details', 'Small round button on a place card that opens it', 12],
+    ['discover.card.', 'Small label below a fact on an open place card', 14],
+    ['discover.card.newPlace', 'Shown instead of stars on a place without a rating', 8],
+    ['discover.card.open', 'Read aloud: what a tap on a place card does'],
+    ['discover.card.previous', 'Arrow on a photo, read aloud'],
+    ['discover.card.next', 'Arrow on a photo, read aloud'],
+    ['discover.card.page', 'Dot below the photos, read aloud. {{index}} and {{count}} are numbers'],
     ['location.', 'Note about the position of the user'],
     ['location.use', BUTTON],
     ['location.settings', BUTTON],
@@ -144,7 +151,12 @@ const SCREENS: Record<string, Rule[]> = {
     ['place.visitTime', 'How long a visit takes, read aloud'],
     ['place.category', 'Kind of the place, read aloud'],
     ['place.noDescription', 'Shown instead of a description'],
-    ['place.photoCredit', 'Who took the photo'],
+    ['place.photoCredit', 'Who took the photo. {{name}} is a name'],
+    [
+      'place.photoCreditLicence',
+      'Who took the photo and its licence. {{licence}} is like "CC BY-SA 4.0"',
+    ],
+    ['place.photoSource', 'Read aloud: what a tap on the credit of a photo does'],
     ['place.details.', 'Label on the left of a fact'],
     ['place.yes', 'Answer beside "Hidden gem"'],
     ['place.noTips', 'Shown instead of tips'],

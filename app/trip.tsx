@@ -13,6 +13,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  ActionBar,
   Backdrop,
   BackIcon,
   ClockIcon,
@@ -81,7 +82,7 @@ export default function TripScreen() {
       <Backdrop />
       <ScrollView
         scrollEnabled={!isDragging}
-        contentContainerStyle={{ paddingTop: top + 16, paddingBottom: bottom + 24 }}
+        contentContainerStyle={{ paddingTop: top + 16, paddingBottom: 24 }}
       >
         <View className="gap-4 px-screen">
           <IconCircleButton
@@ -153,12 +154,6 @@ export default function TripScreen() {
             />
           ) : null}
           <PrimaryButton
-            icon={DirectionsIcon}
-            label={t('trip.showRoute')}
-            isDisabled={stops.length < 2}
-            onPress={showRoute}
-          />
-          <PrimaryButton
             variant="secondary"
             label={t(draft.tripId ? 'trips.saveChanges' : 'trips.save')}
             isDisabled={stops.length < 2}
@@ -166,6 +161,15 @@ export default function TripScreen() {
           />
         </View>
       </ScrollView>
+      {/* The main step stays in view however many stops the list holds. */}
+      <ActionBar bottomInset={bottom}>
+        <PrimaryButton
+          icon={DirectionsIcon}
+          label={t('trip.showRoute')}
+          isDisabled={stops.length < 2}
+          onPress={showRoute}
+        />
+      </ActionBar>
       {isSaving ? (
         <SaveTripSheet
           onClose={() => setIsSaving(false)}

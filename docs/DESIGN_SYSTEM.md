@@ -1,6 +1,6 @@
 # Design system
 
-The visual direction of the app. On 2026-12-23 the maintainer chose **Material 3**, built with React Native Paper, in place of the frosted glass and skies approved on 2026-12-22: flat tonal surfaces, the colour roles of Material 3 made from the brand blue, pill buttons, a navigation bar with a tonal indicator, Plus Jakarta Sans and Inter. The values are **Implemented** in `src/theme/tokens.js` and `src/theme/paper.ts`; the website uses the same colour roles, and the main repository's [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md) describes both.
+The visual direction of the app. On 2026-12-23 the maintainer chose **Material 3**, built with React Native Paper, in place of the frosted glass and skies approved on 2026-12-22: flat tonal surfaces, the colour roles of Material 3 made from the brand blue, pill buttons, a navigation bar with a tonal indicator, Plus Jakarta Sans and Inter. Later on 2026-12-23 the maintainer chose a new palette for it: white surfaces and four brand colours, with the buttons in `#1D6FF4`; the place cards became morphing cards in a moving row. The values are **Implemented** in `src/theme/tokens.js` and `src/theme/paper.ts`; the website uses the same colour roles, and the main repository's [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md) describes both.
 
 The screenshots in [design/reference](design/reference) are **style references only** for the layout of the screens. Their photos, avatar, names and texts are not Serisara's and must not appear in the app. The app uses its own photos from Supabase Storage and a neutral gradient where none exists.
 
@@ -12,20 +12,29 @@ The shared components are built on Paper's `TouchableRipple` (exported as `Rippl
 
 ## Colours
 
-Material 3 colour roles, light scheme, made from the brand blue #1E5FBF with Google's material-color-utilities 0.3.0: primary is the brand blue itself, with its containers from the same hue; secondary, error and the surfaces come from the Tonal Spot scheme of that blue; tertiary from the green #146C3B. They are Tailwind classes such as `bg-primary-container` or `text-on-surface-variant`. A unit test calculates the contrast of every pair that carries text.
+Four brand colours, chosen by the maintainer on 2026-12-23 from a Color Hunt palette, on white:
+
+| Name | Value | Use |
+| --- | --- | --- |
+| `brand-deep` | `#1B4EF5` | Text on blue containers, the secondary role, the sunny sky. White on it 6.1 |
+| `brand-blue` | `#3874FF` | Not used by the screens yet; a class for pictures and accents. White on it only 4.1: never under small text |
+| `brand-sky` | `#5996FF` | The light end of photo placeholders. Decoration only |
+| `brand-blossom` | `#F4CEFF` | The chosen chip, segment and tab: `secondary-container` |
+
+The maintainer asked for buttons in `#2373F4`. White text on it reaches only 4.35, below the 4.5 that WCAG AA asks of normal text, so `primary` is `#1D6FF4`, the nearest blue of the same hue that passes (4.53); the maintainer agreed. The roles below are Material 3 colour roles, written by hand from these colours. They are Tailwind classes such as `bg-primary-container` or `text-on-surface-variant`. A unit test calculates the contrast of every pair that carries text.
 
 | Role | Value | Use | Contrast |
 | --- | --- | --- | --- |
-| `primary`, `on-primary` | `#1E5FBF`, `#FFFFFF` | Main buttons, links, the active field, small action icons | 6.1 |
-| `primary-container`, `on-primary-container` | `#D8E2FF`, `#004494` | Icon circles, avatar, step numbers | 7.2 |
-| `secondary-container`, `on-secondary-container` | `#DBE2F9`, `#3F4759` | Chosen chips and segments, the indicator of the navigation bar | 7.2 |
-| `secondary` | `#575E71` | Numbers of the stops between start and destination | White on it 6.5 |
-| `tertiary`, `tertiary-container`, `on-tertiary-container` | `#146C3B`, `#A1F5B7`, `#005229` | A code that was accepted, the rating on place cards | 7.3 on its container |
-| `error`, `error-container`, `on-error-container` | `#BA1A1A`, `#FFDAD6`, `#93000A` | Error texts, the button that deletes the account, error icons | 6.2 on surface |
-| `surface`, `on-surface`, `on-surface-variant` | `#F9F9FF`, `#1A1B20`, `#44474F` | Screens, text, secondary text | 8.9 for secondary text |
-| `surface-container-lowest` to `-highest` | `#FFFFFF`, `#F3F3FA`, `#EEEDF4`, `#E8E7EF`, `#E2E2E9` | Cards, sheets, the navigation bar, the search bar, loading shapes | |
-| `outline`, `outline-variant` | `#75777F`, `#C4C6D0` | Borders of outlined buttons and chips, dividers | 4.3 for outline |
-| `inverse-surface`, `inverse-on-surface`, `inverse-primary` | `#2F3036`, `#F0F0F7`, `#ADC6FF` | Kept for snackbars and the website | |
+| `primary`, `on-primary` | `#1D6FF4`, `#FFFFFF` | Main buttons, links, the active field, small action icons | 4.5 |
+| `primary-container`, `on-primary-container` | `#DDE7FF`, `#1B4EF5` | Icon circles, avatar, step numbers | 4.9 |
+| `secondary-container`, `on-secondary-container` | `#F4CEFF`, `#4A1460` | Chosen chips and segments, the indicator of the navigation bar | 9.7 |
+| `secondary` | `#1B4EF5` | Numbers of the stops between start and destination | White on it 6.1 |
+| `tertiary`, `tertiary-container`, `on-tertiary-container` | `#146C3B`, `#A1F5B7`, `#005229` | A code that was accepted | 7.3 on its container |
+| `error`, `error-container`, `on-error-container` | `#BA1A1A`, `#FFDAD6`, `#93000A` | Error texts, the button that deletes the account, error icons | 6.5 on surface |
+| `surface`, `on-surface`, `on-surface-variant` | `#FFFFFF`, `#171B26`, `#454B5B` | Screens, text, secondary text | 8.7 for secondary text |
+| `surface-container-lowest` to `-highest` | `#FFFFFF`, `#F7F9FF`, `#F0F4FF`, `#E9EEFC`, `#E2E8F8` | Cards, sheets, the navigation bar, the search bar, loading shapes. A cool tint of the brand blue | 7.1 for secondary text on the darkest |
+| `outline`, `outline-variant` | `#737A8C`, `#C9D0E0` | Borders of outlined buttons and chips, dividers | 4.3 for outline |
+| `inverse-surface`, `inverse-on-surface`, `inverse-primary` | `#2C3040`, `#EFF2FB`, `#A9C4FF` | Kept for snackbars and the website | |
 | `stop` | `#E5383B` | The stop dot of the logo, the last stop of a route. Never text | 4.2 on white, for shapes only |
 | `photo-scrim`, `photo-button` | `rgba(12, 24, 40, 0.68)`, `rgba(47, 47, 47, 0.56)` | Text panels and circle buttons on photos | White at least 4.5 and 3.4 on any photo |
 | `sky-container`, `sky-outline` | `rgba(9, 24, 48, 0.26)`, white at 22 % | Panels on the colours of the weather | White at least 4.5 |
@@ -35,12 +44,12 @@ The weather has one flat colour per sky, a colour by content in the sense of Mat
 
 | Name | Colour | Use |
 | --- | --- | --- |
-| `skies.sunny` | `#1E5FBF` | Weather by day, clear or partly cloudy |
+| `skies.sunny` | `#1B4EF5` | Weather by day, clear or partly cloudy |
 | `skies.cloudy` | `#56616E` | Cloudy and fog |
 | `skies.rain` | `#364353` | Rain and thunderstorms |
 | `skies.night` | `#18285A` | Clear nights |
 
-`ripples` holds the pressed state layers: the content colour at 12 %. `illustration` holds the colours of the pictures of the intro: the glow, the road, the tiles of a temple and of nature, sun, cloud and rain, and `#BFD0E0` for the page dots that are not current. They are decoration only: no text stands on them, and the current dot is `primary`, wider, and named for screen readers.
+`ripples` holds the pressed state layers: the content colour at 12 %. `placeholder` is the gradient from `brand-sky` to `brand-deep` that stands in for a missing photo. `cardScrim` darkens the top and the bottom of a photo on a place card, where its texts stand, and `creditShade` the corner of the credit. `illustration` holds the colours of the pictures of the intro: the glow, the road, the tiles of a temple and of nature, sun, cloud and rain, and `#C9D8FF` for the page dots that are not current. They are decoration only: no text stands on them, and the current dot is `primary`, wider, and named for screen readers.
 
 ## Shape, space and depth
 
@@ -68,14 +77,16 @@ Paper's text styles use the same faces: display and headline styles the title fa
 
 | Size class | Size / line | Use |
 | --- | --- | --- |
-| `text-display` | 64 / 72 | The temperature on the weather screen |
-| `text-large` | 40 / 48 | The temperature on a weather card |
-| `text-title` | 28 / 36 | Greeting, screen titles |
-| `text-heading` | 20 / 28 | Section headers, place name |
-| `text-body` | 16 / 26 | Text, inputs |
-| `text-label` | 16 / 24 | Buttons, chips |
-| `text-caption` | 14 / 20 | Secondary facts |
-| `text-small` | 12 / 18 | Credits, hints |
+| `text-display` | 56 / 64 | The temperature on the weather screen |
+| `text-large` | 34 / 42 | The temperature on a weather card |
+| `text-title` | 24 / 32 | Greeting, screen titles |
+| `text-heading` | 18 / 26 | Section headers, place name |
+| `text-body` | 15 / 24 | Text, inputs |
+| `text-label` | 15 / 22 | Buttons, chips |
+| `text-caption` | 13 / 19 | Secondary facts |
+| `text-small` | 12 / 17 | Credits, hints |
+
+On 2026-12-23 the maintainer asked for smaller text: every size above `text-small` became one to eight points smaller. Body text stays at 15, the smallest size that is still comfortable to read on a phone.
 
 Text scales with the system setting up to 1.3 without clipping. Larger settings are capped in fixed-height controls only.
 
@@ -85,11 +96,12 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 
 | Component | Notes |
 | --- | --- |
-| `PlaceCard` | Material 3 card with elevation 1: the photo with the heart, then name, district and the rating on a tertiary chip. The heart lies beside the card's button, so that screen readers reach both. A saved heart is filled white |
+| `MorphCard` | A card that turns from a photo with its texts into an article. At rest the photo fills the card: name, a subtitle and the credit at the top, a "Details" pill at the top right, up to four facts at the bottom. Opened, the photo shrinks into a frame at the top with arrows, dots and the credit for more photos and a slot for a heart, and the texts move below it in dark ink, with a description and a full-width button. Built after the reading-morph-card of 21st.dev, redrawn with Reanimated for React Native: one progress value drives every layer, the texts exist twice, light inside the photo and dark below it, so that they change colour where the photo's edge passes. Takes 520 ms, at once with reduced motion. The parent owns the open state, so that a list keeps one card open. The whole card is one button, announced as expanded or collapsed; its button and the photo controls are their own |
+| `ActionBar` | The bar at the bottom of a screen with its main action, below the content instead of over it. Centred at its own width, like the extended floating button of Material 3, or across the width |
 | `Panel` | A flat container in three tones: `photo` (dark, on photos), `surface` (an outlined card on the screens) and `sky` (dark, on the colours of the weather). Each tone's colour alone gives enough contrast |
 | `Backdrop` | The background of a screen, first inside its root view: `screen` (surface) or `welcome` (a tone darker) |
 | `SkyBackground` | The colour of the weather. A new colour fades in over 600 ms, at once with reduced motion |
-| `Photo` | Falls back to a neutral gradient without a photo or when loading fails |
+| `Photo` | Falls back to the `placeholder` gradient without a photo or when loading fails |
 | `IconCircleButton` | `glass` on photos, `plain` (a tonal icon button) on the surfaces, `sky` on the colours of the weather. With `isOn` it is a switch |
 | `SearchBar` | The Material 3 search bar: a pill in `surface-container-high` with a search icon and a filter button. Button on the home screen, text field on the search screen |
 | `FilterChip` | A filter chip, announced as a radio button of a group. Outlined, or tonal with a check mark when chosen |
@@ -113,6 +125,19 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `Skeleton`, `EmptyState`, `ErrorState` | See below. The icon of a message sits in a `primary-container` circle, or `error-container` for an error |
 
 Icons come from Lucide (ISC licence), one import each in `icons.ts`.
+
+### Popular places
+
+| Part | Notes |
+| --- | --- |
+| `PlaceMarquee` | Up to 12 places as `MorphCard`s, 78 % of the width and at most 340 points wide, in a row that moves by itself at 26 points a second and starts again without a seam. It stops while a finger is on it and for 3 seconds after, while a card is open, and while the screen is not in view. It stands still with reduced motion or a screen reader, with one place, or when all cards fit: then it is a row to scroll by hand. The second copy that closes the loop is hidden from screen readers |
+| Facts | Rating ("New" without one), the time of a visit and the distance. The kind of the place follows the district in the subtitle, because a fourth fact does not fit a phone |
+| Photos | The card at rest shows the first photo of the list. When it opens, it loads the place's photos once and offers them with arrows and dots. The heart is in the frame of the open card |
+| `PhotoCredit` | Every photo from Wikimedia Commons carries the name of its author and its licence, as the licences ask: as text on the card at rest, and as a link to the page of the file in the open card. A failed link shows `LinkNotice` |
+
+### Trips
+
+The title stays at the top; the action of the screen sits in an `ActionBar` at the bottom, within reach of the thumb. On Trips, "Plan a trip" or "Continue planning" is centred at its own width above the navigation bar, and an empty list or the sign-in message is centred in the free space. In the planner, "Show route" stays in view however many stops there are; "Save trip" follows the options. On Explore, the question of where to explore and its two buttons are centred as well.
 
 ### Weather
 
@@ -164,9 +189,9 @@ Three pages at the first start, in `src/features/onboarding`: discover places, p
 
 ## Motion
 
-150 to 300 ms, only to explain a change; the colour of the weather fades over 600 ms. Pressed elements show the Material 3 ripple. With reduced motion switched on, movement is replaced by an immediate change. Only three things move endlessly: the slow pulse of `Skeleton`, the large weather icon while its screen is open, and the picture of the intro page in view. The intro waits for the system's answer about reduced motion before anything moves. Weather icons in lists move once or not at all.
+150 to 300 ms, only to explain a change; the colour of the weather fades over 600 ms. Pressed elements show the Material 3 ripple. With reduced motion switched on, movement is replaced by an immediate change. Only four things move endlessly: the slow pulse of `Skeleton`, the large weather icon while its screen is open, the picture of the intro page in view, and the row of popular places on the home screen (see below). The intro waits for the system's answer about reduced motion before anything moves. Weather icons in lists move once or not at all.
 
-Animate with `Animated` from React Native, started in an effect. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render. An `Animated.View` takes styles only: in browsers its classes have no effect, so they go on a view inside. ESLint checks this.
+Animate with `Animated` from React Native, started in an effect, or with Reanimated where a gesture or many layers follow one value, as in `MorphCard` and the row of places. Do not use the classes `animate-*` and `transition-*`: NativeWind 4 starts them while React renders, and Reanimated warns about it at every render. An `Animated.View` takes styles only: in browsers its classes have no effect, so they go on a view inside. ESLint checks this.
 
 ## Accessibility
 
@@ -184,7 +209,7 @@ Animate with `Animated` from React Native, started in an effect. Do not use the 
 
 ## Screenshots
 
-Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. All were taken again on 2026-12-23 after the Material 3 redesign.
+Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the app as it is, not a target. All were taken again on 2026-12-23 after the Material 3 redesign, and again the same day with the new palette, the morphing place cards and the action bar.
 
 | Screen | Image |
 | --- | --- |

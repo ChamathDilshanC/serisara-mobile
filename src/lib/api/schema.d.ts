@@ -807,8 +807,13 @@ export interface components {
             google_place_id: string | null;
             /** Is Hidden Gem */
             is_hidden_gem: boolean;
-            /** Photo Url */
+            /**
+             * Photo Url
+             * @description The first photo. Same as photo.url.
+             */
             photo_url: string | null;
+            /** @description The first photo with its credit and licence. */
+            photo: components["schemas"]["PlacePhoto"] | null;
             /**
              * Distance M
              * @description Straight-line distance.
@@ -863,8 +868,26 @@ export interface components {
              * @description Signed URL. See urls_expire_at.
              */
             url: string;
-            /** Credit */
+            /**
+             * Credit
+             * @description The author. Show it wherever the photo is shown.
+             */
             credit: string | null;
+            /**
+             * License Name
+             * @description Null for our own photos.
+             */
+            license_name: string | null;
+            /**
+             * License Url
+             * @description Text of the licence. Null for our own photos.
+             */
+            license_url: string | null;
+            /**
+             * Source Url
+             * @description Page of the photo. Null for our own photos.
+             */
+            source_url: string | null;
         };
         /**
          * OfflinePlace
@@ -1026,13 +1049,32 @@ export interface components {
         };
         /**
          * PlacePhoto
-         * @description A photo of a curated place.
+         * @description A photo of a curated place, with what its licence asks to be shown.
          */
         PlacePhoto: {
             /** Url */
             url: string;
-            /** Credit */
+            /**
+             * Credit
+             * @description The author. Show it wherever the photo is shown.
+             */
             credit: string | null;
+            /**
+             * License Name
+             * @description For example "CC BY-SA 4.0". Null for our own photos.
+             * @example CC BY 4.0
+             */
+            license_name: string | null;
+            /**
+             * License Url
+             * @description Text of the licence. Null for our own photos.
+             */
+            license_url: string | null;
+            /**
+             * Source Url
+             * @description Page of the photo, for example on Wikimedia Commons. Null for our own photos.
+             */
+            source_url: string | null;
         };
         /**
          * PlaceSort
@@ -1200,8 +1242,13 @@ export interface components {
             google_place_id: string | null;
             /** Is Hidden Gem */
             is_hidden_gem: boolean;
-            /** Photo Url */
+            /**
+             * Photo Url
+             * @description The first photo. Same as photo.url.
+             */
             photo_url: string | null;
+            /** @description The first photo with its credit and licence. */
+            photo: components["schemas"]["PlacePhoto"] | null;
             /**
              * Distance M
              * @description Straight-line distance.

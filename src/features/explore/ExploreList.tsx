@@ -125,7 +125,7 @@ export function ExploreList({
         ItemSeparatorComponent={Gap}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop }}
-        contentContainerClassName="pb-8"
+        contentContainerClassName="grow pb-8"
         ListHeaderComponent={
           <>
             {header}

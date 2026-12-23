@@ -3,7 +3,7 @@
  * @description The home screen inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module __tests__/home
  */
 import { screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -83,7 +83,10 @@ test('the chips change the places and the title', async () => {
 test('a place can be saved with the heart', async () => {
   await signInForTest();
   await renderRouter('./app');
-  await screen.findByRole('button', { name: /^Temple of the Tooth/ });
+  // The heart is on the open face of the card.
+  await userEvent.press(
+    await screen.findByRole('button', { name: /^Temple of the Tooth/, expanded: false }),
+  );
   await press('switch', 'Save Temple of the Tooth');
   expect(
     await screen.findByRole('switch', { name: 'Save Temple of the Tooth', checked: true }),

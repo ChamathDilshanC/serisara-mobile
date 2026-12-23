@@ -3,7 +3,7 @@
  * @description Queries for one place, our own or one that search found elsewhere.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/place/queries
  */
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -15,10 +15,15 @@ import { findStoredPlace } from '@/lib/offline';
 
 export type Place = Schemas['CuratedPlaceDetails'];
 
-/** One of our own places with photos and tips. Without a connection, the copy on the device. */
-export function usePlace(id: string) {
+/**
+ * One of our own places with photos and tips. Without a connection, the copy on the device.
+ *
+ * @param isEnabled - False until the place is needed, for example until a card is opened.
+ */
+export function usePlace(id: string, isEnabled = true) {
   return useQuery({
     queryKey: ['places', 'details', id],
+    enabled: isEnabled,
     queryFn: async ({ signal }) => {
       try {
         return await unwrap(
