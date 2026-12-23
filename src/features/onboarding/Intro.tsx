@@ -78,7 +78,7 @@ export function Intro({ onDone }: IntroProps) {
 
   return (
     <View className="flex-1">
-      <Backdrop variant="welcome" />
+      <Backdrop />
       <View style={{ paddingTop: top + 8 }} className="min-h-touch flex-row justify-end px-4">
         {isLast ? null : (
           <Pressable

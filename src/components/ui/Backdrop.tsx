@@ -9,20 +9,17 @@
  */
 import { View } from 'react-native';
 
-const FILLS = { screen: 'bg-surface', welcome: 'bg-surface-container-low' };
-
 /**
- * Put it first inside the screen's root view.
- *
- * @param variant - `welcome` is a tone darker, for onboarding and sign-in.
+ * Put it first inside the screen's root view. Always white: blue text in `primary` reaches 4.5:1
+ * only on white, so no screen sits on a tinted container.
  */
-export function Backdrop({ variant = 'screen' }: { variant?: keyof typeof FILLS }) {
+export function Backdrop() {
   return (
     <View
-      testID={`backdrop-${variant}`}
+      testID="backdrop"
       aria-hidden
       pointerEvents="none"
-      className={`absolute inset-0 ${FILLS[variant]}`}
+      className="absolute inset-0 bg-surface"
     />
   );
 }

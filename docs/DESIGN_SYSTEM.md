@@ -23,6 +23,8 @@ Four brand colours, chosen by the maintainer on 2026-12-23 from a Color Hunt pal
 
 The maintainer asked for buttons in `#2373F4`. White text on it reaches only 4.35, below the 4.5 that WCAG AA asks of normal text, so `primary` is `#1D6FF4`, the nearest blue of the same hue that passes (4.53); the maintainer agreed. The roles below are Material 3 colour roles, written by hand from these colours. They are Tailwind classes such as `bg-primary-container` or `text-on-surface-variant`. A unit test calculates the contrast of every pair that carries text.
 
+Blue text in `primary` reaches 4.5:1 only on white (4.3 on `surface-container-low`). So screens and sheets are white, and the tinted containers carry only `on-surface` and `on-surface-variant` text, or blue icons, which need 3:1.
+
 | Role | Value | Use | Contrast |
 | --- | --- | --- | --- |
 | `primary`, `on-primary` | `#1D6FF4`, `#FFFFFF` | Main buttons, links, the active field, small action icons | 4.5 |
@@ -99,7 +101,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `MorphCard` | A card that turns from a photo with its texts into an article. At rest the photo fills the card: name, a subtitle and the credit at the top, a "Details" pill at the top right, up to four facts at the bottom. Opened, the photo shrinks into a frame at the top with arrows, dots and the credit for more photos and a slot for a heart, and the texts move below it in dark ink, with a description and a full-width button. Built after the reading-morph-card of 21st.dev, redrawn with Reanimated for React Native: one progress value drives every layer, the texts exist twice, light inside the photo and dark below it, so that they change colour where the photo's edge passes. Takes 520 ms, at once with reduced motion. The parent owns the open state, so that a list keeps one card open. The whole card is one button, announced as expanded or collapsed; its button and the photo controls are their own |
 | `ActionBar` | The bar at the bottom of a screen with its main action, below the content instead of over it. Centred at its own width, like the extended floating button of Material 3, or across the width |
 | `Panel` | A flat container in three tones: `photo` (dark, on photos), `surface` (an outlined card on the screens) and `sky` (dark, on the colours of the weather). Each tone's colour alone gives enough contrast |
-| `Backdrop` | The background of a screen, first inside its root view: `screen` (surface) or `welcome` (a tone darker) |
+| `Backdrop` | The white background of a screen, first inside its root view. Sign-in and the intro use it too, since 2026-12-23 without a tint |
 | `SkyBackground` | The colour of the weather. A new colour fades in over 600 ms, at once with reduced motion |
 | `Photo` | Falls back to the `placeholder` gradient without a photo or when loading fails |
 | `IconCircleButton` | `glass` on photos, `plain` (a tonal icon button) on the surfaces, `sky` on the colours of the weather. With `isOn` it is a switch |
@@ -107,7 +109,7 @@ All in `src/components/ui`. They know tokens and props, never data or translatio
 | `FilterChip` | A filter chip, announced as a radio button of a group. Outlined, or tonal with a check mark when chosen |
 | `TextTabs` | Primary tabs: the active label in `primary` with an indicator below it |
 | `ExpandableText` | Fades out until "Read more" |
-| `BottomSheet` | A sheet in `surface-container-low` with a drag handle. Closes with its button, a tap outside, or the back action |
+| `BottomSheet` | A white sheet (`surface-container-lowest`) with a drag handle. Closes with its button, a tap outside, or the back action |
 | `PlaceRow` | Compact line of a place for lists |
 | `TextField`, `ToggleRow` | Paper's outlined text field, whose label moves into the border, with hint and error; a row with Paper's switch that can be tapped as a whole |
 | `SectionHeader`, `StatChip` | The action of a header is a text button; a stat chip has its icon in a `primary-container` circle |

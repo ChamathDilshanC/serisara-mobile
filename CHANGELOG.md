@@ -32,7 +32,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
-- The colours of the brand palette chosen on 2026-12-23 (`#1B4EF5`, `#3874FF`, `#5996FF`, `#F4CEFF`) on white: white screens with cool blue containers, buttons and links in `#1D6FF4` (the `#2373F4` asked for gives white text only 4.35:1, below WCAG AA), chosen chips and the navigation indicator in blossom pink, and the sunny sky in the deep blue.
+- The colours of the brand palette chosen on 2026-12-23 (`#1B4EF5`, `#3874FF`, `#5996FF`, `#F4CEFF`) on white: white screens with cool blue containers, buttons and links in `#1D6FF4` (the `#2373F4` asked for gives white text only 4.35:1, below WCAG AA), chosen chips and the navigation indicator in blossom pink, and the sunny sky in the deep blue. Sheets, sign-in and the intro are white as well, because blue text reaches 4.5:1 only on white.
 - Smaller text: titles 24, headings 18, body and buttons 15, captions 13.
 - Popular places on the home screen are morphing cards, after the reading-morph-card of 21st.dev: at rest the photo fills the card with name, district and kind, the photo credit, the rating, the time of a visit and the distance; a tap turns it into an article with a photo frame, all photos of the place, the heart, a description and a "Details" button. The row moves by itself and stops on touch, while a card is open, off screen, and with reduced motion or a screen reader.
 - Trips: "Plan a trip" sits centred at the bottom, within reach of the thumb, instead of under the title. The planner keeps "Show route" in a bar at the bottom. On Explore, the question of where to explore is centred.

@@ -44,7 +44,7 @@ export function BottomSheet({ isOpen, title, closeLabel, onClose, children }: Bo
         />
         <View
           accessibilityViewIsModal
-          className="max-h-[85%] rounded-t-sheet bg-surface-container-low px-screen pt-3"
+          className="max-h-[85%] rounded-t-sheet bg-surface-container-lowest px-screen pt-3"
           style={{ paddingBottom: bottom + 24 }}
         >
           <View aria-hidden className="mb-3 h-1 w-8 self-center rounded-pill bg-outline" />
