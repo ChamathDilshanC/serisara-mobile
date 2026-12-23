@@ -3,7 +3,7 @@
  * @description Still icon of the weather for the browser, where the animations would need another library.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/weather/WeatherIcon.web
  */
 import {
@@ -49,7 +49,10 @@ export function WeatherIcon({ condition, isDay, size, isBare = false }: WeatherI
   if (isBare) return <IconComponent color={colors['on-dark']} size={size * ICON_OF_TILE} />;
   return (
     <SkyTile isDay={isDay} size={size}>
-      <IconComponent color={isDay ? colors.ink : colors['on-dark']} size={size * ICON_OF_TILE} />
+      <IconComponent
+        color={isDay ? colors['on-surface'] : colors['on-dark']}
+        size={size * ICON_OF_TILE}
+      />
     </SkyTile>
   );
 }

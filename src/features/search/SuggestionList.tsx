@@ -3,7 +3,7 @@
  * @description Places of the map provider with the required credits.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/search/SuggestionList
  */
 import { useRouter } from 'expo-router';
@@ -62,12 +62,12 @@ export function SuggestionList({
           onPress={() => onSelect(suggestion)}
           className="min-h-touch flex-row items-center gap-4 py-2 active:opacity-70"
         >
-          <PinIcon color={colors.muted} size={ICON_SIZE} />
+          <PinIcon color={colors['on-surface-variant']} size={ICON_SIZE} />
           <View className="flex-1">
-            <Text numberOfLines={1} className="font-label text-label text-ink">
+            <Text numberOfLines={1} className="font-label text-label text-on-surface">
               {suggestion.main_text}
             </Text>
-            <Text numberOfLines={1} className="font-medium text-caption text-muted">
+            <Text numberOfLines={1} className="font-medium text-caption text-on-surface-variant">
               {suggestion.secondary_text}
             </Text>
           </View>

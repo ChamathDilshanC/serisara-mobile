@@ -3,12 +3,11 @@
  * @description A switch with its name and an explanation. The whole row can be tapped.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/ToggleRow
  */
-import { Pressable, Switch, Text, View } from 'react-native';
-
-import { colors } from '@/theme/tokens';
+import { Pressable, Text, View } from 'react-native';
+import { Switch } from 'react-native-paper';
 
 interface ToggleRowProps {
   title: string;
@@ -28,17 +27,12 @@ export function ToggleRow({ title, text, isOn, onChange }: ToggleRowProps) {
       className="min-h-touch flex-row items-center gap-4"
     >
       <View className="flex-1">
-        <Text className="font-label text-label text-ink">{title}</Text>
-        <Text className="font-medium text-caption text-muted">{text}</Text>
+        <Text className="font-label text-label text-on-surface">{title}</Text>
+        <Text className="font-medium text-caption text-on-surface-variant">{text}</Text>
       </View>
       {/* Only shows the state. The row around it does the work and is read aloud. */}
       <View pointerEvents="none" aria-hidden>
-        <Switch
-          accessible={false}
-          value={isOn}
-          trackColor={{ true: colors.action, false: colors.line }}
-          thumbColor={colors.surface}
-        />
+        <Switch accessible={false} value={isOn} />
       </View>
     </Pressable>
   );

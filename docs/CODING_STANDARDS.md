@@ -23,6 +23,7 @@
 
 - NativeWind classes with tokens from the [design system](DESIGN_SYSTEM.md). Use `style` only for values known at run time and for shadows.
 - No literal colours, radii or font sizes in components.
+- Build pressable components on `Ripple`, the touchable of React Native Paper with NativeWind classes, and give them the accessibility role they need. Paper components with a fixed role, such as `Button`, are used only where that role fits.
 
 ## Text
 

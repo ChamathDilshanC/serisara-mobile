@@ -3,13 +3,17 @@
  * @description Says which area is shown without the user's position, and offers to use it.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/discover/LocationNotice
  */
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 
+import { LocateIcon, Ripple } from '@/components/ui';
 import { useTranslation } from '@/lib/i18n';
 import type { LocationStatus } from '@/lib/location';
+import { colors, ripples } from '@/theme/tokens';
+
+const ICON_SIZE = 18;
 
 interface LocationNoticeProps {
   status: LocationStatus;
@@ -24,19 +28,25 @@ export function LocationNotice({ status, onAsk }: LocationNoticeProps) {
   const canAsk = status !== 'outside' && !(isBlocked && Platform.OS === 'web');
   return (
     <View className="px-screen pb-2">
-      <Text className="font-body text-caption text-muted">
+      <Text className="font-body text-caption text-on-surface-variant">
         {t(status === 'outside' ? 'location.outside' : 'location.aroundKandy')}
       </Text>
       {canAsk ? (
-        <Pressable
+        // A text button of Material 3, aligned with the text above it.
+        <Ripple
           accessibilityRole="button"
           onPress={onAsk}
-          className="min-h-touch justify-center active:opacity-70"
+          rippleColor={ripples.primary}
+          borderless
+          className="-ml-3 mt-1 min-h-touch flex-row items-center gap-2 self-start overflow-hidden rounded-pill px-3"
         >
-          <Text className="font-label text-label text-ink">
-            {t(isBlocked ? 'location.settings' : 'location.use')}
-          </Text>
-        </Pressable>
+          <>
+            <LocateIcon color={colors.primary} size={ICON_SIZE} />
+            <Text className="font-label text-caption text-primary">
+              {t(isBlocked ? 'location.settings' : 'location.use')}
+            </Text>
+          </>
+        </Ripple>
       ) : null}
     </View>
   );

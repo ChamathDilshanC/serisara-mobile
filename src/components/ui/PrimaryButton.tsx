@@ -1,16 +1,18 @@
 /**
  * @file PrimaryButton.tsx
- * @description The main action of a screen, and its quieter second form.
+ * @description The main action of a screen, and its quieter second form: a Material 3 filled or
+ *   outlined button with the ripple of React Native Paper.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/PrimaryButton
  */
-import { ActivityIndicator, Pressable, Text } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 
-import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
+import { colors, MAX_FONT_SCALE, ripples } from '@/theme/tokens';
 
 import type { Icon } from './icons';
+import { Ripple } from './paper';
 
 interface PrimaryButtonProps {
   label: string;
@@ -26,12 +28,42 @@ interface PrimaryButtonProps {
   isDisabled?: boolean;
 }
 
-const ICON_SIZE = 22;
+const ICON_SIZE = 20;
 
 const LOOKS = {
-  primary: { box: 'bg-ink-strong', text: 'text-on-dark', color: colors['on-dark'] },
-  secondary: { box: 'border border-line bg-surface', text: 'text-ink', color: colors.ink },
-  danger: { box: 'bg-danger', text: 'text-on-dark', color: colors['on-dark'] },
+  primary: {
+    box: 'bg-primary',
+    text: 'text-on-primary',
+    color: colors['on-primary'],
+    ripple: ripples['on-primary'],
+  },
+  secondary: {
+    box: 'border border-outline bg-transparent',
+    text: 'text-primary',
+    color: colors.primary,
+    ripple: ripples.primary,
+  },
+  danger: {
+    box: 'bg-error',
+    text: 'text-on-error',
+    color: colors['on-error'],
+    ripple: ripples['on-primary'],
+  },
+};
+
+const DISABLED = {
+  filled: {
+    box: 'bg-surface-container-highest',
+    text: 'text-outline',
+    color: colors.outline,
+    ripple: ripples['on-surface'],
+  },
+  outlined: {
+    box: 'border border-outline-variant bg-transparent',
+    text: 'text-outline',
+    color: colors.outline,
+    ripple: ripples['on-surface'],
+  },
 };
 
 export function PrimaryButton({
@@ -42,25 +74,32 @@ export function PrimaryButton({
   isBusy = false,
   isDisabled = false,
 }: PrimaryButtonProps) {
-  const { box, text, color } = LOOKS[variant];
+  // Material 3 draws a disabled button in neutral tones instead of a faded colour.
+  const { box, text, color, ripple } = isDisabled
+    ? DISABLED[variant === 'secondary' ? 'outlined' : 'filled']
+    : LOOKS[variant];
   return (
-    <Pressable
+    <Ripple
       accessibilityRole="button"
       accessibilityLabel={label}
       aria-disabled={isDisabled || isBusy}
       aria-busy={isBusy}
       disabled={isDisabled || isBusy}
       onPress={onPress}
-      className={`min-h-[56px] flex-row items-center justify-center gap-3 rounded-pill px-6 active:opacity-80 ${box} ${isDisabled ? 'opacity-40' : ''}`}
+      rippleColor={ripple}
+      borderless
+      className={`min-h-[52px] justify-center overflow-hidden rounded-pill px-6 ${box}`}
     >
-      <Text
-        maxFontSizeMultiplier={MAX_FONT_SCALE}
-        className={`shrink font-label text-label ${text}`}
-      >
-        {label}
-      </Text>
-      {isBusy ? <ActivityIndicator color={color} /> : null}
-      {IconComponent && !isBusy ? <IconComponent color={color} size={ICON_SIZE} /> : null}
-    </Pressable>
+      <View className="flex-row items-center justify-center gap-2">
+        {isBusy ? <ActivityIndicator color={color} /> : null}
+        {IconComponent && !isBusy ? <IconComponent color={color} size={ICON_SIZE} /> : null}
+        <Text
+          maxFontSizeMultiplier={MAX_FONT_SCALE}
+          className={`shrink font-label text-label ${text}`}
+        >
+          {label}
+        </Text>
+      </View>
+    </Ripple>
   );
 }

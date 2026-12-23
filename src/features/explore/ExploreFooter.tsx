@@ -3,7 +3,7 @@
  * @description Below the list: more places, why some are missing, the map and the credits.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/explore/ExploreFooter
  */
 import { useRouter } from 'expo-router';
@@ -54,7 +54,7 @@ function ProviderNotice({
   }
   return (
     <View className="gap-3">
-      <Text className="font-body text-body text-muted">
+      <Text className="font-body text-body text-on-surface-variant">
         {t(status === 'limit_reached' ? 'explore.limit' : 'explore.unavailable')}
       </Text>
       {status === 'unavailable' ? (

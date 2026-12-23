@@ -3,7 +3,7 @@
  * @description Panel that asks for the title and saves the planned trip.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/trips/SaveTripSheet
  */
 import { useState } from 'react';
@@ -53,7 +53,7 @@ export function SaveTripSheet({ onClose, onSaved }: SaveTripSheetProps) {
           isBusy={isPending}
           isDisabled={!text.trim()}
         />
-        <Text className="text-center font-medium text-caption text-muted">
+        <Text className="text-center font-medium text-caption text-on-surface-variant">
           {t('trips.noRoutes')}
         </Text>
       </View>

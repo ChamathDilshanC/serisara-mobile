@@ -3,7 +3,7 @@
  * @description The two buttons below a place: add it to the trip, and get directions.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/place/PlaceActions
  */
 import { useRouter } from 'expo-router';
@@ -72,7 +72,7 @@ export function PlaceActions({ stop }: { stop: NewStop }) {
         />
       )}
       {isFull && !isInTrip ? (
-        <Text className="text-center font-medium text-caption text-muted">
+        <Text className="text-center font-medium text-caption text-on-surface-variant">
           {t('place.tripFull')}
         </Text>
       ) : null}

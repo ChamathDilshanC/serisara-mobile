@@ -3,7 +3,7 @@
  * @description The weather of a place in a list: a small icon and the temperature.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/weather/WeatherBadge
  */
 import { Text, View } from 'react-native';
@@ -28,7 +28,10 @@ export function WeatherBadge({ summary }: { summary: Schemas['WeatherSummary'] }
         size={ICON_SIZE}
         motion="once"
       />
-      <Text maxFontSizeMultiplier={MAX_FONT_SCALE} className="font-label text-caption text-ink">
+      <Text
+        maxFontSizeMultiplier={MAX_FONT_SCALE}
+        className="font-label text-caption text-on-surface"
+      >
         {formatTemperature(summary.temperature_c, t)}
       </Text>
     </View>

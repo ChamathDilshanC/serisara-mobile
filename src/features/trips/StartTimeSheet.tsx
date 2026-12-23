@@ -3,7 +3,7 @@
  * @description Panel to choose when a trip starts: now, or a day and a time.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/trips/StartTimeSheet
  */
 
@@ -53,12 +53,12 @@ function NumberRow({ unit, numbers, value, isDisabled, onChange }: NumberRowProp
             disabled={isOver}
             onPress={() => onChange(number)}
             className={`min-h-touch flex-1 items-center justify-center rounded-panel active:opacity-70 ${
-              isSelected ? 'bg-ink' : 'bg-surface-soft'
+              isSelected ? 'bg-primary' : 'bg-surface-container'
             } ${isOver ? 'opacity-40' : ''}`}
           >
             <Text
               maxFontSizeMultiplier={MAX_FONT_SCALE}
-              className={`font-label text-label ${isSelected ? 'text-on-dark' : 'text-ink'}`}
+              className={`font-label text-label ${isSelected ? 'text-on-dark' : 'text-on-surface'}`}
             >
               {twoDigits(number)}
             </Text>
@@ -125,7 +125,7 @@ export function StartTimeSheet({ value, onChange, onClose }: StartTimeSheetProps
                 accessibilityLabel={t('trip.when.hour')}
                 className="gap-1"
               >
-                <Text className="pb-1 font-medium text-caption text-muted">
+                <Text className="pb-1 font-medium text-caption text-on-surface-variant">
                   {t('trip.when.hour')}
                 </Text>
                 {HOURS.filter((hour) => hour % HOURS_PER_ROW === 0).map((first) => (
@@ -144,7 +144,7 @@ export function StartTimeSheet({ value, onChange, onClose }: StartTimeSheetProps
                 accessibilityLabel={t('trip.when.minute')}
                 className="gap-1"
               >
-                <Text className="pb-1 font-medium text-caption text-muted">
+                <Text className="pb-1 font-medium text-caption text-on-surface-variant">
                   {t('trip.when.minute')}
                 </Text>
                 <NumberRow

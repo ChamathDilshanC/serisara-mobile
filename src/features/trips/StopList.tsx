@@ -4,7 +4,7 @@
  *   follows from the distance.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/trips/StopList
  */
 import { useCallback, useState } from 'react';
@@ -95,7 +95,7 @@ export function StopList({ stops, onMove, onEdit, onDragging }: StopListProps) {
             ]}
           >
             <View
-              className="mb-2 flex-1 flex-row items-center rounded-card border border-glass-edge bg-glass-light"
+              className="mb-2 flex-1 flex-row items-center rounded-card border border-outline-variant bg-surface-container-low"
               style={isDragged ? shadow : undefined}
             >
               <Pressable
@@ -105,7 +105,7 @@ export function StopList({ stops, onMove, onEdit, onDragging }: StopListProps) {
                 onPress={() => onEdit(stop.key)}
                 className="h-full flex-1 flex-row items-center gap-3 pl-4 active:opacity-70"
               >
-                <View className="h-8 w-8 items-center justify-center rounded-pill bg-ink">
+                <View className="h-8 w-8 items-center justify-center rounded-pill bg-primary">
                   <Text maxFontSizeMultiplier={1} className="font-medium text-caption text-on-dark">
                     {index + 1}
                   </Text>
@@ -114,14 +114,14 @@ export function StopList({ stops, onMove, onEdit, onDragging }: StopListProps) {
                   <Text
                     numberOfLines={1}
                     maxFontSizeMultiplier={MAX_FONT_SCALE}
-                    className="font-label text-label text-ink"
+                    className="font-label text-label text-on-surface"
                   >
                     {name}
                   </Text>
                   <Text
                     numberOfLines={1}
                     maxFontSizeMultiplier={MAX_FONT_SCALE}
-                    className="font-medium text-caption text-muted"
+                    className="font-medium text-caption text-on-surface-variant"
                   >
                     {roleOf(stop, index)}
                   </Text>

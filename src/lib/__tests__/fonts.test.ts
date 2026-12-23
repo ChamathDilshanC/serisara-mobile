@@ -3,17 +3,17 @@
  * @description The fonts of each language, and that every one of them is bundled.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module lib/__tests__/fonts
  */
 import { FONT_FILES, fontVariables } from '@/lib/fonts';
 import { LANGUAGES } from '@/lib/i18n';
 import { fontFaces, fonts } from '@/theme/tokens';
 
-test('English uses Montserrat for titles and Inter for text', () => {
+test('English uses Plus Jakarta Sans for titles and Inter for text', () => {
   expect(fontVariables('en')).toEqual({
-    '--font-title': 'Montserrat_700Bold',
-    '--font-heading': 'Montserrat_600SemiBold',
+    '--font-title': 'PlusJakartaSans_700Bold',
+    '--font-heading': 'PlusJakartaSans_600SemiBold',
     '--font-body': 'Inter_400Regular',
     '--font-medium': 'Inter_500Medium',
     '--font-label': 'Inter_600SemiBold',

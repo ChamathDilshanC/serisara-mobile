@@ -4,14 +4,14 @@
  *   rises over them, the name, the district and the distance from the user.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/place/PlaceHero
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 
-import { GlassPanel, Photo, PinIcon } from '@/components/ui';
+import { Panel, Photo, PinIcon } from '@/components/ui';
 import { distanceBetween, type Position } from '@/lib/geo';
 import { formatDistance } from '@/lib/format';
 import { useTranslation } from '@/lib/i18n';
@@ -69,35 +69,37 @@ export function PlaceHero({ place, from }: PlaceHeroProps) {
         />
         {credit ? (
           <View className="absolute bottom-11 right-4">
-            <GlassPanel className="rounded-pill" contentClassName="px-3 py-1">
+            <Panel className="rounded-pill" contentClassName="px-3 py-1">
               <Text
                 maxFontSizeMultiplier={MAX_FONT_SCALE}
                 className="font-medium text-small text-on-dark"
               >
                 {t('place.photoCredit', { name: credit })}
               </Text>
-            </GlassPanel>
+            </Panel>
           </View>
         ) : null}
       </View>
       {/* The sheet of the details rises over the photo. */}
-      <View className="-mt-7 gap-1 rounded-t-sheet bg-surface px-screen pt-6">
+      <View className="-mt-7 gap-1 rounded-t-sheet bg-surface-container-lowest px-screen pt-6">
         <Text
           accessibilityRole="header"
           maxFontSizeMultiplier={MAX_FONT_SCALE}
-          className="font-title text-title text-ink"
+          className="font-title text-title text-on-surface"
         >
           {place.name}
         </Text>
         <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
           {place.district ? (
             <View className="flex-row items-center gap-1.5">
-              <PinIcon color={colors.action} size={PIN_SIZE} />
-              <Text className="font-medium text-caption text-muted">{place.district}</Text>
+              <PinIcon color={colors.primary} size={PIN_SIZE} />
+              <Text className="font-medium text-caption text-on-surface-variant">
+                {place.district}
+              </Text>
             </View>
           ) : null}
           {distance ? (
-            <Text className="font-medium text-caption text-muted">
+            <Text className="font-medium text-caption text-on-surface-variant">
               {t('place.distanceLabel', { distance })}
             </Text>
           ) : null}

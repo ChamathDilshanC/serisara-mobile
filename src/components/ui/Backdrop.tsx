@@ -1,35 +1,28 @@
 /**
  * @file Backdrop.tsx
- * @description The calm background of a screen: a pale sky that fades to white. It lies behind
- *   everything and takes no touches.
+ * @description The calm background of a screen: the flat surface of Material 3. It lies behind
+ *   the content and is skipped by screen readers.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/Backdrop
  */
-import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet } from 'react-native';
+import { View } from 'react-native';
 
-import { backdrop, welcome } from '@/theme/tokens';
-
-const GRADIENTS = { screen: backdrop, welcome };
-/** Where the middle colour sits. The lower part stays white, under lists and forms. */
-const STOPS = { screen: [0, 0.45, 1], welcome: [0, 0.4, 0.72] } as const;
+const FILLS = { screen: 'bg-surface', welcome: 'bg-surface-container-low' };
 
 /**
  * Put it first inside the screen's root view.
  *
- * @param variant - `welcome` has more sky, for onboarding and sign-in.
+ * @param variant - `welcome` is a tone darker, for onboarding and sign-in.
  */
-export function Backdrop({ variant = 'screen' }: { variant?: keyof typeof GRADIENTS }) {
+export function Backdrop({ variant = 'screen' }: { variant?: keyof typeof FILLS }) {
   return (
-    <LinearGradient
+    <View
       testID={`backdrop-${variant}`}
       aria-hidden
       pointerEvents="none"
-      colors={GRADIENTS[variant]}
-      locations={STOPS[variant]}
-      style={StyleSheet.absoluteFill}
+      className={`absolute inset-0 ${FILLS[variant]}`}
     />
   );
 }

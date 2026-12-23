@@ -3,7 +3,7 @@
  * @description Terms of use, privacy policy, the logo and the version of the app, which a bug report needs.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/about/AboutSection
  */
 import Constants from 'expo-constants';
@@ -28,7 +28,10 @@ export function AboutSection() {
       <ListRow icon={DocumentIcon} title={t('about.terms')} onPress={() => open('terms')} />
       <ListRow icon={PrivacyIcon} title={t('about.privacy')} onPress={() => open('privacy')} />
       {isMissing ? (
-        <Text accessibilityRole="alert" className="font-medium text-caption text-muted">
+        <Text
+          accessibilityRole="alert"
+          className="font-medium text-caption text-on-surface-variant"
+        >
           {t('about.noServer')}
         </Text>
       ) : null}
@@ -36,7 +39,7 @@ export function AboutSection() {
       <View className="pt-4">
         <Logo height={LOGO_HEIGHT} />
       </View>
-      <Text className="font-medium text-caption text-muted">
+      <Text className="font-medium text-caption text-on-surface-variant">
         {t(env.apiMode === 'mock' ? 'about.demoVersion' : 'about.version', { version })}
       </Text>
     </View>

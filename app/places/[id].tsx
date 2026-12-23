@@ -3,7 +3,7 @@
  * @description Details of one of our own places.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/places/[id]
  */
 import { useIsFocused, useLocalSearchParams } from 'expo-router';
@@ -37,7 +37,7 @@ export default function PlaceScreen() {
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
-      className="bg-surface"
+      className="bg-surface-container-lowest"
       contentContainerStyle={{ paddingTop: place ? 0 : top + 72, paddingBottom: bottom + 24 }}
     >
       {/* Only while it is on top: the style would stay for the screens opened from here. */}

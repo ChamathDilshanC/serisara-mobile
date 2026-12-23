@@ -1,9 +1,10 @@
 /**
  * @file tokens.test.ts
- * @description Contrast of the design tokens, calculated with the WCAG 2.2 formula.
+ * @description Contrast of the Material 3 colour roles and the app's own layers, calculated with
+ *   the WCAG 2.2 formula.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module theme/__tests__/tokens
  */
 import { colors, skies } from '@/theme/tokens';
@@ -38,35 +39,47 @@ function contrast(a: Rgb, b: Rgb) {
   return (light + 0.05) / (dark + 0.05);
 }
 
+const role = (name: keyof typeof colors) => rgb(colors[name]);
+
+/** Every pair of Material 3 roles that carries text, and the app's own dark layers. */
 const TEXT: [string, Rgb, Rgb][] = [
-  ['ink on white', rgb(colors.ink), WHITE],
-  ['muted on white', rgb(colors.muted), WHITE],
-  ['muted on a soft surface', rgb(colors.muted), rgb(colors['surface-soft'])],
-  ['white on the main button', WHITE, rgb(colors['ink-strong'])],
-  ['errors on white', rgb(colors.danger), WHITE],
-  ['white on the button that deletes', WHITE, rgb(colors.danger)],
-  ['white on glass', WHITE, overWhite(colors.glass)],
-  ['secondary text on glass', rgb(colors['on-dark-muted']), overWhite(colors.glass)],
-  ['links and the action colour on white', rgb(colors.action), WHITE],
-  ['white on the action colour', WHITE, rgb(colors.action)],
-  ['muted on the mist', rgb(colors.muted), rgb(colors.mist)],
+  ['on-surface on surface', role('on-surface'), role('surface')],
+  ['on-surface-variant on surface', role('on-surface-variant'), role('surface')],
   [
-    'ink on light glass over the mist',
-    rgb(colors.ink),
-    over(colors['glass-light'], rgb(colors.mist)),
+    'on-surface-variant on the highest container',
+    role('on-surface-variant'),
+    role('surface-container-highest'),
+  ],
+  ['primary on surface', role('primary'), role('surface')],
+  ['on-primary on primary', role('on-primary'), role('primary')],
+  [
+    'on-primary-container on its container',
+    role('on-primary-container'),
+    role('primary-container'),
   ],
   [
-    'muted on light glass over the mist',
-    rgb(colors.muted),
-    over(colors['glass-light'], rgb(colors.mist)),
+    'on-secondary-container on its container',
+    role('on-secondary-container'),
+    role('secondary-container'),
   ],
-  ['success on white', rgb(colors.success), WHITE],
-  ...Object.entries(skies).flatMap(([name, [, middle = '', lowest = '']]) => [
-    [`white on the middle of the ${name} sky`, WHITE, rgb(middle)] satisfies [string, Rgb, Rgb],
+  [
+    'on-tertiary-container on its container',
+    role('on-tertiary-container'),
+    role('tertiary-container'),
+  ],
+  ['tertiary on surface', role('tertiary'), role('surface')],
+  ['error on surface', role('error'), role('surface')],
+  ['on-error on error', role('on-error'), role('error')],
+  ['on-error-container on its container', role('on-error-container'), role('error-container')],
+  ['inverse-on-surface on inverse-surface', role('inverse-on-surface'), role('inverse-surface')],
+  ['white on the photo scrim', WHITE, overWhite(colors['photo-scrim'])],
+  ['secondary text on the photo scrim', role('on-dark-muted'), overWhite(colors['photo-scrim'])],
+  ...Object.entries(skies).flatMap(([name, sky]) => [
+    [`white on the ${name} colour`, WHITE, rgb(sky)] satisfies [string, Rgb, Rgb],
     [
-      `white on sky glass over the ${name} sky`,
+      `white on a panel over the ${name} colour`,
       WHITE,
-      over(colors['glass-sky'], rgb(lowest)),
+      over(colors['sky-container'], rgb(sky)),
     ] satisfies [string, Rgb, Rgb],
   ]),
 ];
@@ -76,8 +89,9 @@ test.each(TEXT)('text reaches 4.5: %s', (_, text, background) => {
 });
 
 test.each([
-  ['accent', rgb(colors.accent), WHITE],
-  ['white icon on a circle button', WHITE, overWhite(colors['glass-button'])],
+  ['the stop red', role('stop'), WHITE],
+  ['outline on surface', role('outline'), role('surface')],
+  ['white icon on a circle button', WHITE, overWhite(colors['photo-button'])],
 ])('icons reach 3: %s', (_, icon, background) => {
   expect(contrast(icon, background)).toBeGreaterThanOrEqual(3);
 });

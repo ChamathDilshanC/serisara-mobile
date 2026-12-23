@@ -3,7 +3,7 @@
  * @description Shows a line above every screen while there is no connection.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module components/OfflineFrame
  */
 import { StatusBar } from 'expo-status-bar';
@@ -26,7 +26,7 @@ export function OfflineFrame({ children }: { children: ReactNode }) {
   const isOnline = useIsOnline();
   useAnnouncement(isOnline ? null : t('offline.banner'));
   return (
-    <View className="flex-1 bg-ink">
+    <View className="flex-1 bg-on-surface">
       <StatusBar style={isOnline ? 'dark' : 'light'} />
       {isOnline ? null : (
         <View

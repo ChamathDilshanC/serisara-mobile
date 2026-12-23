@@ -3,7 +3,7 @@
  * @description Asks which trip a place goes into: the planned one, a saved one or a new one.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/trips/AddToTripSheet
  */
 import { useRouter } from 'expo-router';
@@ -86,18 +86,22 @@ export function AddToTripSheet({ stop, onClose }: AddToTripSheetProps) {
     >
       {isDone ? (
         <View className="gap-4 pb-2">
-          <Text accessibilityLiveRegion="polite" className="font-body text-body text-ink">
+          <Text accessibilityLiveRegion="polite" className="font-body text-body text-on-surface">
             {doneText}
           </Text>
           {draft.tripId ? (
-            <Text className="font-medium text-caption text-muted">{t('addToTrip.saveNote')}</Text>
+            <Text className="font-medium text-caption text-on-surface-variant">
+              {t('addToTrip.saveNote')}
+            </Text>
           ) : null}
           <PrimaryButton icon={TripsIcon} label={t('place.openTrip')} onPress={openTrip} />
           <PrimaryButton variant="secondary" label={t('addToTrip.keep')} onPress={onClose} />
         </View>
       ) : question ? (
         <View className="gap-4 pb-2">
-          <Text className="font-body text-body text-muted">{t('trips.replaceText')}</Text>
+          <Text className="font-body text-body text-on-surface-variant">
+            {t('trips.replaceText')}
+          </Text>
           <PrimaryButton label={t('trips.replace')} onPress={() => addTo(question)} />
           <PrimaryButton
             variant="secondary"
@@ -107,10 +111,10 @@ export function AddToTripSheet({ stop, onClose }: AddToTripSheetProps) {
         </View>
       ) : (
         <View className="gap-4 pb-2">
-          <Text className="font-body text-body text-muted">{stop.name}</Text>
+          <Text className="font-body text-body text-on-surface-variant">{stop.name}</Text>
           {isPlanning ? (
             draftState ? (
-              <Text className="font-medium text-caption text-muted">
+              <Text className="font-medium text-caption text-on-surface-variant">
                 {t('addToTrip.planned')}: {draftState}
               </Text>
             ) : (
@@ -135,10 +139,14 @@ export function AddToTripSheet({ stop, onClose }: AddToTripSheetProps) {
                   <View
                     key={trip.id}
                     accessible
-                    className="rounded-panel bg-surface-soft px-4 py-3"
+                    className="rounded-panel bg-surface-container px-4 py-3"
                   >
-                    <Text className="font-label text-label text-muted">{trip.title}</Text>
-                    <Text className="font-medium text-caption text-muted">{state}</Text>
+                    <Text className="font-label text-label text-on-surface-variant">
+                      {trip.title}
+                    </Text>
+                    <Text className="font-medium text-caption text-on-surface-variant">
+                      {state}
+                    </Text>
                   </View>
                 ) : (
                   <ListRow

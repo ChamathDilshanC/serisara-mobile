@@ -3,7 +3,7 @@
  * @description Says that a link to another app or to a page could not be opened.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module components/LinkNotice
  */
 import { Text } from 'react-native';
@@ -19,7 +19,7 @@ export function LinkNotice() {
     <Text
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      className="font-medium text-caption text-ink"
+      className="font-medium text-caption text-on-surface"
     >
       {text}
     </Text>

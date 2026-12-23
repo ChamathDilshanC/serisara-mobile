@@ -4,7 +4,7 @@
  *   and a trip saved for the road.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/onboarding/ReadyScene
  */
 import { useCallback, useState } from 'react';
@@ -118,7 +118,12 @@ export function ReadyScene({ isActive }: SceneProps) {
               <Stop offset="1" stopColor={cloudBottom} />
             </LinearGradient>
           </Defs>
-          <Path d={CLOUD_PATH} fill="url(#intro-cloud)" stroke={colors.surface} strokeWidth={2} />
+          <Path
+            d={CLOUD_PATH}
+            fill="url(#intro-cloud)"
+            stroke={colors['surface-container-lowest']}
+            strokeWidth={2}
+          />
         </Svg>
       </Animated.View>
       {DROPS.map(({ path, phase }, index) => {
@@ -152,7 +157,7 @@ export function ReadyScene({ isActive }: SceneProps) {
         leading={
           <Text
             maxFontSizeMultiplier={SCENE_TEXT_SCALE}
-            className="font-heading text-heading text-ink-strong"
+            className="font-heading text-heading text-on-surface"
           >
             {t('units.degrees', { value: 24 })}
           </Text>
@@ -163,7 +168,7 @@ export function ReadyScene({ isActive }: SceneProps) {
       <SceneChip
         isPill
         position={{ right: 0, top: 150 }}
-        leading={<DownloadIcon color={colors.success} size={SMALL_ICON} />}
+        leading={<DownloadIcon color={colors.tertiary} size={SMALL_ICON} />}
         title={t('intro.offline')}
       />
     </SceneFrame>

@@ -1,18 +1,18 @@
 /**
  * @file TabBar.tsx
- * @description Bottom tabs on a floating pill of frosted glass. The active tab is a dark pill with
- *   its icon and name in white. Knows nothing about navigation.
+ * @description The navigation bar of Material 3 at the bottom: a surface container with an icon
+ *   and a name per tab; the active icon sits in a tonal pill. Knows nothing about navigation.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/TabBar
  */
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { colors } from '@/theme/tokens';
+import { colors, ripples } from '@/theme/tokens';
 
-import { GlassPanel } from './GlassPanel';
 import type { Icon } from './icons';
+import { Ripple } from './paper';
 
 export interface TabBarItem {
   key: string;
@@ -35,38 +35,51 @@ const ICON_SIZE = 22;
  */
 const MIN_LABEL_SCALE = 0.75;
 const LABEL_SCALE = 1.15;
-const BOTTOM_SPACE = 8;
+const BOTTOM_SPACE = 12;
 
 export function TabBar({ items, bottomInset }: TabBarProps) {
   return (
-    <View className="bg-surface px-3 pt-2" style={{ paddingBottom: bottomInset + BOTTOM_SPACE }}>
-      <GlassPanel tone="light" className="rounded-pill" contentClassName="p-1.5">
-        <View accessibilityRole="tablist" className="flex-row">
-          {items.map(({ key, label, icon: IconComponent, isActive, onPress }) => (
-            <Pressable
-              key={key}
-              accessibilityRole="tab"
-              accessibilityLabel={label}
-              aria-selected={isActive}
-              onPress={onPress}
-              className={`min-h-[52px] flex-1 items-center justify-center gap-0.5 rounded-pill px-0.5 active:opacity-70 ${
-                isActive ? 'bg-ink-strong' : ''
+    <View
+      accessibilityRole="tablist"
+      className="flex-row bg-surface-container px-1 pt-3"
+      style={{ paddingBottom: bottomInset + BOTTOM_SPACE }}
+    >
+      {items.map(({ key, label, icon: IconComponent, isActive, onPress }) => (
+        <Ripple
+          key={key}
+          accessibilityRole="tab"
+          accessibilityLabel={label}
+          aria-selected={isActive}
+          onPress={onPress}
+          rippleColor={ripples['on-surface']}
+          borderless
+          className="min-h-[56px] flex-1 items-center justify-start overflow-hidden rounded-panel"
+        >
+          <View className="items-center gap-1">
+            <View
+              className={`h-8 w-16 items-center justify-center rounded-pill ${
+                isActive ? 'bg-secondary-container' : ''
               }`}
             >
-              <IconComponent color={isActive ? colors['on-dark'] : colors.ink} size={ICON_SIZE} />
-              <Text
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={MIN_LABEL_SCALE}
-                maxFontSizeMultiplier={LABEL_SCALE}
-                className={`font-medium text-small ${isActive ? 'text-on-dark' : 'text-ink'}`}
-              >
-                {label}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      </GlassPanel>
+              <IconComponent
+                color={isActive ? colors['on-secondary-container'] : colors['on-surface-variant']}
+                size={ICON_SIZE}
+              />
+            </View>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={MIN_LABEL_SCALE}
+              maxFontSizeMultiplier={LABEL_SCALE}
+              className={`text-small ${
+                isActive ? 'font-label text-on-surface' : 'font-medium text-on-surface-variant'
+              }`}
+            >
+              {label}
+            </Text>
+          </View>
+        </Ripple>
+      ))}
     </View>
   );
 }

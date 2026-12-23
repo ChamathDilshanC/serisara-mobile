@@ -3,7 +3,7 @@
  * @description The shared layout behind EmptyState and ErrorState.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/StateMessage
  */
 import { Text, View } from 'react-native';
@@ -37,8 +37,15 @@ export function StateMessage({
   useAnnouncement(isAlert ? title : null);
   return (
     <View className="items-center gap-3 px-screen py-8">
-      <View className="h-16 w-16 items-center justify-center rounded-card bg-mist">
-        <IconComponent color={isAlert ? colors.danger : colors.action} size={ICON_SIZE} />
+      <View
+        className={`h-16 w-16 items-center justify-center rounded-pill ${
+          isAlert ? 'bg-error-container' : 'bg-primary-container'
+        }`}
+      >
+        <IconComponent
+          color={isAlert ? colors['on-error-container'] : colors['on-primary-container']}
+          size={ICON_SIZE}
+        />
       </View>
       {/* Only the texts form the alert. Grouping the button too would make it unreachable. */}
       <View
@@ -47,8 +54,10 @@ export function StateMessage({
         accessibilityLiveRegion={isAlert ? 'polite' : 'none'}
         className="gap-3"
       >
-        <Text className="text-center font-heading text-heading text-ink">{title}</Text>
-        {text ? <Text className="text-center font-body text-body text-muted">{text}</Text> : null}
+        <Text className="text-center font-heading text-heading text-on-surface">{title}</Text>
+        {text ? (
+          <Text className="text-center font-body text-body text-on-surface-variant">{text}</Text>
+        ) : null}
       </View>
       {action ? (
         <View className="mt-2">
@@ -56,7 +65,7 @@ export function StateMessage({
         </View>
       ) : null}
       {note ? (
-        <Text selectable className="text-center font-medium text-caption text-muted">
+        <Text selectable className="text-center font-medium text-caption text-on-surface-variant">
           {note}
         </Text>
       ) : null}

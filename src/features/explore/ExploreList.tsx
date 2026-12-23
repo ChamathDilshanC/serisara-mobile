@@ -3,7 +3,7 @@
  * @description The places of one answer in the chosen order, with their weather.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module features/explore/ExploreList
  */
 import { useRouter } from 'expo-router';
@@ -136,7 +136,9 @@ export function ExploreList({
                   value={sort}
                   onChange={setSort}
                 />
-                <Text className="font-medium text-caption text-muted">{t('explore.straight')}</Text>
+                <Text className="font-medium text-caption text-on-surface-variant">
+                  {t('explore.straight')}
+                </Text>
               </View>
             ) : null}
           </>

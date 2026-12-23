@@ -3,7 +3,7 @@
  * @description Explore tab: places around the user or another area, with the weather.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/(tabs)/explore
  */
 import { useRouter } from 'expo-router';
@@ -138,18 +138,18 @@ export default function ExploreScreen() {
         header={
           <>
             <View className="gap-4 px-screen pb-4">
-              <Text accessibilityRole="header" className="font-title text-title text-ink">
+              <Text accessibilityRole="header" className="font-title text-title text-on-surface">
                 {t('explore.title')}
               </Text>
               {last ? (
                 <View
                   accessible
-                  className="gap-1 rounded-card border border-glass-edge bg-glass-light p-4"
+                  className="gap-1 rounded-card border border-outline-variant bg-surface-container-low p-4"
                 >
-                  <Text className="font-label text-label text-ink">
+                  <Text className="font-label text-label text-on-surface">
                     {t('explore.savedAt', { time: formatSavedAt(last.savedAt) })}
                   </Text>
-                  <Text className="font-medium text-caption text-muted">
+                  <Text className="font-medium text-caption text-on-surface-variant">
                     {[
                       nameOf(last.areaName),
                       formatDistance(last.radius * 1000, t),

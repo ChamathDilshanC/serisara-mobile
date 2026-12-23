@@ -3,7 +3,7 @@
  * @description Saved tab: guide packs for everybody, and the saved places of signed-in users.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/(tabs)/saved
  */
 import { useRouter } from 'expo-router';
@@ -23,7 +23,7 @@ export default function SavedScreen() {
     <View className="flex-1" style={{ paddingTop: top + 24 }}>
       <Backdrop />
       <View className="gap-6 px-screen pb-4">
-        <Text accessibilityRole="header" className="font-title text-title text-ink">
+        <Text accessibilityRole="header" className="font-title text-title text-on-surface">
           {t('saved.title')}
         </Text>
         <ListRow

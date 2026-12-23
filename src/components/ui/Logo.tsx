@@ -5,7 +5,7 @@
  *   Montserrat Bold, tracked by -0.02 em.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/Logo
  */
 import { View } from 'react-native';
@@ -69,7 +69,7 @@ export function LogoWatermark({ size }: { size: number }) {
   return (
     <View aria-hidden pointerEvents="none" style={{ width: size, height: size }}>
       <Svg viewBox="0 0 100 100" width={size} height={size}>
-        <Path d={ROAD} fill={colors.surface} opacity={0.5} />
+        <Path d={ROAD} fill={colors['surface-container-lowest']} opacity={0.5} />
       </Svg>
     </View>
   );
@@ -81,10 +81,10 @@ export function Logo({ height }: { height: number }) {
     <View accessible role="img" aria-label="Serisara" style={{ height, width }}>
       <Svg viewBox={VIEW_BOX} height={height} width={width}>
         <G transform="translate(-117 -996) scale(13)">
-          <Path d={ROAD} fill={colors['ink-strong']} />
-          <Circle cx={79} cy={20} r={11} fill={colors.accent} />
+          <Path d={ROAD} fill={colors['on-surface']} />
+          <Circle cx={79} cy={20} r={11} fill={colors.stop} />
         </G>
-        <Path d={NAME} fill={colors['ink-strong']} transform="translate(1245 0)" />
+        <Path d={NAME} fill={colors['on-surface']} transform="translate(1245 0)" />
       </Svg>
     </View>
   );

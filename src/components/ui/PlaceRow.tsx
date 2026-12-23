@@ -3,15 +3,16 @@
  * @description Compact line of a place for lists.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module components/ui/PlaceRow
  */
 import { memo } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { colors, MAX_FONT_SCALE } from '@/theme/tokens';
+import { colors, MAX_FONT_SCALE, ripples } from '@/theme/tokens';
 
 import { StarIcon } from './icons';
+import { Ripple } from './paper';
 import { Photo } from './Photo';
 
 interface PlaceRowProps {
@@ -37,34 +38,38 @@ export const PlaceRow = memo(function PlaceRow({
   onOpen,
 }: PlaceRowProps) {
   return (
-    <Pressable
+    <Ripple
       accessibilityRole="button"
       accessibilityLabel={[name, details, ratingLabel].filter(Boolean).join(', ')}
       onPress={() => onOpen(id)}
-      className="flex-row items-center gap-4 py-2 active:opacity-70"
+      rippleColor={ripples['on-surface']}
+      borderless
+      className="overflow-hidden rounded-panel py-2"
     >
-      <View className="h-16 w-16 overflow-hidden rounded-panel">
-        <Photo url={photoUrl} />
-      </View>
-      <View className="flex-1">
-        <Text numberOfLines={2} className="font-label text-label text-ink">
-          {name}
-        </Text>
-        <Text numberOfLines={1} className="font-medium text-caption text-muted">
-          {details}
-        </Text>
-      </View>
-      {rating === null ? null : (
-        <View className="flex-row items-center gap-1">
-          <StarIcon color={colors.muted} size={STAR_SIZE} />
-          <Text
-            maxFontSizeMultiplier={MAX_FONT_SCALE}
-            className="font-medium text-caption text-muted"
-          >
-            {rating.toFixed(1)}
+      <View className="flex-row items-center gap-4">
+        <View className="h-16 w-16 overflow-hidden rounded-panel bg-surface-container-highest">
+          <Photo url={photoUrl} />
+        </View>
+        <View className="flex-1">
+          <Text numberOfLines={2} className="font-label text-label text-on-surface">
+            {name}
+          </Text>
+          <Text numberOfLines={1} className="font-medium text-caption text-on-surface-variant">
+            {details}
           </Text>
         </View>
-      )}
-    </Pressable>
+        {rating === null ? null : (
+          <View className="flex-row items-center gap-1">
+            <StarIcon color={colors['on-surface-variant']} size={STAR_SIZE} />
+            <Text
+              maxFontSizeMultiplier={MAX_FONT_SCALE}
+              className="font-medium text-caption text-on-surface-variant"
+            >
+              {rating.toFixed(1)}
+            </Text>
+          </View>
+        )}
+      </View>
+    </Ripple>
   );
 });

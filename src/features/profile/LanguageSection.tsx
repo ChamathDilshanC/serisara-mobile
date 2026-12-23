@@ -3,7 +3,7 @@
  * @description Choice of the app's language. Open to guests too.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/profile/LanguageSection
  */
 import { Text, View } from 'react-native';
@@ -25,7 +25,7 @@ export function LanguageSection({ isCompact = false }: LanguageSectionProps) {
   return (
     <View className="gap-3">
       {isCompact ? null : (
-        <Text className="font-label text-label text-ink">{t('profile.language')}</Text>
+        <Text className="font-label text-label text-on-surface">{t('profile.language')}</Text>
       )}
       <View
         accessibilityRole="radiogroup"

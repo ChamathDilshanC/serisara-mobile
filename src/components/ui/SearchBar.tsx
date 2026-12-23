@@ -1,18 +1,19 @@
 /**
  * @file SearchBar.tsx
- * @description Pill of frosted glass with a search icon and a filter button. Either a button that opens the search screen,
- *   or the text field of that screen.
+ * @description The search bar of Material 3: a tonal pill with a search icon and a filter button.
+ *   Either a button that opens the search screen, or the text field of that screen.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module components/ui/SearchBar
  */
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 
-import { colors, MAX_FONT_SCALE, shadow } from '@/theme/tokens';
+import { colors, MAX_FONT_SCALE, ripples } from '@/theme/tokens';
 
 import { FilterIcon, SearchIcon } from './icons';
+import { Ripple } from './paper';
 
 interface CommonProps {
   placeholder: string;
@@ -41,32 +42,32 @@ export function SearchBar(props: ButtonProps | FieldProps) {
   const [isFocused, setIsFocused] = useState(false);
   return (
     <View
-      style={shadow}
-      className={`h-[56px] flex-row items-center rounded-pill border bg-glass-light pl-5 ${
-        isFocused ? 'border-action' : 'border-glass-edge'
+      className={`h-[56px] flex-row items-center overflow-hidden rounded-pill border bg-surface-container-high pl-5 ${
+        isFocused ? 'border-primary' : 'border-surface-container-high'
       }`}
     >
-      <SearchIcon color={colors.ink} size={ICON_SIZE} />
+      <SearchIcon color={colors['on-surface']} size={ICON_SIZE} />
       {'onOpen' in props ? (
-        <Pressable
+        <Ripple
           accessibilityRole="search"
           accessibilityLabel={placeholder}
           onPress={props.onOpen}
+          rippleColor={ripples['on-surface']}
           className="h-full flex-1 justify-center pl-3"
         >
           <Text
             numberOfLines={1}
             maxFontSizeMultiplier={MAX_FONT_SCALE}
-            className="font-medium text-body text-muted"
+            className="font-medium text-body text-on-surface-variant"
           >
             {placeholder}
           </Text>
-        </Pressable>
+        </Ripple>
       ) : (
         <TextInput
           accessibilityLabel={placeholder}
           placeholder={placeholder}
-          placeholderTextColor={colors.muted}
+          placeholderTextColor={colors['on-surface-variant']}
           value={props.value}
           onChangeText={props.onChangeText}
           onSubmitEditing={props.onSubmit}
@@ -78,23 +79,26 @@ export function SearchBar(props: ButtonProps | FieldProps) {
           autoCorrect={false}
           autoFocus
           // The border shows the focus instead of the square outline of browsers.
-          className="h-full min-w-0 flex-1 pl-3 font-body text-body leading-none text-ink outline-none"
+          className="h-full min-w-0 flex-1 pl-3 font-body text-body leading-none text-on-surface outline-none"
         />
       )}
       {onFilter ? (
         <>
-          <View className="h-8 w-px bg-line" />
-          <Pressable
+          <Ripple
             accessibilityRole="button"
             accessibilityLabel={filterLabel}
             onPress={onFilter}
-            className="h-full w-16 items-center justify-center active:opacity-70"
+            rippleColor={ripples['on-surface']}
+            borderless
+            className="mr-1 h-12 w-12 items-center justify-center overflow-hidden rounded-pill"
           >
-            <FilterIcon color={colors.ink} size={ICON_SIZE} />
-            {hasActiveFilters ? (
-              <View className="absolute right-4 top-3.5 h-2 w-2 rounded-pill bg-accent" />
-            ) : null}
-          </Pressable>
+            <>
+              <FilterIcon color={colors['on-surface-variant']} size={ICON_SIZE} />
+              {hasActiveFilters ? (
+                <View className="absolute right-2.5 top-2.5 h-2 w-2 rounded-pill bg-stop" />
+              ) : null}
+            </>
+          </Ripple>
         </>
       ) : null}
     </View>

@@ -4,7 +4,7 @@
  *   users.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/(tabs)/trips
  */
 import { useRouter } from 'expo-router';
@@ -26,7 +26,7 @@ export default function TripsScreen() {
     <View className="flex-1" style={{ paddingTop: top + 24 }}>
       <Backdrop />
       <View className="gap-6 px-screen">
-        <Text accessibilityRole="header" className="font-title text-title text-ink">
+        <Text accessibilityRole="header" className="font-title text-title text-on-surface">
           {t('trips.title')}
         </Text>
         <PrimaryButton

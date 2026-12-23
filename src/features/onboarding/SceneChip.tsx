@@ -3,13 +3,13 @@
  * @description A small card of frosted glass inside a picture of the intro.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/onboarding/SceneChip
  */
 import type { ReactNode } from 'react';
 import { Animated, Text, View } from 'react-native';
 
-import { GlassPanel, type Icon } from '@/components/ui';
+import { Panel, type Icon } from '@/components/ui';
 
 import { SCENE_TEXT_SCALE } from './SceneFrame';
 
@@ -48,8 +48,8 @@ export function SceneChip({
   const TileIcon = tile?.icon;
   return (
     <Animated.View style={{ position: 'absolute', ...position, transform: [{ translateY }] }}>
-      <GlassPanel
-        tone="light"
+      <Panel
+        tone="surface"
         className={isPill ? 'rounded-pill' : 'rounded-panel'}
         contentClassName={`flex-row items-center gap-2.5 py-2.5 ${tile ? 'pl-2.5' : 'pl-3.5'} pr-3.5`}
       >
@@ -65,20 +65,20 @@ export function SceneChip({
         <View className={isAlignedEnd ? 'items-end' : undefined}>
           <Text
             maxFontSizeMultiplier={SCENE_TEXT_SCALE}
-            className="font-label text-small text-ink-strong"
+            className="font-label text-small text-on-surface"
           >
             {title}
           </Text>
           {details ? (
             <Text
               maxFontSizeMultiplier={SCENE_TEXT_SCALE}
-              className="font-body text-small text-muted"
+              className="font-body text-small text-on-surface-variant"
             >
               {details}
             </Text>
           ) : null}
         </View>
-      </GlassPanel>
+      </Panel>
     </Animated.View>
   );
 }

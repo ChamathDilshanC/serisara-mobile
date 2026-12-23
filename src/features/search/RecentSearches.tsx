@@ -3,7 +3,7 @@
  * @description The recent searches, shown while the search field is empty.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/search/RecentSearches
  */
 import { Pressable, Text, View } from 'react-native';
@@ -37,8 +37,8 @@ export function RecentSearches({ onSelect }: { onSelect: (recent: Recent) => voi
             onPress={() => onSelect(item)}
             className="min-h-touch flex-row items-center gap-4 active:opacity-70"
           >
-            <IconComponent color={colors.muted} size={ICON_SIZE} />
-            <Text numberOfLines={1} className="flex-1 font-body text-body text-ink">
+            <IconComponent color={colors['on-surface-variant']} size={ICON_SIZE} />
+            <Text numberOfLines={1} className="flex-1 font-body text-body text-on-surface">
               {text}
             </Text>
           </Pressable>

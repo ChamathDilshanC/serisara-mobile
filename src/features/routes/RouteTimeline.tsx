@@ -3,7 +3,7 @@
  * @description Departure and arrival time of every stop.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/routes/RouteTimeline
  */
 import type { TFunction } from 'i18next';
@@ -71,19 +71,19 @@ export function RouteTimeline({ route, departure, stops, weather }: RouteTimelin
               <View className="flex-row items-center gap-4">
                 <View className="w-8 items-center">
                   {/* Dashed borders on one side only are not drawn on iOS. */}
-                  <View className="h-10 w-0.5 rounded-pill bg-line" />
+                  <View className="h-10 w-0.5 rounded-pill bg-outline-variant" />
                 </View>
-                <Text className="font-medium text-caption text-muted">{way}</Text>
+                <Text className="font-medium text-caption text-on-surface-variant">{way}</Text>
               </View>
             ) : null}
             <View className="flex-row items-center gap-4">
               <View
                 className={`h-8 w-8 items-center justify-center rounded-pill ${
                   index === 0
-                    ? 'bg-action'
+                    ? 'bg-primary'
                     : index === stops.length - 1
-                      ? 'bg-accent'
-                      : 'bg-ink-strong'
+                      ? 'bg-stop'
+                      : 'bg-secondary'
                 }`}
               >
                 <Text maxFontSizeMultiplier={1} className="font-medium text-caption text-on-dark">
@@ -91,10 +91,10 @@ export function RouteTimeline({ route, departure, stops, weather }: RouteTimelin
                 </Text>
               </View>
               <View className="flex-1 py-1">
-                <Text className="font-label text-label text-ink">{nameOf(stop)}</Text>
-                <Text className="font-medium text-caption text-muted">{details}</Text>
+                <Text className="font-label text-label text-on-surface">{nameOf(stop)}</Text>
+                <Text className="font-medium text-caption text-on-surface-variant">{details}</Text>
                 {summary ? (
-                  <Text className="font-medium text-caption text-muted">
+                  <Text className="font-medium text-caption text-on-surface-variant">
                     {[t(`weather.conditions.${summary.condition}`), rain]
                       .filter(Boolean)
                       .join(' · ')}

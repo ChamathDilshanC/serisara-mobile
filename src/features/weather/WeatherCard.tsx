@@ -4,7 +4,7 @@
  *   about it.
  * @author ChamathDilshanC
  * @created 2026-12-21
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/weather/WeatherCard
  */
 import { useState } from 'react';
@@ -54,12 +54,12 @@ export function WeatherCard({ title, position, stored }: WeatherCardProps) {
         accessibilityRole="button"
         accessibilityHint={t('common.retry')}
         onPress={() => void refetch()}
-        className="min-h-touch flex-row items-center gap-3 rounded-card border border-glass-edge bg-glass-light px-4 py-3 active:opacity-80"
+        className="min-h-touch flex-row items-center gap-3 rounded-card border border-outline-variant bg-surface-container-low px-4 py-3 active:opacity-80"
       >
-        <Text className="flex-1 font-medium text-caption text-muted">
+        <Text className="flex-1 font-medium text-caption text-on-surface-variant">
           {t('weather.unavailable')}
         </Text>
-        <RefreshIcon color={colors.muted} size={SMALL_ICON} />
+        <RefreshIcon color={colors['on-surface-variant']} size={SMALL_ICON} />
       </Pressable>
     );
   }

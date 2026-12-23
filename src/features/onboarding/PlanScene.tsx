@@ -4,7 +4,7 @@
  *   it, and the hand-over to Google Maps.
  * @author ChamathDilshanC
  * @created 2026-12-22
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module features/onboarding/PlanScene
  */
 import { useCallback, useState } from 'react';
@@ -70,7 +70,7 @@ export function PlanScene({ isActive }: SceneProps) {
         <Path
           d={ROAD_PATH}
           fill="none"
-          stroke={colors.surface}
+          stroke={colors['surface-container-lowest']}
           strokeWidth={30}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -97,7 +97,7 @@ export function PlanScene({ isActive }: SceneProps) {
               width: size,
               height: size,
             }}
-            className={`items-center justify-center rounded-pill ${isLast ? 'bg-accent' : 'bg-ink-strong'}`}
+            className={`items-center justify-center rounded-pill ${isLast ? 'bg-stop' : 'bg-primary'}`}
           >
             <Text
               maxFontSizeMultiplier={SCENE_TEXT_SCALE}
@@ -118,8 +118,8 @@ export function PlanScene({ isActive }: SceneProps) {
             height: CAR_SIZE,
             borderRadius: radii.pill,
             borderWidth: 3,
-            borderColor: colors.surface,
-            backgroundColor: colors.action,
+            borderColor: colors['surface-container-lowest'],
+            backgroundColor: colors.primary,
             transform: [
               {
                 translateX: car.interpolate({
@@ -156,7 +156,7 @@ export function PlanScene({ isActive }: SceneProps) {
       />
       <View
         style={[{ position: 'absolute', right: 8, top: 8 }, shadow]}
-        className="h-10 flex-row items-center gap-2 rounded-pill bg-ink-strong px-3.5"
+        className="h-10 flex-row items-center gap-2 rounded-pill bg-primary px-3.5"
       >
         <NavigationIcon color={colors['on-dark']} size={ICON_SIZE} />
         <Text

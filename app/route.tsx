@@ -4,7 +4,7 @@
  *   navigation apps. The map is theirs.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/route
  */
 import { Redirect } from 'expo-router';
@@ -17,7 +17,7 @@ import { MapCredit } from '@/components/MapCredit';
 import {
   Backdrop,
   BackIcon,
-  GlassPanel,
+  Panel,
   IconCircleButton,
   PrimaryButton,
   SectionHeader,
@@ -83,7 +83,7 @@ export default function RouteScreen() {
                   title={t('route.title')}
                   action={{ label: t('route.refresh'), onPress: () => void refetch() }}
                 />
-                <Text className="font-medium text-caption text-muted">
+                <Text className="font-medium text-caption text-on-surface-variant">
                   {t('route.updated', { time: formatTime(data.computed_at) })}
                 </Text>
               </View>
@@ -91,16 +91,16 @@ export default function RouteScreen() {
             </View>
             <View>
               <SectionHeader title={t('route.stops')} />
-              <GlassPanel tone="light" className="rounded-card" contentClassName="p-4">
+              <Panel tone="surface" className="rounded-card" contentClassName="p-4">
                 <RouteTimeline
                   route={route}
                   departure={data.departure_time}
                   stops={stops}
                   weather={weather}
                 />
-              </GlassPanel>
+              </Panel>
               {weather.includes(null) ? (
-                <Text className="pt-3 font-medium text-caption text-muted">
+                <Text className="pt-3 font-medium text-caption text-on-surface-variant">
                   {t('route.noForecast')}
                 </Text>
               ) : null}

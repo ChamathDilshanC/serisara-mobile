@@ -4,7 +4,7 @@
  *   route.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module app/trip
  */
 import { useRouter } from 'expo-router';
@@ -95,7 +95,7 @@ export default function TripScreen() {
             action={stops.length > 0 ? { label: t('trip.clear'), onPress: draft.clear } : undefined}
           />
           {stops.length < 2 ? (
-            <Text className="font-body text-body text-muted">{t('trip.empty')}</Text>
+            <Text className="font-body text-body text-on-surface-variant">{t('trip.empty')}</Text>
           ) : null}
           <StopList
             stops={stops}
@@ -104,7 +104,9 @@ export default function TripScreen() {
             onDragging={setIsDragging}
           />
           {isFull ? (
-            <Text className="font-medium text-caption text-muted">{t('trip.full')}</Text>
+            <Text className="font-medium text-caption text-on-surface-variant">
+              {t('trip.full')}
+            </Text>
           ) : (
             <View className="gap-3">
               <PrimaryButton
@@ -137,7 +139,7 @@ export default function TripScreen() {
               onPress={() => setIsChoosingStart(true)}
             />
             {departAt && !isUpcoming(departAt) ? (
-              <Text className="font-medium text-caption text-muted">
+              <Text className="font-medium text-caption text-on-surface-variant">
                 {t('trip.when.passed', { time: formatMoment(departAt, t) })}
               </Text>
             ) : null}

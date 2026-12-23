@@ -31,6 +31,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- Material 3 look with React Native Paper, chosen on 2026-12-23 in place of the frosted glass: colour roles made from the brand blue, flat tonal surfaces, outlined text fields, pill buttons with a ripple, chips with a check mark, a navigation bar with a tonal indicator, cards with the photo on top and the text below, and the weather in flat colours instead of gradients. Headings use Plus Jakarta Sans instead of Montserrat; Inter and the Noto fonts stay. The logo keeps its Montserrat outlines.
 - New fonts, all under the SIL Open Font License and bundled with the app: Montserrat for titles and the name in the logo, Inter for everything else, Noto Sans Sinhala and Noto Sans Tamil for the whole app in Sinhala and Tamil. The font Company is removed. Only the weights in use are bundled, where before every weight of Inter was.
 - Shared components in the new look: frosted glass in three tones (on photos, on light backgrounds, on the skies), a pale sky behind the screens, the skies of the weather that fade into each other, pill buttons, a frosted search bar and tab bar with the names of the tabs, lighter chips and fields. Android draws the glass without blur, which keeps it fast on mid-range phones.
 - Screens in the new look. The home screen names the place and shows its weather as a card with the sky of the weather. The weather opens as a full screen under that sky. On the screen of a place the photo fills the width under the status bar, and a sheet with the name and the distance overlaps it. The other screens have the pale sky behind them, and their lists and panels are frosted glass. The tab bar gives long Tamil names more room.
@@ -46,6 +47,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Removed
 
+- The libraries `expo-blur` and `@expo-google-fonts/montserrat`, the frosted glass and the gradients of the skies.
 - The link from a found place to its page in Google Maps, and the credit "Google Maps".
 - The Google map inside the app with its traffic colours, the library `react-native-maps`, and the settings `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY`. This needs a new native build.
 

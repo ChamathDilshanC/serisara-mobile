@@ -4,7 +4,7 @@
  *   the original colours on white, and no other icon.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module features/auth/GoogleButton
  */
 import { ActivityIndicator, Pressable, Text } from 'react-native';
@@ -48,10 +48,10 @@ export function GoogleButton({ onPress, isBusy }: GoogleButtonProps) {
       aria-busy={isBusy}
       disabled={isBusy}
       onPress={onPress}
-      className="min-h-[60px] flex-row items-center justify-center gap-4 rounded-chip border border-line bg-surface px-6 active:opacity-80"
+      className="min-h-[52px] flex-row items-center justify-center gap-4 rounded-pill border border-outline bg-surface-container-lowest px-6 active:opacity-80"
     >
       {isBusy ? (
-        <ActivityIndicator color={colors.ink} />
+        <ActivityIndicator color={colors['on-surface']} />
       ) : (
         <Svg width={LOGO_SIZE} height={LOGO_SIZE} viewBox="0 0 24 24">
           {LOGO.map(([color, path]) => (
@@ -61,7 +61,7 @@ export function GoogleButton({ onPress, isBusy }: GoogleButtonProps) {
       )}
       <Text
         maxFontSizeMultiplier={MAX_FONT_SCALE}
-        className="shrink font-label text-label text-ink"
+        className="shrink font-label text-label text-on-surface"
       >
         {t('auth.google')}
       </Text>
