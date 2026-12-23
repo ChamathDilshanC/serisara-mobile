@@ -18,8 +18,8 @@ import {
   HomeIcon,
   IconCircleButton,
   Logo,
+  MorphCard,
   Photo,
-  PlaceCard,
   PrimaryButton,
   SearchBar,
   SectionHeader,
@@ -38,36 +38,58 @@ test('Logo is read as the name and keeps its shape', async () => {
   expect(width / 40).toBeCloseTo(5, 1);
 });
 
-describe('PlaceCard', () => {
+describe('MorphCard', () => {
   const props = {
-    id: 'p1',
-    name: 'Ella Rock',
-    district: 'Badulla',
-    photoUrl: null,
-    rating: 4.6,
-    ratingLabel: 'Rating 4.6 of 5',
-    width: 270,
-    height: 405,
-    isSaved: false,
-    saveLabel: 'Save Ella Rock',
-    onOpen: jest.fn(),
-    onToggleSaved: jest.fn(),
+    title: 'Diyaluma Falls',
+    subtitle: 'Badulla',
+    description: 'A tall waterfall with rock pools.',
+    photoUrls: ['https://photos.example.test/1.jpg', 'https://photos.example.test/2.jpg'],
+    stats: [
+      { value: '4.8', label: 'Rating' },
+      { value: '3 h', label: 'Visit' },
+      { value: 'Waterfall', label: 'Kind', isRestOnly: true },
+    ],
+    actionLabel: 'Details',
+    onAction: jest.fn(),
+    onToggle: jest.fn(),
+    accessibilityLabel: 'Diyaluma Falls, Badulla, Rating 4.8 of 5',
+    openHint: 'Shows more about the place',
+    photoLabels: {
+      previous: 'Previous photo',
+      next: 'Next photo',
+      page: (index: number, count: number) => `Photo ${index} of ${count}`,
+    },
+    width: 306,
+    height: 434,
   };
 
-  test('opening and saving are two separate buttons', async () => {
-    await render(<PlaceCard {...props} />);
-    await press(screen.getByRole('button', { name: 'Ella Rock, Badulla, Rating 4.6 of 5' }));
-    expect(props.onOpen).toHaveBeenCalledWith('p1');
-    expect(props.onToggleSaved).not.toHaveBeenCalled();
-    await press(screen.getByRole('switch', { name: 'Save Ella Rock', checked: false }));
-    expect(props.onToggleSaved).toHaveBeenCalledWith('p1');
+  test('the card opens and closes, and the button leads on, as two buttons', async () => {
+    await render(<MorphCard {...props} isOpen={false} />);
+    const card = screen.getByRole('button', { name: props.accessibilityLabel, expanded: false });
+    await press(card);
+    expect(props.onToggle).toHaveBeenCalledTimes(1);
+    expect(props.onAction).not.toHaveBeenCalled();
+    await press(screen.getByRole('button', { name: 'Details, Diyaluma Falls' }));
+    expect(props.onAction).toHaveBeenCalledTimes(1);
   });
 
-  test('a place without reviews or district shows neither', async () => {
-    await render(<PlaceCard {...props} rating={null} ratingLabel={undefined} district={null} />);
-    expect(screen.getByRole('button', { name: 'Ella Rock' })).toBeOnTheScreen();
-    expect(screen.queryByText('4.6')).toBeNull();
-    expect(screen.queryByText('Badulla')).toBeNull();
+  test('the photos can be browsed only while the card is open', async () => {
+    const { rerender } = await render(<MorphCard {...props} isOpen={false} />);
+    expect(screen.queryByRole('button', { name: 'Next photo' })).toBeNull();
+    await rerender(<MorphCard {...props} isOpen />);
+    expect(screen.getByRole('button', { name: props.accessibilityLabel, expanded: true }));
+    expect(screen.getByRole('button', { name: 'Photo 1 of 2', selected: true })).toBeOnTheScreen();
+    await press(screen.getByRole('button', { name: 'Next photo' }));
+    expect(screen.getByRole('button', { name: 'Photo 2 of 2', selected: true })).toBeOnTheScreen();
+    await press(screen.getByRole('button', { name: 'Next photo' }));
+    expect(screen.getByRole('button', { name: 'Photo 1 of 2', selected: true })).toBeOnTheScreen();
+    await press(screen.getByRole('button', { name: 'Previous photo' }));
+    expect(screen.getByRole('button', { name: 'Photo 2 of 2', selected: true })).toBeOnTheScreen();
+  });
+
+  test('a card with one photo has no controls for photos', async () => {
+    await render(<MorphCard {...props} photoUrls={['https://photos.example.test/1.jpg']} isOpen />);
+    expect(screen.queryByRole('button', { name: 'Next photo' })).toBeNull();
   });
 });
 

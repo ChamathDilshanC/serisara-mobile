@@ -280,9 +280,11 @@ flowchart LR
 
 | Measure | Where |
 | --- | --- |
-| Photos are kept in memory and on disk by `expo-image`. They are ours or the user's | `Photo` |
+| Photos are kept in memory and on disk by `expo-image`. They are ours: the photos of our places are copies of free files from Wikimedia Commons in our storage, served with a cache lifetime of a year, so a photo is fetched once | `Photo` |
+| A place card loads the other photos of its place only when it opens, once | `PlaceMarquee` |
 | Lists of places, trips and search results draw visible rows only | `FlatList` |
-| Cards and rows are memoised. Saving a place draws one card again, which a test checks | `PlaceCard`, `PlaceRow` |
+| Cards and rows are memoised. Saving a place draws only its card again, and the copy of that card that closes the loop of the moving row, which a test checks | `PlaceMarquee`, `PlaceRow` |
+| The moving row is moved on the UI thread, one frame at a time, and stops when its screen is out of view | `PlaceMarquee` |
 | Libraries without a key are left out | `metro.config.js` |
 
 Measured on 2026-12-17: the Android bundle has 5.6 MB of Hermes bytecode, and 8.5 MB with both keys. Start time, scrolling and memory on a device: **not run**.

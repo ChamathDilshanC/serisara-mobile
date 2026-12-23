@@ -17,7 +17,7 @@ import {
   type DiscoverFilter,
   FilterChips,
   LocationNotice,
-  PlaceCarousel,
+  PlaceMarquee,
 } from '@/features/discover';
 import { useProfile } from '@/features/profile';
 import { WeatherCard } from '@/features/weather';
@@ -89,7 +89,7 @@ export default function HomeScreen() {
         </View>
         <FilterChips value={filter} onChange={setFilter} />
         <LocationNotice status={location.status} onAsk={() => void location.ask()} />
-        <PlaceCarousel position={position} filter={filter} onOpen={openPlace} />
+        <PlaceMarquee position={position} filter={filter} onOpen={openPlace} />
       </ScrollView>
     </View>
   );

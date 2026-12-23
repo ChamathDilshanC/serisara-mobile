@@ -27,13 +27,10 @@ const fills = () =>
 afterEach(() => jest.mocked(useReducedMotion).mockReturnValue(false));
 
 describe('Backdrop', () => {
-  test.each(['screen', 'welcome'] as const)(
-    'the %s backdrop is a flat surface that screen readers skip',
-    async (variant) => {
-      await render(<Backdrop variant={variant} />);
-      expect(screen.getByTestId(`backdrop-${variant}`, hidden)).toHaveProp('aria-hidden', true);
-    },
-  );
+  test('the backdrop is a flat surface that screen readers skip', async () => {
+    await render(<Backdrop />);
+    expect(screen.getByTestId('backdrop', hidden)).toHaveProp('aria-hidden', true);
+  });
 });
 
 describe('SkyBackground', () => {

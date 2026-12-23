@@ -99,8 +99,9 @@ export default function ExploreScreen() {
       );
     }
   } else if (!search && location.status !== 'loading') {
+    // Centred in the free space, like every other empty screen.
     placeholder = (
-      <View>
+      <View className="flex-1 justify-center pb-8">
         <EmptyState
           icon={PinIcon}
           title={t('explore.noArea.title')}

@@ -8,21 +8,30 @@
  * @module theme/tokens
  */
 
+/** The brand palette, chosen by the maintainer on 2026-12-23, used with white. */
+const brand = {
+  'brand-deep': '#1B4EF5',
+  'brand-blue': '#3874FF',
+  'brand-sky': '#5996FF',
+  'brand-blossom': '#F4CEFF',
+};
+
 /**
- * Material 3 colour roles, light scheme. The website uses the same values (theme/scheme.ts of
- * serisara-web); change both together. Made with Google's material-color-utilities 0.3.0: primary
- * is the brand blue #1E5FBF, secondary, error and the surfaces come from the Tonal Spot scheme of
- * that blue, tertiary from the green #146C3B. The tests check every pair that carries text.
+ * Material 3 colour roles, light scheme, made from the brand palette on white. The website uses
+ * the same values (theme/scheme.ts of serisara-web); change both together. Primary is #1D6FF4, the
+ * button blue: the maintainer asked for #2373F4, and this shade looks the same but gives white
+ * text 4.5. Secondary is the deep blue of the palette, the secondary container its blossom pink,
+ * tertiary stays green for ratings and success. The tests check every pair that carries text.
  */
 const scheme = {
-  primary: '#1E5FBF',
+  primary: '#1D6FF4',
   'on-primary': '#FFFFFF',
-  'primary-container': '#D8E2FF',
-  'on-primary-container': '#004494',
-  secondary: '#575E71',
+  'primary-container': '#DDE7FF',
+  'on-primary-container': '#1B4EF5',
+  secondary: '#1B4EF5',
   'on-secondary': '#FFFFFF',
-  'secondary-container': '#DBE2F9',
-  'on-secondary-container': '#3F4759',
+  'secondary-container': '#F4CEFF',
+  'on-secondary-container': '#4A1460',
   tertiary: '#146C3B',
   'on-tertiary': '#FFFFFF',
   'tertiary-container': '#A1F5B7',
@@ -31,24 +40,25 @@ const scheme = {
   'on-error': '#FFFFFF',
   'error-container': '#FFDAD6',
   'on-error-container': '#93000A',
-  surface: '#F9F9FF',
-  'on-surface': '#1A1B20',
-  'on-surface-variant': '#44474F',
+  surface: '#FFFFFF',
+  'on-surface': '#171B26',
+  'on-surface-variant': '#454B5B',
   'surface-container-lowest': '#FFFFFF',
-  'surface-container-low': '#F3F3FA',
-  'surface-container': '#EEEDF4',
-  'surface-container-high': '#E8E7EF',
-  'surface-container-highest': '#E2E2E9',
-  outline: '#75777F',
-  'outline-variant': '#C4C6D0',
-  'inverse-surface': '#2F3036',
-  'inverse-on-surface': '#F0F0F7',
-  'inverse-primary': '#ADC6FF',
+  'surface-container-low': '#F7F9FF',
+  'surface-container': '#F0F4FF',
+  'surface-container-high': '#E9EEFC',
+  'surface-container-highest': '#E2E8F8',
+  outline: '#737A8C',
+  'outline-variant': '#C9D0E0',
+  'inverse-surface': '#2C3040',
+  'inverse-on-surface': '#EFF2FB',
+  'inverse-primary': '#A9C4FF',
   scrim: 'rgba(0, 0, 0, 0.32)',
 };
 
 const colors = {
   ...scheme,
+  ...brand,
   /** The red stop of the logo. For dots and the last stop of a route only, never for text. */
   stop: '#E5383B',
   // Text and buttons on photos and on the colours of the weather.
@@ -70,26 +80,43 @@ const colors = {
  */
 const ripples = {
   'on-primary': 'rgba(255, 255, 255, 0.12)',
-  'on-surface': 'rgba(26, 27, 32, 0.12)',
-  primary: 'rgba(30, 95, 191, 0.12)',
+  'on-surface': 'rgba(23, 27, 38, 0.12)',
+  primary: 'rgba(29, 111, 244, 0.12)',
   'on-dark': 'rgba(255, 255, 255, 0.2)',
 };
 
 /** Neutral gradient for places without a photo. */
-const placeholder = /** @type {const} */ (['#A9BCCF', '#56616B']);
+const placeholder = /** @type {const} */ ([brand['brand-sky'], brand['brand-deep']]);
 
 /** Darkens the top of a photo, so that the buttons and the clock above it stay readable. */
 const photoShade = /** @type {const} */ (['rgba(10, 19, 48, 0.45)', 'rgba(10, 19, 48, 0)']);
 
+/**
+ * Over the photo of a morph card at rest: dark at the top and the bottom, where the texts lie, and
+ * clear in the middle. The dark ends are `photo-scrim`, so white text keeps its contrast.
+ */
+const cardScrim = /** @type {const} */ ({
+  colors: [
+    colors['photo-scrim'],
+    'rgba(12, 24, 40, 0)',
+    'rgba(12, 24, 40, 0)',
+    colors['photo-scrim'],
+  ],
+  locations: [0, 0.34, 0.55, 1],
+});
+
+/** Under the credit and the dots at the bottom of an open card's photo. */
+const creditShade = /** @type {const} */ (['rgba(12, 24, 40, 0)', 'rgba(12, 24, 40, 0.55)']);
+
 /** Lets a text fade out on the surface of the screen. */
-const fadeToSurface = /** @type {const} */ (['rgba(249, 249, 255, 0)', scheme.surface]);
+const fadeToSurface = /** @type {const} */ (['rgba(255, 255, 255, 0)', scheme.surface]);
 
 /**
  * Colours behind the weather, one flat colour each, as Material 3 colours by content. White text
  * reaches 4.5 on each, and on `sky-container` above it (see the tests).
  */
 const skies = /** @type {const} */ ({
-  sunny: '#1E5FBF',
+  sunny: '#1B4EF5',
   cloudy: '#56616E',
   rain: '#364353',
   night: '#18285A',
@@ -110,22 +137,25 @@ const illustration = /** @type {const} */ ({
   cloud: ['#FFFFFF', '#D7E3EF'],
   drop: ['#7DB6F2', '#2F7BD6'],
   /** The page dots that are not the current page. The current one is `primary` and wider. */
-  dot: '#BFD0E0',
+  dot: '#C9D8FF',
 });
 
 /** Corner radii of Material 3: small 8, medium 12, large 16, extra large 28, full. */
 const radii = { tile: 8, chip: 8, panel: 12, card: 16, sheet: 28, pill: 999 };
 
-/** Size and line height. Line heights leave room for Sinhala and Tamil letters. */
+/**
+ * Size and line height. A step smaller than Material 3's defaults since 2026-12-23, as the
+ * maintainer asked; body text stays at 15. Line heights leave room for Sinhala and Tamil letters.
+ */
 const type = {
-  display: [64, 72],
-  large: [40, 48],
-  title: [28, 36],
-  heading: [20, 28],
-  body: [16, 26],
-  label: [16, 24],
-  caption: [14, 20],
-  small: [12, 18],
+  display: [56, 64],
+  large: [34, 42],
+  title: [24, 32],
+  heading: [18, 26],
+  body: [15, 24],
+  label: [15, 22],
+  caption: [13, 19],
+  small: [12, 17],
 };
 
 /**
@@ -170,7 +200,7 @@ const shadow = { boxShadow: '0 1px 3px 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0
  * `primary`, `error` and `tertiary`. The border in the full colour carries the meaning.
  */
 const rings = {
-  action: '0 0 0 3px rgba(30, 95, 191, 0.18)',
+  action: '0 0 0 3px rgba(29, 111, 244, 0.18)',
   danger: '0 0 0 3px rgba(186, 26, 26, 0.16)',
   success: '0 0 0 3px rgba(20, 108, 59, 0.16)',
 };
@@ -183,9 +213,12 @@ const MAX_FONT_SCALE = 1.3;
 const motion = { rise: 12, riseMs: 280, pressMs: 120, skyFadeMs: 600 };
 
 module.exports = {
+  brand,
   colors,
   ripples,
   placeholder,
+  cardScrim,
+  creditShade,
   fadeToSurface,
   photoShade,
   scheme,

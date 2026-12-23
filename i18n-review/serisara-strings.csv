@@ -51,6 +51,15 @@ discover.save,Home (home.png),"Heart on a place, read aloud. {{name}} is the pla
 discover.rating,Home (home.png),"Stars of a place, read aloud",,Rating {{value}} of 5,ශ්‍රේණිගත කිරීම 5න් {{value}},,மதிப்பீடு 5இல் {{value}},,
 discover.empty.title,Home (home.png),Shown if there is no place,,No places here yet,මෙහි තවම ස්ථාන නැත,,இங்கு இன்னும் இடங்கள் இல்லை,,
 discover.empty.text,Home (home.png),Shown if there is no place,,We are still collecting places in this area.,මෙම ප්‍රදේශයේ ස්ථාන අප තවමත් එකතු කරමින් සිටිමු.,,இந்தப் பகுதியில் இடங்களை இன்னும் சேகரித்து வருகிறோம்.,,
+discover.card.details,Home (home.png),Small round button on a place card that opens it,12,Details,විස්තර,,விவரங்கள்,,
+discover.card.rating,Home (home.png),Small label below a fact on an open place card,14,Rating,ඇගයීම,,மதிப்பீடு,,
+discover.card.newPlace,Home (home.png),Shown instead of stars on a place without a rating,8,New,නව,,புதியது,,
+discover.card.visit,Home (home.png),Small label below a fact on an open place card,14,Visit,නැරඹීම,,பார்வை நேரம்,,
+discover.card.away,Home (home.png),Small label below a fact on an open place card,14,Away,දුර,,தூரம்,,
+discover.card.open,Home (home.png),Read aloud: what a tap on a place card does,,Shows more about the place,ස්ථානය ගැන තවත් පෙන්වයි,,இடத்தைப் பற்றி மேலும் காட்டும்,,
+discover.card.previous,Home (home.png),"Arrow on a photo, read aloud",,Previous photo,පෙර ඡායාරූපය,,முந்தைய படம்,,
+discover.card.next,Home (home.png),"Arrow on a photo, read aloud",,Next photo,ඊළඟ ඡායාරූපය,,அடுத்த படம்,,
+discover.card.page,Home (home.png),"Dot below the photos, read aloud. {{index}} and {{count}} are numbers",,Photo {{index}} of {{count}},ඡායාරූපය {{index}} / {{count}},,படம் {{index}} / {{count}},,
 location.aroundKandy,Home (home.png),Note about the position of the user,,Showing places around Kandy.,මහනුවර අවට ස්ථාන පෙන්වයි.,,கண்டியைச் சுற்றியுள்ள இடங்கள் காட்டப்படுகின்றன.,,
 location.outside,Home (home.png),Note about the position of the user,,"You are not in Sri Lanka right now, so you see places around Kandy.",ඔබ දැනට ශ්‍රී ලංකාවේ නැති බැවින් මහනුවර අවට ස්ථාන පෙන්වයි.,,நீங்கள் தற்போது இலங்கையில் இல்லாததால் கண்டியைச் சுற்றியுள்ள இடங்கள் காட்டப்படுகின்றன.,,
 location.use,Home (home.png),Button,,Use my location,මගේ ස්ථානය භාවිත කරන්න,,எனது இருப்பிடத்தைப் பயன்படுத்து,,
@@ -138,7 +147,7 @@ place.distanceLabel,Place details (place-details.png),"Distance, read aloud. {{d
 place.visitTime,Place details (place-details.png),"How long a visit takes, read aloud",,Suggested visit time {{time}},යෝජිත කාලය {{time}},,பரிந்துரைக்கப்படும் நேரம் {{time}},,
 place.category,Place details (place-details.png),"Kind of the place, read aloud",,Category {{name}},වර්ගය {{name}},,வகை {{name}},,
 place.noDescription,Place details (place-details.png),Shown instead of a description,,There is no description yet.,තවම විස්තරයක් නැත.,,இன்னும் விளக்கம் இல்லை.,,
-place.photoCredit,Place details (place-details.png),Who took the photo,,Photo: {{name}},ඡායාරූපය: {{name}},,படம்: {{name}},,
+place.photoCredit,Place details (place-details.png),Who took the photo. {{name}} is a name,,Photo: {{name}},ඡායාරූපය: {{name}},,படம்: {{name}},,
 place.details.district,Place details (place-details.png),Label on the left of a fact,,District,දිස්ත්‍රික්කය,,மாவட்டம்,,
 place.details.category,Place details (place-details.png),Label on the left of a fact,,Category,වර්ගය,,வகை,,
 place.details.visitTime,Place details (place-details.png),Label on the left of a fact,,Suggested visit time,යෝජිත කාලය,,பரிந்துரைக்கப்படும் நேரம்,,
@@ -152,6 +161,8 @@ place.addToTrip,Place details (place-details.png),Button,,Add to trip,ගමන�
 place.openTrip,Place details (place-details.png),Button,,Open trip,ගමන විවෘත කරන්න,,பயணத்தைத் திற,,
 place.tripFull,Place details (place-details.png),Message,,"The trip has 10 stops, which is the maximum.",ගමනේ උපරිමය වන නැවතුම් 10ක් ඇත.,,பயணத்தில் அதிகபட்சமான 10 நிறுத்தங்கள் உள்ளன.,,
 place.directions,Place details (place-details.png),Button that shows the way to the place,,Directions,මාර්ගය පෙන්වන්න,,வழிகள்,,
+place.photoCreditLicence,Place details (place-details.png),"Who took the photo and its licence. {{licence}} is like ""CC BY-SA 4.0""",,Photo: {{name}} · {{licence}},ඡායාරූපය: {{name}} · {{licence}},,படம்: {{name}} · {{licence}},,
+place.photoSource,Place details (place-details.png),Read aloud: what a tap on the credit of a photo does,,"Opens the page of the photo, with its licence","ඡායාරූපයේ පිටුව, එහි බලපත්‍රය සමඟ විවෘත කරයි",,"படத்தின் பக்கத்தை, அதன் உரிமத்துடன் திறக்கும்",,
 weather.title,Weather (weather.png),Read aloud before the weather of a place,,Weather,කාලගුණය,,வானிலை,,"needs Sinhala review, needs Tamil review"
 weather.open,Weather (weather.png),"What a tap on the weather does, read aloud",,Shows the whole forecast,සම්පූර්ණ අනාවැකිය පෙන්වයි,,முழு முன்னறிவிப்பைக் காட்டும்,,"needs Sinhala review, needs Tamil review"
 weather.now,Weather (weather.png),Instead of the time above the first hour,12,Now,දැන්,,இப்போது,,"needs Sinhala review, needs Tamil review"

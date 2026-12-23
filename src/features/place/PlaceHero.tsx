@@ -1,7 +1,8 @@
 /**
  * @file PlaceHero.tsx
- * @description The photos of a place across the whole width, and below them, on a sheet that
- *   rises over them, the name, the district and the distance from the user.
+ * @description The photos of a place across the whole width with the credit of the one in view,
+ *   and below them, on a sheet that rises over them, the name, the district and the distance
+ *   from the user.
  * @author ChamathDilshanC
  * @created 2026-12-17
  * @lastModified 2026-12-23
@@ -11,6 +12,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 
+import { PhotoCredit } from '@/components/PhotoCredit';
 import { Panel, Photo, PinIcon } from '@/components/ui';
 import { distanceBetween, type Position } from '@/lib/geo';
 import { formatDistance } from '@/lib/format';
@@ -38,7 +40,7 @@ export function PlaceHero({ place, from }: PlaceHeroProps) {
   const { width } = window;
   const height = Math.max(MIN_HEIGHT, window.height * HEIGHT_OF_WINDOW);
   const distance = from ? formatDistance(distanceBetween(from, place), t) : null;
-  const credit = place.photos[page]?.credit;
+  const photo = place.photos[page];
   return (
     <View>
       <View style={{ width, height }}>
@@ -67,15 +69,11 @@ export function PlaceHero({ place, from }: PlaceHeroProps) {
           colors={photoShade}
           style={{ position: 'absolute', left: 0, right: 0, top: 0, height: SHADE_HEIGHT }}
         />
-        {credit ? (
-          <View className="absolute bottom-11 right-4">
+        {/* Author and licence, as the licences of Wikimedia Commons ask. */}
+        {photo?.credit ? (
+          <View className="absolute bottom-11 left-4 right-4 items-end">
             <Panel className="rounded-pill" contentClassName="px-3 py-1">
-              <Text
-                maxFontSizeMultiplier={MAX_FONT_SCALE}
-                className="font-medium text-small text-on-dark"
-              >
-                {t('place.photoCredit', { name: credit })}
-              </Text>
+              <PhotoCredit photo={photo} />
             </Panel>
           </View>
         ) : null}

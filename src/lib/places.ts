@@ -4,7 +4,7 @@
  *   mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-17
+ * @lastModified 2026-12-23
  * @module lib/places
  */
 import type { Schemas } from '@/lib/api';
@@ -30,6 +30,7 @@ export function selectNearby(
     .map(({ photos, tips: _tips, ...place }) => ({
       ...place,
       photo_url: photos[0]?.url ?? null,
+      photo: photos[0] ?? null,
       distance_m: Math.round(distanceBetween(from, place)),
     }))
     .filter((place) => place.distance_m <= radiusM)

@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- Photos of the popular places from Wikimedia Commons, with the name of the author and the licence on every photo and a link to the page of the file. They need the new `photo` field of the backend.
 - Build profiles for a first test on an Android phone (`eas.json`): `preview` in mock mode and `development` for a laptop in the same network, which alone may use plain HTTP. With a test plan to fill in.
 - Repository created with one bootstrap commit made directly on `main` (`chore: initialize repository`), because an empty repository has no branch to open a pull request against. Every later change goes through a task branch and pull request.
 - Governance, architecture, design system, and testing and quality documents.
@@ -31,6 +32,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Changed
 
+- The colours of the brand palette chosen on 2026-12-23 (`#1B4EF5`, `#3874FF`, `#5996FF`, `#F4CEFF`) on white: white screens with cool blue containers, buttons and links in `#1D6FF4` (the `#2373F4` asked for gives white text only 4.35:1, below WCAG AA), chosen chips and the navigation indicator in blossom pink, and the sunny sky in the deep blue. Sheets, sign-in and the intro are white as well, because blue text reaches 4.5:1 only on white.
+- Smaller text: titles 24, headings 18, body and buttons 15, captions 13.
+- Popular places on the home screen are morphing cards, after the reading-morph-card of 21st.dev: at rest the photo fills the card with name, district and kind, the photo credit, the rating, the time of a visit and the distance; a tap turns it into an article with a photo frame, all photos of the place, the heart, a description and a "Details" button. The row moves by itself and stops on touch, while a card is open, off screen, and with reduced motion or a screen reader.
+- Trips: "Plan a trip" sits centred at the bottom, within reach of the thumb, instead of under the title. The planner keeps "Show route" in a bar at the bottom. On Explore, the question of where to explore is centred.
+
 - Material 3 look with React Native Paper, chosen on 2026-12-23 in place of the frosted glass: colour roles made from the brand blue, flat tonal surfaces, outlined text fields, pill buttons with a ripple, chips with a check mark, a navigation bar with a tonal indicator, cards with the photo on top and the text below, and the weather in flat colours instead of gradients. Headings use Plus Jakarta Sans instead of Montserrat; Inter and the Noto fonts stay. The logo keeps its Montserrat outlines.
 - The patch releases of Expo SDK 58 that `npx expo install --check` asks for: `expo`, `expo-linking`, `expo-router`, `expo-splash-screen`, `expo-sqlite` and `jest-expo`.
 - New fonts, all under the SIL Open Font License and bundled with the app: Montserrat for titles and the name in the logo, Inter for everything else, Noto Sans Sinhala and Noto Sans Tamil for the whole app in Sinhala and Tamil. The font Company is removed. Only the weights in use are bundled, where before every weight of Inter was.
@@ -48,6 +54,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Removed
 
+- The component `PlaceCard`, replaced by `MorphCard`.
 - The libraries `expo-blur` and `@expo-google-fonts/montserrat`, the frosted glass and the gradients of the skies.
 - The link from a found place to its page in Google Maps, and the credit "Google Maps".
 - The Google map inside the app with its traffic colours, the library `react-native-maps`, and the settings `GOOGLE_MAPS_ANDROID_KEY` and `GOOGLE_MAPS_IOS_KEY`. This needs a new native build.

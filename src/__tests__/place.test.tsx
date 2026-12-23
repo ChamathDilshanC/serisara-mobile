@@ -3,7 +3,7 @@
  * @description The details screens inside the real app, in mock mode.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-22
+ * @lastModified 2026-12-23
  * @module __tests__/place
  */
 import { screen, userEvent } from '@testing-library/react-native';
@@ -37,6 +37,15 @@ test('shows name, facts and a long text that can be opened', async () => {
   expect(screen.getByRole('button', { name: 'Read less' })).toBeOnTheScreen();
   // The position is unknown, so no distance is invented.
   expect(screen.queryByText('Distance')).toBeNull();
+});
+
+test('the photo names its author and licence and links to its page', async () => {
+  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue();
+  await open(`/places/${ID}`);
+  await press('link', 'Photo: Dilu753 · CC BY-SA 4.0');
+  expect(openURL).toHaveBeenCalledWith(
+    'https://commons.wikimedia.org/wiki/File:Diyaluma_Sri_Lanka.jpg',
+  );
 });
 
 test('shows the distance from the user', async () => {

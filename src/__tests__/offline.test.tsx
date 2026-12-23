@@ -3,7 +3,7 @@
  * @description Saving and the time without a connection, through the screens.
  * @author ChamathDilshanC
  * @created 2026-12-17
- * @lastModified 2026-12-21
+ * @lastModified 2026-12-23
  * @module __tests__/offline
  */
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
@@ -141,6 +141,9 @@ test('signing out with waiting changes asks first', async () => {
 
 test('a saved place is listed and opens without a connection', async () => {
   await open('/');
+  await userEvent.press(
+    await screen.findByRole('button', { name: /^Temple of the Tooth/, expanded: false }),
+  );
   await userEvent.press(await screen.findByRole('switch', { name: 'Save Temple of the Tooth' }));
   await tab('Saved');
   expect(await screen.findByRole('button', { name: /^Temple of the Tooth, Kandy/ })).toBeVisible();
@@ -181,6 +184,9 @@ describe('guests', () => {
 
   test('are asked to sign in when they save a place or a trip', async () => {
     await open('/');
+    await userEvent.press(
+      await screen.findByRole('button', { name: /^Temple of the Tooth/, expanded: false }),
+    );
     await userEvent.press(await screen.findByRole('switch', { name: 'Save Temple of the Tooth' }));
     expect(screen).toHavePathname('/sign-in');
   });

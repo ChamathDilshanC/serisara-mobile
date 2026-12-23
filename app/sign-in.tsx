@@ -53,7 +53,7 @@ export default function SignInScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       className="flex-1 overflow-hidden"
     >
-      <Backdrop variant="welcome" />
+      <Backdrop />
       <View style={{ position: 'absolute', right: WATERMARK.right, top: WATERMARK.top }}>
         <LogoWatermark size={WATERMARK.size} />
       </View>

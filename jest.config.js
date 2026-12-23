@@ -5,6 +5,8 @@ module.exports = {
   testTimeout: 60_000,
   clearMocks: true,
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  // Jest has no native Worklets runtime; this loads the web versions of Reanimated and Worklets.
+  resolver: 'react-native-reanimated/jest/resolver',
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
     '\\.css$': '<rootDir>/jest.css.js',

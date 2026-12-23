@@ -50,7 +50,9 @@ const TEXT: [string, Rgb, Rgb][] = [
     role('on-surface-variant'),
     role('surface-container-highest'),
   ],
+  // Blue text reaches 4.5 only on white: screens and sheets are white for this reason.
   ['primary on surface', role('primary'), role('surface')],
+  ['primary on a sheet', role('primary'), role('surface-container-lowest')],
   ['on-primary on primary', role('on-primary'), role('primary')],
   [
     'on-primary-container on its container',
