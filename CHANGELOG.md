@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Not
 
 ### Added
 
+- A gallery of every screen, [SCREENS.md](SCREENS.md): 28 pictures in `docs/screens/`, each with the screen in a tilted phone and its name and what it does below. `npm run screens` makes them again from the browser build in mock mode, with Playwright and sharp as new development packages.
 - Photos of the popular places from Wikimedia Commons, with the name of the author and the licence on every photo and a link to the page of the file. They need the new `photo` field of the backend.
 - Build profiles for a first test on an Android phone (`eas.json`): `preview` in mock mode and `development` for a laptop in the same network, which alone may use plain HTTP. With a test plan to fill in.
 - Repository created with one bootstrap commit made directly on `main` (`chore: initialize repository`), because an empty repository has no branch to open a pull request against. Every later change goes through a task branch and pull request.

@@ -230,4 +230,24 @@ Taken from Expo web in mock mode, in Chromium, 430 points wide. They show the ap
 | Intro | [intro-discover.png](design/screenshots/intro-discover.png), [intro-plan.png](design/screenshots/intro-plan.png), [intro-ready.png](design/screenshots/intro-ready.png). Still pictures of moving scenes |
 | Sinhala, Tamil | [home-sinhala.png](design/screenshots/home-sinhala.png), [home-tamil.png](design/screenshots/home-tamil.png), [trip-tamil.png](design/screenshots/trip-tamil.png) |
 
-There is a short [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md), but no Brand Book. Creating one needs an explicit request.
+## Gallery of the screens
+
+**Implemented.** [SCREENS.md](../SCREENS.md) shows every screen in a tilted phone with its name and what it does: 28 pictures of 1024 × 1536 pixels in [docs/screens](screens/), in seven groups. The main repository shows the same pictures in its own `SCREENS.md`. Unlike the screenshots above, they are made by a script:
+
+```bash
+npx playwright install chromium   # once per computer
+npm run screens                   # about three minutes
+```
+
+The script in [scripts/screens](../scripts/screens/) does this:
+
+1. It exports the browser build in mock mode and does not read `.env`, so that no address or key of a real backend gets into it.
+2. Expo Router gives a browser no safe areas. The script gives the build those of an iPhone with a 6.7-inch display instead: 59 points at the top, 34 at the bottom.
+3. Playwright opens it in Chromium at 430 × 932 points, three times as sharp, and goes through it like a traveller: the intro, sign-in with the demo code, saving places, planning a trip from Explore, its route, and the loss of the connection. The clock starts on Saturday, 26 December 2026, at 08:30 in Colombo, the position is the centre of Kandy, and motion is reduced, so that the moving row of places and the intro stand still. The photos come from Wikimedia Commons, so the script needs the internet.
+4. Each screenshot goes into a phone drawn in HTML and CSS, with the status bar that the app leaves to the system. sharp compresses the pictures without loss; a palette of 256 colours would leave blotches in the background.
+
+Names, groups and descriptions live in [catalogue.ts](../scripts/screens/catalogue.ts); a description must fit in two lines. Run the script again in the branch that changes how a screen looks. Every new version of a picture stays in the history of the repository, so not for every small change. The tests fail when `SCREENS.md` or the set of pictures does not match the catalogue.
+
+Limits: the pictures show the browser build, not a phone. Layout, colours and fonts are the same; the weather icons stand still, and a pointer left over a filled button would hide its colour, which the script avoids. **Verified** on 2026-12-24 in Chromium 161 by looking at all 28 pictures. No phone was used.
+
+The [Brand Book](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND_BOOK.md) and the short [brand guide](https://github.com/ChamathDilshanC/serisara/blob/main/docs/BRAND.md) are in the main repository. Change the Brand Book only on an explicit request.
