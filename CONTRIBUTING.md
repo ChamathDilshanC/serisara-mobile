@@ -1,4 +1,4 @@
-# Contributing to Serisara mobile
+# Contributing to Serisara - සැරිසරා mobile
 
 The full policy is in [AGENTS.md](AGENTS.md) and the main repository's `AGENTS.md`. This page is the short working guide.
 
