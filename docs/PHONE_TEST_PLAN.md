@@ -17,6 +17,8 @@ Start with `preview`. Both have the same app ID, so one replaces the other. Afte
 
 ## 2. Build and install
 
+For `preview` you can skip this section once a release has an APK: download [serisara.apk](https://github.com/ChamathDilshanC/serisara/releases/latest/download/serisara.apk) on the phone ([releasing](RELEASING.md)).
+
 You need a free [Expo account](https://expo.dev/signup). You do not need Android Studio or a Google Play account. Run everything in the folder of this repository. EAS builds on Expo's servers, so **the source code is uploaded there**.
 
 **Once:**

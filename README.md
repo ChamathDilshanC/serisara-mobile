@@ -28,7 +28,7 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 | M16 | Material 3 redesign with React Native Paper: colour roles from the brand blue, flat tonal surfaces, Plus Jakarta Sans and Inter, a navigation bar with a tonal indicator | Implemented |
 | M17 | The brand palette on white with buttons in `#1D6FF4`, smaller text, popular places as morphing cards in a moving row with photos from Wikimedia Commons and their credits, the main action of Trips and the planner at the bottom | Implemented |
 
-The Sinhala and Tamil texts **need a review by native speakers**; the [review kit](i18n-review/README.md) is ready. There is no store build, and the app has never talked to a hosted backend.
+The Sinhala and Tamil texts **need a review by native speakers**; the [review kit](i18n-review/README.md) is ready. There is no store build, and the app has never talked to a hosted backend. Each release gets an APK in mock mode, built by Expo and downloadable from the [main repository](https://github.com/ChamathDilshanC/serisara/releases/latest); see [releasing](docs/RELEASING.md).
 
 ## Quick start
 
@@ -71,6 +71,7 @@ Folders appear with the phase that needs them.
 | [Testing strategy](docs/TESTING_STRATEGY.md) | What is tested and how |
 | [Quality gates](docs/QUALITY_GATES.md) | Commands and thresholds |
 | [Phone test plan](docs/PHONE_TEST_PLAN.md) | Building the APK, connecting it to a laptop, list of tests to fill in |
+| [Releasing](docs/RELEASING.md) | Versions, the APK of each release and where to download it, secrets of the workflow |
 | [Store listing](docs/STORE_LISTING.md) | Draft of the texts and the data safety answers |
 
 The API is described in [serisara-backend](https://github.com/ChamathDilshanC/serisara-backend), the product in the [main repository](https://github.com/ChamathDilshanC/serisara).

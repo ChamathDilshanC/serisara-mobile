@@ -1,0 +1,120 @@
+# Builds the Android APK of the "preview" profile (mock mode) on Expo's servers when a release is
+# published, and attaches it to that release and to a release of the public main repository, so
+# that anyone can download it. Setup and secrets are described in docs/RELEASING.md.
+name: APK
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release to attach the APK to, for example v0.1.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  # Its releases are public; this repository is not. The asset keeps one name, so that
+  # releases/latest/download/serisara.apk always points to the newest app.
+  PUBLIC_REPOSITORY: ChamathDilshanC/serisara
+  ASSET: serisara.apk
+
+jobs:
+  # Without the secrets the build is skipped with a warning, so that it never looks like a pass.
+  access:
+    name: Check the secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          PUBLIC_RELEASE_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+        run: |
+          missing=()
+          [[ -n "$EXPO_TOKEN" ]] || missing+=(EXPO_TOKEN)
+          [[ -n "$PUBLIC_RELEASE_TOKEN" ]] || missing+=(PUBLIC_RELEASE_TOKEN)
+          if (( ${#missing[@]} == 0 )); then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=No APK built::Add the secrets ${missing[*]}. See docs/RELEASING.md."
+          fi
+
+  apk:
+    name: Build and attach the APK
+    needs: access
+    if: needs.access.outputs.configured == 'true'
+    runs-on: ubuntu-24.04
+    # Expo's free plan queues builds; the wait is usually minutes, sometimes more than an hour.
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Check the tag
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Not a version tag: $TAG"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-fund
+      - name: Check that the app has the version of the tag
+        run: |
+          version="$(npx expo config --type public --json | jq -r .version)"
+          if [[ "v$version" != "$TAG" ]]; then
+            echo "::error::app.config.ts says $version, the tag is $TAG"
+            exit 1
+          fi
+      - name: Build on Expo's servers
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: >-
+          npx --yes eas-cli@28.5.0 build --platform android --profile preview
+          --non-interactive --wait --json --message "Release $TAG" > build.json
+      - name: Download the APK
+        run: |
+          url="$(jq -r '.[0].artifacts.buildUrl // empty' build.json)"
+          if [[ "$url" != https://* ]]; then
+            echo "::error::The build returned no link to an APK"
+            exit 1
+          fi
+          curl --fail --silent --show-error --location --retry 3 --output "$ASSET" "$url"
+      - name: Attach it to this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Attach it to the public release
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+        run: |
+          public_tag="app-$TAG"
+          if ! gh release view "$public_tag" --repo "$PUBLIC_REPOSITORY" > /dev/null 2>&1; then
+            cat > notes.md <<EOF
+          Android app of Serisara, version ${TAG#v}, as an APK to install by hand.
+
+          This is a test build in mock mode: sample places, invented routes and the sign-in code 123456. It needs no account and works without our server, which is not online yet. The app is not in Google Play yet.
+
+          Download \`$ASSET\` below, open it on the phone and allow the browser to install apps. Play Protect may warn, because the app does not come from the store.
+          EOF
+            gh release create "$public_tag" --repo "$PUBLIC_REPOSITORY" --target main \
+              --title "Serisara app ${TAG#v}" --notes-file notes.md
+          fi
+          gh release upload "$public_tag" "$ASSET" --clobber --repo "$PUBLIC_REPOSITORY"
