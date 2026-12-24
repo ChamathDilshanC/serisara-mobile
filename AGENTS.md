@@ -54,4 +54,5 @@ They come from Geoapify and OpenStreetMap through our API. See [the architecture
 - `src/lib/api/schema.d.ts` is generated. Never edit it.
 - `SCREENS.md` and `docs/screens/` are made by `npm run screens`. Never edit them by hand: change `scripts/screens/catalogue.ts` and run it again.
 - Tests and CI use mock mode. They never call the network.
+- Publishing a release builds an APK and puts it on a public page of the main repository. Publish one only when the maintainer asks; see [releasing](docs/RELEASING.md).
 - Claim a visual check only for a platform it was really done on, and name that platform.

@@ -17,7 +17,7 @@ The tests also fail if the [review table of the translations](../i18n-review/REA
 
 A pull request merges only when every job passes on its latest commit.
 
-Native builds do not run in CI. `npx expo-doctor` and `npm audit` are run by hand when dependencies change.
+Native builds do not run on pull requests. Each published release builds the APK on Expo's servers ([releasing](RELEASING.md)). `npx expo-doctor` and `npm audit` are run by hand when dependencies change.
 
 ## API types
 
