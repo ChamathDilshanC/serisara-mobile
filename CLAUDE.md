@@ -1,4 +1,4 @@
-# Claude Code instructions: Serisara mobile
+# Claude Code instructions: Serisara - සැරිසරා mobile
 
 @AGENTS.md
 
