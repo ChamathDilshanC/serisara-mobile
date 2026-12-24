@@ -8,7 +8,7 @@ The full policy is in [AGENTS.md](AGENTS.md) and the main repository's `AGENTS.m
 4. Update the affected documents, the status table in the README and [CHANGELOG.md](CHANGELOG.md) in the same branch.
 5. Run the [quality gates](docs/QUALITY_GATES.md).
 6. Stage explicit paths and commit, for example `feat(home): add place carousel`.
-7. Open a pull request against `main`. For a screen, add screenshots only if you took them, and name the platform.
+7. Open a pull request against `main`. For a screen, add screenshots only if you took them, and name the platform. When a screen looks different, run `npm run screens` in the same branch, so that the [gallery](SCREENS.md) stays true.
 8. Merge with a merge commit once CI passes: `gh pr merge <n> --merge --delete-branch=false`. Never delete the branch.
 9. Bump the pointer in the main repository.
 

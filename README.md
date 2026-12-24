@@ -4,6 +4,8 @@ Expo (React Native) app for Serisara, a Sri Lankan travel guide and multi-stop t
 
 **Stack:** Expo, TypeScript, Expo Router, NativeWind, React Native Paper, Lottie, TanStack Query, Zustand, Supabase Auth, SQLite.
 
+**[See every screen →](SCREENS.md)** 28 screens in a phone, each with its name and what it does.
+
 ## Status
 
 | Phase | Content | State |
@@ -54,6 +56,7 @@ To try the app on an Android phone, with or without a laptop, follow the [phone 
 | `src/stores/` | Client state |
 | `src/theme/` | Design tokens |
 | `scripts/`, `i18n-review/` | Table of all texts for native speakers, export and import |
+| `scripts/screens/`, `docs/screens/`, `SCREENS.md` | The gallery of the screens and the script that makes it, `npm run screens` |
 
 Folders appear with the phase that needs them.
 
@@ -61,8 +64,9 @@ Folders appear with the phase that needs them.
 
 | Document | Content |
 | --- | --- |
+| [Screens](SCREENS.md) | Every screen in a phone, with its name and what it does |
 | [Architecture](docs/MOBILE_ARCHITECTURE.md) | Layers, state, offline, places of the map provider, links to navigation apps |
-| [Design system](docs/DESIGN_SYSTEM.md) | Tokens, components, accessibility |
+| [Design system](docs/DESIGN_SYSTEM.md) | Tokens, components, accessibility, how the gallery of the screens is made |
 | [Coding standards](docs/CODING_STANDARDS.md) | Conventions |
 | [Testing strategy](docs/TESTING_STRATEGY.md) | What is tested and how |
 | [Quality gates](docs/QUALITY_GATES.md) | Commands and thresholds |

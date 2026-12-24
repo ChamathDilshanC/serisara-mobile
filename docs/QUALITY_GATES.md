@@ -13,7 +13,7 @@
 | Bundle | `npx expo export --platform android --platform ios` | The JavaScript bundles build |
 | Secrets | Gitleaks on the full history | No finding. A checked false alarm is listed by its fingerprint and with its reason in `.gitleaksignore` |
 
-The tests also fail if the [review table of the translations](../i18n-review/README.md) is out of date.
+The tests also fail if the [review table of the translations](../i18n-review/README.md) is out of date, or if [SCREENS.md](../SCREENS.md) or the pictures in `docs/screens/` do not match the catalogue of the [gallery](DESIGN_SYSTEM.md#gallery-of-the-screens).
 
 A pull request merges only when every job passes on its latest commit.
 
